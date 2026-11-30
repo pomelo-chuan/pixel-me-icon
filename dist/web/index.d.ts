@@ -11,6 +11,7 @@ export type PixelIconName =
   | "clock"
   | "close"
   | "date-format"
+  | "email"
   | "globe"
   | "heart"
   | "hours-24"
@@ -51,6 +52,7 @@ export declare const chevronUp: PixelIconDefinition;
 export declare const clock: PixelIconDefinition;
 export declare const close: PixelIconDefinition;
 export declare const dateFormat: PixelIconDefinition;
+export declare const email: PixelIconDefinition;
 export declare const globe: PixelIconDefinition;
 export declare const heart: PixelIconDefinition;
 export declare const hours24: PixelIconDefinition;

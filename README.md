@@ -1,6 +1,6 @@
 # Pixel Icon
 
-统一 `16×16` 纯单色像素图标库，面向 **iOS（SwiftUI / UIKit）** 与 **Web（零构建静态站 / 现代前端）** 同源输出，完整收纳 `pixel-timer` 与 `pixel-me-website` 全部 24 枚界面图标。
+统一 `16×16` 纯单色像素图标库，面向 **iOS（SwiftUI / UIKit）** 与 **Web（零构建静态站 / 现代前端）** 同源输出，完整收纳 `pixel-timer` 与 `pixel-me-website` 全部 25 枚界面图标。
 
 ![Pixel Icon 设计稿](Design/Pixel-Icons.png)
 
@@ -9,7 +9,7 @@
 - **统一规格**：全部图标严格绘制在 `16×16` 整数像素网格、`14×14` 安全区内（四周留 1px 边距），纯单色设计。
 - **单一数据源（SSOT）**：所有图标定义在 `icons/*.json`，经由零依赖 Node.js 编译器通过**正交轮廓追踪**消除相邻像素内部边，一次构建同步生成各端产物。
 - **极致轻量**：
-  - **iOS**：全部 24 枚图标静态轮廓字节仅 **2.3 KB**，零 Bundle IO，支持 `iOS 16+` / `macOS 13+` 及 Widget Extension。
+  - **iOS**：全部 25 枚图标的静态轮廓共 2513 字节，零 Bundle IO，支持 `iOS 16+` / `macOS 13+` 及 Widget Extension。
   - **Web**：零依赖 Web Component 全量压缩仅 **4.5 KB raw（1.6 KB gzip）**，同时提供 Tree-shakable ESM + TypeScript 定义、独立 SVG 与 SVG Sprite。
 - **极简预览页**：`preview/` 直接基于 `dist/web/` 打包产物自动构建，打开即可搜索、切尺寸（`16/24/32/48`）、切浅深色并点击复制图标名。
 
@@ -17,7 +17,7 @@
 
 ```text
 pixel-icon/
-├── icons/                              # 24 枚 16×16 单色图标源数据（SSOT）
+├── icons/                              # 25 枚 16×16 单色图标源数据（SSOT）
 ├── Design/                             # OpenPencil 原稿（Pixel-Icons.fig）与预览图（.png）
 ├── Tools/                              # OpenPencil 设计稿生成与字体注入脚本
 ├── scripts/                            # 校验、正交轮廓合并、多端编译、测试与预览服务脚本
@@ -25,20 +25,20 @@ pixel-icon/
 ├── Tests/PixelIconTests/               # Swift 单元测试
 ├── dist/
 │   ├── web/                            # pixel-icon.min.js / pixel-icon.js / index.mjs / index.d.ts
-│   ├── svg/                            # 24 个独立优化 SVG（fill="currentColor"）
+│   ├── svg/                            # 25 个独立优化 SVG（fill="currentColor"）
 │   ├── sprite/pixel-icons.svg          # 合并 SVG Symbol Sprite
 │   └── meta/icons.json                 # 供设计脚本消费的元数据与合并矩形
 └── preview/                            # 基于 dist/web/ 自动生成的极简图标展示页
 ```
 
-### 已收录图标（24 枚）
+### 已收录图标（25 枚）
 
 | 分类 | 图标名（`kebab-case` / Swift 枚举） |
 | :--- | :--- |
 | **导航与控件（6）** | `close` (`.close`)、`check` (`.check`)、`chevron-left` (`.chevronLeft`)、`chevron-right` (`.chevronRight`)、`chevron-down` (`.chevronDown`)、`chevron-up` (`.chevronUp`) |
 | **主题与系统（6）** | `arrow-up-right` (`.arrowUpRight`)、`sun` (`.sun`)、`moon` (`.moon`)、`monitor` (`.monitor`)、`screensaver` (`.screensaver`)、`settings` (`.settings`) |
 | **场景与时间（6）** | `scene` (`.scene`)、`paw` (`.paw`)、`location` (`.location`)、`clock` (`.clock`)、`hours-24` (`.hours24`)、`calendar` (`.calendar`) |
-| **格式与通用（6）** | `date-format` (`.dateFormat`)、`globe` (`.globe`)、`lightbulb` (`.lightbulb`)、`app-grid` (`.appGrid`)、`license` (`.license`)、`heart` (`.heart`) |
+| **格式与通用（7）** | `date-format` (`.dateFormat`)、`globe` (`.globe`)、`lightbulb` (`.lightbulb`)、`app-grid` (`.appGrid`)、`license` (`.license`)、`heart` (`.heart`)、`email` (`.email`) |
 
 ---
 

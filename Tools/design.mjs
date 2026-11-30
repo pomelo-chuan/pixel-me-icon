@@ -34,6 +34,7 @@ const orderedNames = [
   'scene', 'paw', 'location', 'clock', 'hours-24', 'calendar',
   // Row 4: Format, Language & App (6)
   'date-format', 'globe', 'lightbulb', 'app-grid', 'license', 'heart',
+  'email',
 ];
 
 const iconMap = new Map(
@@ -222,12 +223,12 @@ const sheet = frame(doc, 'Pixel Icon 16×16 统一单色设计稿', 0, 0, W, 240
 // ----- HEADER -----
 mono(sheet, 'PIXEL ICON SYSTEM   /   UNIFIED 16×16 MONOCHROME PIXEL GRID   ·   IOS & WEB', M, 36, 11.5, C.green, true);
 text(sheet, '像素图标库 · 统一单色设计稿', M, 58, 34, C.ink, true);
-text(sheet, '沿用 16×16 整数像素网格与 14×14 安全区 · 收纳 pixel-timer 与 pixel-me-website 全部 24 枚图标 · 纯单色自适应着色', M, 108, 14, C.muted);
+text(sheet, `沿用 16×16 整数像素网格与 14×14 安全区 · 收纳 pixel-timer 与 pixel-me-website 全部 ${iconMap.size} 枚图标 · 纯单色自适应着色`, M, 108, 14, C.muted);
 
 const stats = [
   ['GRID 16×16', C.ink, C.white, 100],
   ['SAFE 14×14', C.greenSoft, C.green, 98],
-  ['24 ICONS', C.card, C.ink, 88],
+  [`${iconMap.size} ICONS`, C.card, C.ink, 88],
   ['PURE MONO', C.board, C.mint, 104],
 ];
 let pillX = W - M - stats.reduce((a, s) => a + s[3] + 10, -10);
@@ -332,8 +333,8 @@ const specH = 202;
 y += specH + 38;
 
 // ----- SECTION 02: ALL 24 MONOCHROME ICONS (6x4 MATRIX) -----
-mono(sheet, '02   /   COMPLETE 24-ICON MONOCHROME CATALOG  (UNIFIED 16×16)', M, y, 11.5, C.green, true);
-text(sheet, '全套 24 枚单色图标精审', M, y + 18, 22, C.ink, true);
+mono(sheet, `02   /   COMPLETE ${iconMap.size}-ICON MONOCHROME CATALOG  (UNIFIED 16×16)`, M, y, 11.5, C.green, true);
+text(sheet, `全套 ${iconMap.size} 枚单色图标精审`, M, y + 18, 22, C.ink, true);
 
 sourceBadge(sheet, '共用', W - M - 266, y + 22);
 text(sheet, 'iOS+Web', W - M - 222, y + 23, 11, C.muted);
@@ -348,21 +349,22 @@ orderedNames.forEach((name, idx) => {
   const row = Math.floor(idx / 6);
   drawMonoCard(sheet, iconMap.get(name), M + col * (colW + colGap), y + row * (cardH + rowGap), colW, cardH);
 });
-y += 4 * cardH + 3 * rowGap + 38;
+y += Math.ceil(iconMap.size / 6) * (cardH + rowGap) - rowGap + 38;
 
 // ----- SECTION 03: DARK SHOWCASE — 24-ICON UNIFIED FAMILY WALL (2x & 1x) -----
 const darkH = 312;
-const darkBoard = frame(sheet, '暗底 24 枚单色家族总览墙', M, y, CW, darkH, C.board, 18);
+const darkBoard = frame(sheet, '暗底单色家族总览墙', M, y, CW, darkH, C.board, 18);
 mono(darkBoard, '03   /   UNIFIED MONOCHROME FAMILY WALL  (32PX 2× & 16PX 1×)', 32, 24, 11.5, C.mint, true);
-text(darkBoard, '24 枚单色图标家族一致性总览', 32, 44, 22, C.white, true);
+text(darkBoard, `${iconMap.size} 枚单色图标家族一致性总览`, 32, 44, 22, C.white, true);
 text(darkBoard, '全员同一基线排布，检验线宽、像素密度与光学体积的整体统一感', 366, 51, 12.5, '#8fb09f');
 
 const wallW = CW - 64; // 1520
-const cellW = Math.floor(wallW / 12); // 126
+const wallColumns = Math.ceil(iconMap.size / 2);
+const cellW = Math.floor(wallW / wallColumns);
 const wall2x = frame(darkBoard, 'family-wall-2x', 32, 86, wallW, 146, C.boardWell, 12);
 orderedNames.forEach((name, idx) => {
-  const col = idx % 12;
-  const row = Math.floor(idx / 12);
+  const col = idx % wallColumns;
+  const row = Math.floor(idx / wallColumns);
   const cx = Math.round(col * cellW + (cellW - 32) / 2);
   const cy = 18 + row * 65;
   drawIcon(wall2x, iconMap.get(name), cx, cy, 2, C.cream);
@@ -373,7 +375,7 @@ orderedNames.forEach((name, idx) => {
 // Single-row 24-icon 16px (1x) real-size strip
 const strip1x = frame(darkBoard, 'family-strip-1x', 32, 246, wallW, 44, C.boardCard, 10);
 mono(strip1x, '16px · 1×', 16, 16, 10, C.mint, true);
-const step1x = (wallW - 112) / 24;
+const step1x = (wallW - 112) / iconMap.size;
 orderedNames.forEach((name, i) => {
   const ix = Math.round(98 + i * step1x + (step1x - 16) / 2);
   drawIcon(strip1x, iconMap.get(name), ix, 14, 1, C.mint);
@@ -405,7 +407,7 @@ const rightW = CW - leftW - 24;
     ['calendar', '显示日期', '开', 'check'],
     ['globe', '语言', '简体中文', 'chevron-right'],
     ['screensaver', '屏保', '5 分钟', 'chevron-right'],
-    ['license', '字体许可', 'OFL 1.1', 'arrow-up-right'],
+    ['email', '联系&反馈', '', null],
   ];
 
   // Light iOS list
@@ -418,7 +420,7 @@ const rightW = CW - leftW - 24;
     text(lCard, title, 40, ry + 8, 13, '#1c1c1e');
     const vt = text(lCard, val, 174, ry + 9, 12, '#8e8e93');
     Object.assign(vt, { width: 74, height: 16, textGrowth: 'fixed-width', textAlign: 'right' });
-    drawIcon(lCard, iconMap.get(trail), 254, ry + 9, 1, trail === 'check' ? C.green : '#c7c7cc');
+    if (trail) drawIcon(lCard, iconMap.get(trail), 254, ry + 9, 1, trail === 'check' ? C.green : '#c7c7cc');
   });
 
   // Dark iOS list
@@ -431,7 +433,7 @@ const rightW = CW - leftW - 24;
     text(dCard, title, 40, ry + 8, 13, '#eff3f0');
     const vt = text(dCard, val, 174, ry + 9, 12, '#8e9c96');
     Object.assign(vt, { width: 74, height: 16, textGrowth: 'fixed-width', textAlign: 'right' });
-    drawIcon(dCard, iconMap.get(trail), 254, ry + 9, 1, trail === 'check' ? C.mint : '#5e6b66');
+    if (trail) drawIcon(dCard, iconMap.get(trail), 254, ry + 9, 1, trail === 'check' ? C.mint : '#5e6b66');
   });
 
   // Home 44x44 Mono Settings Button + Nav controls
