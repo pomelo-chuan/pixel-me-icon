@@ -1,0 +1,49 @@
+{
+  "name": "pixel-icon",
+  "version": "1.0.0",
+  "description": "Unified 16x16 monochrome pixel icon library for iOS (SwiftUI) and Web.",
+  "type": "module",
+  "main": "./dist/web/index.mjs",
+  "module": "./dist/web/index.mjs",
+  "types": "./dist/web/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/web/index.d.ts",
+      "import": "./dist/web/index.mjs"
+    },
+    "./web-component": "./dist/web/pixel-icon.min.js",
+    "./sprite": "./dist/sprite/pixel-icons.svg",
+    "./meta": "./dist/meta/icons.json",
+    "./svg/*": "./dist/svg/*.svg"
+  },
+  "files": [
+    "dist",
+    "icons",
+    "Sources",
+    "Package.swift",
+    "README.md"
+  ],
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/build.mjs",
+    "build:preview": "node scripts/gen-preview.mjs",
+    "preview": "node scripts/serve-preview.mjs",
+    "design": "node Tools/design.mjs",
+    "test": "node --test scripts/test.mjs",
+    "verify": "npm run validate && npm run build && npm test && swift test"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "pixel",
+    "icon",
+    "icons",
+    "svg",
+    "swiftui",
+    "ios",
+    "web-components",
+    "16x16"
+  ],
+  "license": "MIT"
+}
