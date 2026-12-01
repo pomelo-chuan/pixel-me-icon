@@ -4,6 +4,7 @@ export const appGrid = Object.freeze({ name: "app-grid", label: "桌面图标", 
 export const arrowUpRight = Object.freeze({ name: "arrow-up-right", label: "外部链接", group: "theme", width: 16, height: 16, path: "M5 3h8v8h-2v-4h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-2v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-1h-5z" });
 export const barometer = Object.freeze({ name: "barometer", label: "气压计", group: "settings", width: 16, height: 16, path: "M5 1h6v1h-6zM3 2h2v1h-2zM11 2h2v1h-2zM2 3h1v2h-1zM7 3h1v1h-1zM13 3h1v2h-1zM1 5h1v6h-1zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h1v6h-1zM9 6h1v1h-1zM3 7h1v1h-1zM8 7h1v3h-2v-2h1zM12 7h1v1h-1zM2 11h1v2h-1zM5 11h1v1h-1zM10 11h1v1h-1zM13 11h1v2h-1zM3 13h2v1h-2zM11 13h2v1h-2zM5 14h6v1h-6z" });
 export const calendar = Object.freeze({ name: "calendar", label: "显示日期", group: "settings", width: 16, height: 16, path: "M4 1h2v1h4v-1h2v1h2v12h-12v-12h2zM3 6v7h10v-7zM4 7h2v2h-2zM7 7h2v2h-2zM10 7h2v2h-2zM4 10h2v2h-2zM7 10h2v2h-2z" });
+export const chartLine = Object.freeze({ name: "chart-line", label: "历史走势", group: "settings", width: 16, height: 16, path: "M2 1h1v7h1v-1h1v-1h1v-1h2v1h1v1h1v1h-2v-1h-2v1h-1v1h-1v1h-1v2h11v2h-12zM12 2h3v3h-1v-1h-1v-1h-1zM11 4h2v1h-1v1h-1v1h-1v-2h1z" });
 export const check = Object.freeze({ name: "check", label: "勾选", group: "navigation", width: 16, height: 16, path: "M12 4h2v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-2v-1h-1v-1h-1v-1h-1v-1h2v1h1v1h2v-1h1v-1h1v-1h1v-1h1v-1h1z" });
 export const chevronDown = Object.freeze({ name: "chevron-down", label: "下拉展开", group: "navigation", width: 16, height: 16, path: "M3 5h2v1h1v1h1v1h2v-1h1v-1h1v-1h2v1h-1v1h-1v1h-1v1h-1v1h-2v-1h-1v-1h-1v-1h-1v-1h-1z" });
 export const chevronLeft = Object.freeze({ name: "chevron-left", label: "返回 / 向左", group: "navigation", width: 16, height: 16, path: "M10 3h1v2h-1v1h-1v1h-1v2h1v1h1v1h1v2h-1v-1h-1v-1h-1v-1h-1v-1h-1v-2h1v-1h1v-1h1v-1h1z" });
@@ -11,6 +12,7 @@ export const chevronRight = Object.freeze({ name: "chevron-right", label: "前�
 export const chevronUp = Object.freeze({ name: "chevron-up", label: "收起 / 向上", group: "navigation", width: 16, height: 16, path: "M7 6h2v1h1v1h1v1h1v1h1v1h-2v-1h-1v-1h-1v-1h-2v1h-1v1h-1v1h-2v-1h1v-1h1v-1h1v-1h1z" });
 export const clock = Object.freeze({ name: "clock", label: "固定时刻", group: "settings", width: 16, height: 16, path: "M5 1h6v1h-6zM3 2h2v1h-2zM11 2h2v1h-2zM2 3h1v2h-1zM13 3h1v2h-1zM7 4h1v4h4v1h-5zM1 5h1v6h-1zM14 5h1v6h-1zM2 11h1v2h-1zM13 11h1v2h-1zM3 13h2v1h-2zM11 13h2v1h-2zM5 14h6v1h-6z" });
 export const close = Object.freeze({ name: "close", label: "关闭", group: "navigation", width: 16, height: 16, path: "M3 4h2v1h1v1h1v1h2v-1h1v-1h1v-1h2v1h-1v1h-1v1h-1v2h1v1h1v1h1v1h-2v-1h-1v-1h-1v-1h-2v1h-1v1h-1v1h-2v-1h1v-1h1v-1h1v-2h-1v-1h-1v-1h-1z" });
+export const coins = Object.freeze({ name: "coins", label: "币种汇率", group: "settings", width: 16, height: 16, path: "M4 1h6v1h-6zM2 2h2v1h-2zM10 2h2v1h-2zM1 3h1v2h-1zM4 3h6v1h-6zM12 3h1v2h-1zM2 5h10v2h-6v-1h-4zM1 6h1v2h-1zM14 6h1v1h-1zM4 7h2v1h-2zM12 7h2v1h-2zM2 8h2v1h-1v1h-1zM6 8h6v1h-6zM14 8h1v3h-1v2h-1v1h-8v-1h-1v-2h-1v-1h11zM5 11v1h8v-1z" });
 export const dateFormat = Object.freeze({ name: "date-format", label: "日期格式", group: "general", width: 16, height: 16, path: "M1 2h14v11h-14zM2 3v9h12v-9zM3 4h2v1h-2zM6 4h7v1h-7zM3 6h4v1h-4zM8 6h5v1h-5zM3 8h3v1h-3zM7 8h6v1h-6zM3 10h2v1h-2zM6 10h2v1h-2zM9 10h4v1h-4z" });
 export const email = Object.freeze({ name: "email", label: "邮件", group: "general", width: 16, height: 16, path: "M6 1h4v1h3v4h1v1h-1v1h-1v-5h-8v5h-1v-1h-1v-1h1v-4h3zM5 4h3v1h-3zM10 4h1v1h-1zM5 6h6v1h-6zM1 7h1v7h1v-1h1v1h8v-1h1v1h1v-7h1v8h-14zM4 8h1v1h-1zM11 8h1v1h-1zM5 9h1v1h-1zM10 9h1v1h-1zM6 10h4v1h-4zM5 11h1v1h-1zM10 11h1v1h-1zM4 12h1v1h-1zM11 12h1v1h-1z" });
 export const globe = Object.freeze({ name: "globe", label: "语言 / 全球", group: "general", width: 16, height: 16, path: "M5 1h6v1h-2v1h-2v-1h-2zM3 2h2v1h-2zM11 2h2v1h-2zM2 3h1v2h2v-1h1v1h4v-1h1v1h2v-2h1v2h1v6h-1v2h-1v-2h-2v1h-1v-1h-4v1h-1v-1h-2v2h-1v-2h-1v-6h1zM6 3h1v1h-1zM9 3h1v1h-1zM2 6v4h3v-4zM6 6v4h4v-4zM11 6v4h3v-4zM6 12h1v1h-1zM9 12h1v1h-1zM3 13h2v1h-2zM7 13h2v1h2v1h-6v-1h2zM11 13h2v1h-2z" });
@@ -23,11 +25,15 @@ export const monitor = Object.freeze({ name: "monitor", label: "跟随系统", g
 export const moon = Object.freeze({ name: "moon", label: "暗黑模式", group: "theme", width: 16, height: 16, path: "M5 1h4v1h-1v1h-2v1h-1v1h-1v5h1v1h1v1h2v1h2v-1h2v-1h2v1h-1v2h-2v1h-6v-1h-2v-1h-1v-2h-1v-6h1v-2h1v-1h2zM12 3h1v1h1v1h-1v1h-1v-1h-1v-1h1z" });
 export const mountain = Object.freeze({ name: "mountain", label: "海拔 / 垂直带", group: "settings", width: 16, height: 16, path: "M9 2h1v1h1v1h1v1h1v1h1v2h1v5h-14v-4h1v-1h1v-1h1v-1h1v1h1v1h1v2h1v1h-2v-2h-1v-1h-1v1h-1v1h-1v2h12v-3h-1v-2h-1v-1h-1v-1h-1v-1h-1v1h-1v1h-1v1h-1v-2h1v-1h1v-1h1z" });
 export const paw = Object.freeze({ name: "paw", label: "宠物伙伴", group: "settings", width: 16, height: 16, path: "M5 2h2v3h-2zM9 2h2v3h-2zM2 5h2v3h-2zM12 5h2v3h-2zM6 7h4v1h1v1h1v1h1v3h-1v1h-2v-1h-1v-1h-2v1h-1v1h-2v-1h-1v-3h1v-1h1v-1h1z" });
+export const percent = Object.freeze({ name: "percent", label: "费率加成", group: "settings", width: 16, height: 16, path: "M2 2h4v4h-4zM12 2h2v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-2v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1zM3 3v2h2v-2zM10 9h4v4h-4zM11 10v2h2v-2z" });
+export const refresh = Object.freeze({ name: "refresh", label: "刷新汇率", group: "navigation", width: 16, height: 16, path: "M4 2h7v1h1v1h2v-1h1v3h-4v-2h-1v-1h-5v1h-1v3h-2v-3h1v-1h1zM12 8h2v3h-1v1h-1v1h-7v-1h-1v-1h-2v1h-1v-3h4v2h1v1h5v-1h1z" });
 export const ruler = Object.freeze({ name: "ruler", label: "高度单位", group: "settings", width: 16, height: 16, path: "M4 1h8v14h-8zM5 2v12h6v-2h-4v-1h4v-1h-2v-1h2v-1h-4v-1h4v-1h-2v-1h2v-1h-4v-1h4v-1z" });
 export const scene = Object.freeze({ name: "scene", label: "场景风景", group: "settings", width: 16, height: 16, path: "M1 2h14v12h-14zM2 3v10h1v-4h1v-1h1v-1h1v-1h1v1h1v1h1v2h-1v1h-1v1h-1v1h1v-1h1v-1h1v-1h1v-1h1v-1h1v1h1v4h1v-10zM11 4h2v2h-2z" });
 export const screensaver = Object.freeze({ name: "screensaver", label: "四景屏保", group: "theme", width: 16, height: 16, path: "M1 2h14v9h-6v2h3v1h-8v-1h3v-2h-6zM2 3v7h12v-7zM7 4h1v1h1v1h1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h1v-1h1zM11 4h1v1h-1z" });
+export const search = Object.freeze({ name: "search", label: "搜索币种", group: "navigation", width: 16, height: 16, path: "M4 2h5v1h1v1h1v4h-1v1h-1v1h-5v-1h-1v-1h-1v-4h1v-1h1zM5 3v1h-1v1h-1v2h1v1h1v1h3v-1h1v-1h1v-2h-1v-1h-1v-1zM10 9h1v1h1v1h1v1h1v2h-2v-1h-1v-1h-1v-1h-1v-1h1z" });
 export const settings = Object.freeze({ name: "settings", label: "设置齿轮", group: "theme", width: 16, height: 16, path: "M6 1h4v2h1v-1h2v1h1v2h-1v1h2v4h-2v1h1v2h-1v1h-2v-1h-1v2h-4v-2h-1v1h-2v-1h-1v-2h1v-1h-2v-4h2v-1h-1v-2h1v-1h2v1h1zM6 5v1h-1v4h1v1h4v-1h1v-4h-1v-1z" });
 export const sun = Object.freeze({ name: "sun", label: "浅色 / 日照", group: "theme", width: 16, height: 16, path: "M7 1h2v2h-2zM2 2h1v1h-1zM13 2h1v1h-1zM3 3h1v1h-1zM12 3h1v1h-1zM6 4h4v1h1v1h1v4h-1v1h-1v1h-4v-1h-1v-1h-1v-4h1v-1h1zM1 7h2v2h-2zM13 7h2v2h-2zM3 12h1v1h-1zM12 12h1v1h-1zM2 13h1v1h-1zM7 13h2v2h-2zM13 13h1v1h-1z" });
+export const swap = Object.freeze({ name: "swap", label: "币种互换", group: "navigation", width: 16, height: 16, path: "M9 2h2v1h1v1h1v1h1v1h-2v1h-1v1h-2v-1h1v-1h-8v-2h8v-1h-1zM5 8h2v1h-1v1h8v2h-8v1h1v1h-2v-1h-1v-1h-1v-1h-1v-1h2v-1h1z" });
 
 export const icons = Object.freeze({
   "altitude": altitude,
@@ -35,6 +41,7 @@ export const icons = Object.freeze({
   "arrow-up-right": arrowUpRight,
   "barometer": barometer,
   "calendar": calendar,
+  "chart-line": chartLine,
   "check": check,
   "chevron-down": chevronDown,
   "chevron-left": chevronLeft,
@@ -42,6 +49,7 @@ export const icons = Object.freeze({
   "chevron-up": chevronUp,
   "clock": clock,
   "close": close,
+  "coins": coins,
   "date-format": dateFormat,
   "email": email,
   "globe": globe,
@@ -54,11 +62,15 @@ export const icons = Object.freeze({
   "moon": moon,
   "mountain": mountain,
   "paw": paw,
+  "percent": percent,
+  "refresh": refresh,
   "ruler": ruler,
   "scene": scene,
   "screensaver": screensaver,
+  "search": search,
   "settings": settings,
-  "sun": sun
+  "sun": sun,
+  "swap": swap
 });
 
 export const iconNames = Object.freeze(Object.keys(icons));

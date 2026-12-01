@@ -5,6 +5,7 @@ export type PixelIconName =
   | "arrow-up-right"
   | "barometer"
   | "calendar"
+  | "chart-line"
   | "check"
   | "chevron-down"
   | "chevron-left"
@@ -12,6 +13,7 @@ export type PixelIconName =
   | "chevron-up"
   | "clock"
   | "close"
+  | "coins"
   | "date-format"
   | "email"
   | "globe"
@@ -24,11 +26,15 @@ export type PixelIconName =
   | "moon"
   | "mountain"
   | "paw"
+  | "percent"
+  | "refresh"
   | "ruler"
   | "scene"
   | "screensaver"
+  | "search"
   | "settings"
-  | "sun";
+  | "sun"
+  | "swap";
 
 export interface PixelIconDefinition {
   readonly name: PixelIconName;
@@ -50,6 +56,7 @@ export declare const appGrid: PixelIconDefinition;
 export declare const arrowUpRight: PixelIconDefinition;
 export declare const barometer: PixelIconDefinition;
 export declare const calendar: PixelIconDefinition;
+export declare const chartLine: PixelIconDefinition;
 export declare const check: PixelIconDefinition;
 export declare const chevronDown: PixelIconDefinition;
 export declare const chevronLeft: PixelIconDefinition;
@@ -57,6 +64,7 @@ export declare const chevronRight: PixelIconDefinition;
 export declare const chevronUp: PixelIconDefinition;
 export declare const clock: PixelIconDefinition;
 export declare const close: PixelIconDefinition;
+export declare const coins: PixelIconDefinition;
 export declare const dateFormat: PixelIconDefinition;
 export declare const email: PixelIconDefinition;
 export declare const globe: PixelIconDefinition;
@@ -69,11 +77,15 @@ export declare const monitor: PixelIconDefinition;
 export declare const moon: PixelIconDefinition;
 export declare const mountain: PixelIconDefinition;
 export declare const paw: PixelIconDefinition;
+export declare const percent: PixelIconDefinition;
+export declare const refresh: PixelIconDefinition;
 export declare const ruler: PixelIconDefinition;
 export declare const scene: PixelIconDefinition;
 export declare const screensaver: PixelIconDefinition;
+export declare const search: PixelIconDefinition;
 export declare const settings: PixelIconDefinition;
 export declare const sun: PixelIconDefinition;
+export declare const swap: PixelIconDefinition;
 
 export declare const icons: Readonly<Record<PixelIconName, PixelIconDefinition>>;
 export declare const iconNames: readonly PixelIconName[];

@@ -4,7 +4,13 @@ import SwiftUI
 
 final class PixelIconTests: XCTestCase {
     func testAllGlyphsCountAndRawValues() {
-        XCTAssertEqual(PixelIconGlyph.allCases.count, 29)
+        XCTAssertEqual(PixelIconGlyph.allCases.count, 35)
+        XCTAssertEqual(PixelIconGlyph(rawValue: "swap"), .swap)
+        XCTAssertEqual(PixelIconGlyph(rawValue: "chart-line"), .chartLine)
+        XCTAssertEqual(PixelIconGlyph(rawValue: "coins"), .coins)
+        XCTAssertEqual(PixelIconGlyph(rawValue: "percent"), .percent)
+        XCTAssertEqual(PixelIconGlyph(rawValue: "refresh"), .refresh)
+        XCTAssertEqual(PixelIconGlyph(rawValue: "search"), .search)
         XCTAssertEqual(PixelIconGlyph(rawValue: "email"), .email)
         XCTAssertEqual(PixelIconGlyph(rawValue: "mountain"), .mountain)
         XCTAssertEqual(PixelIconGlyph(rawValue: "barometer"), .barometer)
