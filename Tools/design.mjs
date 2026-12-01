@@ -34,7 +34,8 @@ const orderedNames = [
   'scene', 'paw', 'location', 'clock', 'hours-24', 'calendar',
   // Row 4: Format, Language & App (6)
   'date-format', 'globe', 'lightbulb', 'app-grid', 'license', 'heart',
-  'email',
+  // Row 5: Contact & Altitude (5)
+  'email', 'mountain', 'barometer', 'ruler', 'altitude',
 ];
 
 const iconMap = new Map(
