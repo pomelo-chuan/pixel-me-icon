@@ -9,7 +9,7 @@
 - **统一规格**：全部图标严格绘制在 `16×16` 整数像素网格、`14×14` 安全区内（四周留 1px 边距），纯单色设计。
 - **单一数据源（SSOT）**：所有图标定义在 `icons/*.json`，经由零依赖 Node.js 编译器通过**正交轮廓追踪**消除相邻像素内部边，一次构建同步生成各端产物。
 - **极致轻量**：
-  - **iOS**：全部 25 枚图标的静态轮廓共 2513 字节，零 Bundle IO，支持 `iOS 16+` / `macOS 13+` 及 Widget Extension。
+  - **iOS**：全部 25 枚图标的静态轮廓共 2513 字节，零 Bundle IO，支持 `iOS 15+` / `macOS 13+` 及 Widget Extension。
   - **Web**：零依赖 Web Component 全量压缩仅 **4.5 KB raw（1.6 KB gzip）**，同时提供 Tree-shakable ESM + TypeScript 定义、独立 SVG 与 SVG Sprite。
 - **极简预览页**：`preview/` 直接基于 `dist/web/` 打包产物自动构建，打开即可搜索、切尺寸（`16/24/32/48`）、切浅深色并点击复制图标名。
 
@@ -46,7 +46,7 @@ pixel-icon/
 
 ### 1. iOS 集成（Swift Package）
 
-支持 **iOS 16+ / macOS 13+ / watchOS 9+ / tvOS 16+**，兼容 WidgetKit 扩展。
+支持 **iOS 15+ / macOS 13+ / watchOS 9+ / tvOS 16+**，兼容 WidgetKit 扩展。
 
 #### 方式 A：XcodeGen（`project.yml`，推荐用于 `pixel-timer`）
 

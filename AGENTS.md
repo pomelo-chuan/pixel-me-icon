@@ -43,12 +43,12 @@
 
 - `npm run design`：通过 OpenPencil 重新生成 `Design/Pixel-Icons.fig` 与 `Design/Pixel-Icons.png`。
 - `npm run verify`：依次执行 `validate` → `build` → `node --test` → `swift test`，全部通过方可交付。
-- `xcodebuild -scheme PixelIcon -destination 'generic/platform=iOS Simulator' build`：涉及 `Sources/PixelIcon/`（尤其是 `UIKit` 扩展）变更时，补充验证 iOS 16+ 模拟器编译通过。
+- `xcodebuild -scheme PixelIcon -destination 'generic/platform=iOS Simulator' build`：涉及 `Sources/PixelIcon/`（尤其是 `UIKit` 扩展）变更时，补充验证 iOS 15+ 模拟器编译通过。
 - `npm run preview`：启动本地预览服务查看 `preview/index.html`，修改预览脚本后需在浏览器确认渲染正常且无控制台报错。
 
 ## 下游关联项目
 
 本图标库服务以下两个关联仓库（默认不在未明确确认前直接修改下游仓库）：
 
-1. **`../pixel-timer`**（iOS 16+ SwiftUI App + Widget）：通过 `project.yml`（XcodeGen）引入本仓库 Swift Package，设计稿脚本（`Tools/native-settings.mjs`、`Tools/design.mjs`）消费 `dist/meta/icons.json`。
+1. **`../pixel-timer`**（iOS 15+ SwiftUI App + Widget）：通过 `project.yml`（XcodeGen）引入本仓库 Swift Package，设计稿脚本（`Tools/native-settings.mjs`、`Tools/design.mjs`）消费 `dist/meta/icons.json`。
 2. **`../pixel-me-website`**（零构建纯静态官网，部署于 Cloudflare Pages）：同步 `dist/web/pixel-icon.min.js` 并以 `<pixel-icon name="...">` 替代手写内联 SVG。
