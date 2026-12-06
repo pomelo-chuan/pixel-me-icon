@@ -3,12 +3,18 @@ import UIKit
 import SwiftUI
 
 public extension PixelIconGlyph {
-    /// Renders this pixel icon into a crisp, non-antialiased `UIImage`.
+    /// Renders this icon into a `UIImage` in either crisp `.pixel` or antialiased `.smooth` style.
     /// - Parameters:
-    ///   - size: Output logical point size (recommended integer multiples of 16, e.g. 16, 32, 48).
-    ///   - color: Fill color. Pass `.black` with `renderingMode(.alwaysTemplate)` for template images.
+    ///   - size: Output logical point size (e.g. 16, 24, 32, 48).
+    ///   - color: Tint / ink color. Pass `.black` with `renderingMode(.alwaysTemplate)` for template images.
     ///   - scale: Screen scale factor (defaults to `0` for current device scale).
-    func uiImage(size: CGFloat = 16, color: UIColor = .label, scale: CGFloat = 0) -> UIImage {
+    ///   - style: Visual style variant: `.pixel` (default, non-antialiased) or `.smooth` (antialiased rounded vector).
+    func uiImage(
+        size: CGFloat = 16,
+        color: UIColor = .label,
+        scale: CGFloat = 0,
+        style: PixelIconStyle = .pixel
+    ) -> UIImage {
         let format = UIGraphicsImageRendererFormat()
         format.scale = scale
         format.opaque = false
@@ -16,19 +22,54 @@ public extension PixelIconGlyph {
         let renderer = UIGraphicsImageRenderer(size: CGSize(width: size, height: size), format: format)
         return renderer.image { ctx in
             let cg = ctx.cgContext
-            cg.setShouldAntialias(false)
-            cg.setAllowsAntialiasing(false)
-            cg.setFillColor(color.cgColor)
-
             let unit = size / CGFloat(PixelIconGlyph.gridSize)
-            let swiftPath = PixelIconShape.buildPath(
-                encoded: encodedContours,
-                originX: 0,
-                originY: 0,
-                unit: unit
-            )
-            cg.addPath(swiftPath.cgPath)
-            cg.fillPath(using: .evenOdd)
+
+            switch style {
+            case .pixel:
+                cg.setShouldAntialias(false)
+                cg.setAllowsAntialiasing(false)
+                cg.setFillColor(color.cgColor)
+
+                let swiftPath = PixelIconShape.buildPixelPath(
+                    encoded: encodedContours,
+                    originX: 0,
+                    originY: 0,
+                    unit: unit
+                )
+                cg.addPath(swiftPath.cgPath)
+                cg.fillPath(using: .evenOdd)
+
+            case .smooth:
+                cg.setShouldAntialias(true)
+                cg.setAllowsAntialiasing(true)
+                cg.setStrokeColor(color.cgColor)
+                cg.setFillColor(color.cgColor)
+                cg.setLineCap(.round)
+                cg.setLineJoin(.round)
+                cg.setLineWidth(smoothStrokeWidth * unit)
+
+                let strokePath = PixelIconShape.buildSmoothPath(
+                    encoded: encodedSmoothStrokeOps,
+                    originX: 0,
+                    originY: 0,
+                    unit: unit
+                )
+                if !strokePath.isEmpty {
+                    cg.addPath(strokePath.cgPath)
+                    cg.strokePath()
+                }
+
+                let fillPath = PixelIconShape.buildSmoothPath(
+                    encoded: encodedSmoothFillOps,
+                    originX: 0,
+                    originY: 0,
+                    unit: unit
+                )
+                if !fillPath.isEmpty {
+                    cg.addPath(fillPath.cgPath)
+                    cg.fillPath()
+                }
+            }
         }
     }
 }

@@ -1,4 +1,4 @@
-/* pixel-icon — zero-dependency 16x16 pixel icon Web Component (generated) */
+/* pixel-icon — zero-dependency 16x16 pixel & smooth icon Web Component (generated) */
 (function (global) {
   var PATHS = {
     "altitude":"M7 1h2v1h1v1h1v1h1v1h1v2h-2v-1h-1v-1h-1v-1h-2v1h-1v1h-1v1h-2v-2h1v-1h1v-1h1v-1h1zM7 6h2v5h-2zM1 12h2v1h-2zM4 12h2v1h-2zM7 12h2v1h-2zM10 12h2v1h-2zM13 12h2v1h-2zM1 14h14v1h-14z",
@@ -37,31 +37,80 @@
     "sun":"M7 1h2v2h-2zM2 2h1v1h-1zM13 2h1v1h-1zM3 3h1v1h-1zM12 3h1v1h-1zM6 4h4v1h1v1h1v4h-1v1h-1v1h-4v-1h-1v-1h-1v-4h1v-1h1zM1 7h2v2h-2zM13 7h2v2h-2zM3 12h1v1h-1zM12 12h1v1h-1zM2 13h1v1h-1zM7 13h2v2h-2zM13 13h1v1h-1z",
     "swap":"M9 2h2v1h1v1h1v1h1v1h-2v1h-1v1h-2v-1h1v-1h-8v-2h8v-1h-1zM5 8h2v1h-1v1h8v2h-8v1h1v1h-2v-1h-1v-1h-1v-1h-1v-1h2v-1h1z"
   };
+  var SMOOTH = {
+    "altitude":["M8 2.25L8 10.25M4.5 5.75L8 2.25L11.5 5.75M2.25 13.75L13.75 13.75M2.75 11.4L4.75 11.4M11.25 11.4L13.25 11.4"],
+    "app-grid":["M3.5 2.25h2a1.25 1.25 0 0 1 1.25 1.25v2a1.25 1.25 0 0 1 -1.25 1.25h-2a1.25 1.25 0 0 1 -1.25 -1.25v-2a1.25 1.25 0 0 1 1.25 -1.25ZM10.5 2.25h2a1.25 1.25 0 0 1 1.25 1.25v2a1.25 1.25 0 0 1 -1.25 1.25h-2a1.25 1.25 0 0 1 -1.25 -1.25v-2a1.25 1.25 0 0 1 1.25 -1.25ZM3.5 9.25h2a1.25 1.25 0 0 1 1.25 1.25v2a1.25 1.25 0 0 1 -1.25 1.25h-2a1.25 1.25 0 0 1 -1.25 -1.25v-2a1.25 1.25 0 0 1 1.25 -1.25ZM10.5 9.25h2a1.25 1.25 0 0 1 1.25 1.25v2a1.25 1.25 0 0 1 -1.25 1.25h-2a1.25 1.25 0 0 1 -1.25 -1.25v-2a1.25 1.25 0 0 1 1.25 -1.25Z"],
+    "arrow-up-right":["M5.25 4H12V10.75M4 12L12 4"],
+    "barometer":["M1.75 8a6.25 6.25 0 1 0 12.5 0a6.25 6.25 0 1 0 -12.5 0ZM8 8L10.85 5.15","M7 8a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM7.35 4.1a0.65 0.65 0 1 0 1.3 0a0.65 0.65 0 1 0 -1.3 0ZM3.45 8a0.65 0.65 0 1 0 1.3 0a0.65 0.65 0 1 0 -1.3 0ZM11.25 8a0.65 0.65 0 1 0 1.3 0a0.65 0.65 0 1 0 -1.3 0Z"],
+    "calendar":["M3.75 3.25h8.5a1.75 1.75 0 0 1 1.75 1.75v7.25a1.75 1.75 0 0 1 -1.75 1.75h-8.5a1.75 1.75 0 0 1 -1.75 -1.75v-7.25a1.75 1.75 0 0 1 1.75 -1.75ZM5.25 1.75L5.25 4.25M10.75 1.75L10.75 4.25M2 6.5L14 6.5","M4.35 9a0.75 0.75 0 1 0 1.5 0a0.75 0.75 0 1 0 -1.5 0ZM7.25 9a0.75 0.75 0 1 0 1.5 0a0.75 0.75 0 1 0 -1.5 0ZM10.15 9a0.75 0.75 0 1 0 1.5 0a0.75 0.75 0 1 0 -1.5 0ZM4.35 11.4a0.75 0.75 0 1 0 1.5 0a0.75 0.75 0 1 0 -1.5 0ZM7.25 11.4a0.75 0.75 0 1 0 1.5 0a0.75 0.75 0 1 0 -1.5 0Z"],
+    "chart-line":["M2.25 2.25V13.75H13.75M4.75 10.25L7.5 7.25L9.75 9.25L13.25 4.75M10.75 4.75H13.25V7.25"],
+    "check":["M3 8.5L6.25 11.75L13 4.5"],
+    "chevron-down":["M3.75 6L8 10.25L12.25 6"],
+    "chevron-left":["M10 3.75L5.75 8L10 12.25"],
+    "chevron-right":["M6 3.75L10.25 8L6 12.25"],
+    "chevron-up":["M3.75 10L8 5.75L12.25 10"],
+    "clock":["M1.75 8a6.25 6.25 0 1 0 12.5 0a6.25 6.25 0 1 0 -12.5 0ZM8 4.5V8H11"],
+    "close":["M4 4L12 12M12 4L4 12"],
+    "coins":["M2 4.15a4.75 2.1 0 1 0 9.5 0a4.75 2.1 0 1 0 -9.5 0ZM2 4.15V6.95A4.75 2.1 0 0 0 11.5 6.95V4.15M4.5 8.8V11.75A4.75 2.1 0 0 0 14 11.75V8.95A4.75 2.1 0 0 0 11.5 7.1M14 8.95A4.75 2.1 0 0 1 9.25 11.05"],
+    "date-format":["M3.75 2.75h8.5a2 2 0 0 1 2 2v6.5a2 2 0 0 1 -2 2h-8.5a2 2 0 0 1 -2 -2v-6.5a2 2 0 0 1 2 -2ZM4.25 5.75L5.75 5.75M8 5.75L11.75 5.75M4.25 8.25L7.25 8.25M9.5 8.25L11.75 8.25M4.25 10.75L6.25 10.75M8.5 10.75L11.75 10.75"],
+    "email":["M3.5 3h9a1.75 1.75 0 0 1 1.75 1.75v6.5a1.75 1.75 0 0 1 -1.75 1.75h-9a1.75 1.75 0 0 1 -1.75 -1.75v-6.5a1.75 1.75 0 0 1 1.75 -1.75ZM2.25 4.25L8 8.6L13.75 4.25"],
+    "globe":["M1.75 8a6.25 6.25 0 1 0 12.5 0a6.25 6.25 0 1 0 -12.5 0ZM5.15 8a2.85 6.25 0 1 0 5.7 0a2.85 6.25 0 1 0 -5.7 0ZM2.15 5.8L13.85 5.8M2.15 10.2L13.85 10.2"],
+    "heart":["M8 13.75C8 13.75 2 10.1 2 6.1C2 4.1 3.5 2.6 5.35 2.6C6.55 2.6 7.5 3.25 8 4.2C8.5 3.25 9.45 2.6 10.65 2.6C12.5 2.6 14 4.1 14 6.1C14 10.1 8 13.75 8 13.75Z"],
+    "hours-24":["M2.35 6.35C2.35 5.2 3.25 4.5 4.45 4.5C5.65 4.5 6.6 5.2 6.6 6.3C6.6 7.35 5.75 8.1 4.25 9.35L2.35 11.5H6.75M9.6 4.5V8.5H13.65M12.85 4.5L12.85 11.5"],
+    "license":["M9.25 1.75H4.25C3.42 1.75 2.75 2.42 2.75 3.25V12.75C2.75 13.58 3.42 14.25 4.25 14.25H11.75C12.58 14.25 13.25 13.58 13.25 12.75V5.75L9.25 1.75ZM9.25 1.75V5.75H13.25M5.5 8.75L10.5 8.75M5.5 11.25L8.75 11.25"],
+    "lightbulb":["M5.75 11.4H10.25V10.45C10.25 9.6 10.75 9.05 11.25 8.5A4 4 0 1 0 4.75 8.5C5.25 9.05 5.75 9.6 5.75 10.45ZM6.5 13.85L9.5 13.85"],
+    "location":["M8 14.25C8 14.25 12.85 10.15 12.85 6.65A4.85 4.85 0 0 0 3.15 6.65C3.15 10.15 8 14.25 8 14.25ZM6.3 6.65a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0 -3.4 0Z"],
+    "monitor":["M3.5 2.5h9a1.75 1.75 0 0 1 1.75 1.75v5a1.75 1.75 0 0 1 -1.75 1.75h-9a1.75 1.75 0 0 1 -1.75 -1.75v-5a1.75 1.75 0 0 1 1.75 -1.75ZM8 11L8 13.75M5 13.75L11 13.75"],
+    "moon":["M13.5 9.95A5.75 5.75 0 1 1 6.05 2.5A4.85 4.85 0 0 0 13.5 9.95Z","M12.25 2L12.72 3.28L14 3.75L12.72 4.22L12.25 5.5L11.78 4.22L10.5 3.75L11.78 3.28Z"],
+    "mountain":["M1.75 12.75L5.25 7.25L7.5 10.5L10.35 3.75L14.25 12.75H1.75Z"],
+    "paw":["M8 7.5C6.45 7.5 5.6 8.8 4.8 9.95C4.05 11.0 3.75 11.75 4.2 12.6C4.65 13.45 5.85 13.45 6.95 12.85C7.4 12.6 7.7 12.45 8 12.45C8.3 12.45 8.6 12.6 9.05 12.85C10.15 13.45 11.35 13.45 11.8 12.6C12.25 11.75 11.95 11.0 11.2 9.95C10.4 8.8 9.55 7.5 8 7.5Z","M2.05 6.75a1.05 1.35 0 1 0 2.1 0a1.05 1.35 0 1 0 -2.1 0ZM5 4.05a1.05 1.4 0 1 0 2.1 0a1.05 1.4 0 1 0 -2.1 0ZM8.9 4.05a1.05 1.4 0 1 0 2.1 0a1.05 1.4 0 1 0 -2.1 0ZM11.85 6.75a1.05 1.35 0 1 0 2.1 0a1.05 1.35 0 1 0 -2.1 0Z"],
+    "percent":["M12.75 3.25L3.25 12.75M2.65 4.5a1.85 1.85 0 1 0 3.7 0a1.85 1.85 0 1 0 -3.7 0ZM9.65 11.5a1.85 1.85 0 1 0 3.7 0a1.85 1.85 0 1 0 -3.7 0Z"],
+    "refresh":["M2.58 7.04A5.5 5.5 0 0 1 12.86 5.42M12.86 2.77V5.42H10.21M13.42 8.96A5.5 5.5 0 0 1 3.14 10.58M3.14 13.23V10.58H5.79"],
+    "ruler":["M6 1.75h4a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 1 -1.5 1.5h-4a1.5 1.5 0 0 1 -1.5 -1.5v-9.5a1.5 1.5 0 0 1 1.5 -1.5ZM8.5 5L11.5 5M9.5 8L11.5 8M8.5 11L11.5 11"],
+    "scene":["M3.75 2.25h8.5a2 2 0 0 1 2 2v7.5a2 2 0 0 1 -2 2h-8.5a2 2 0 0 1 -2 -2v-7.5a2 2 0 0 1 2 -2ZM2.25 12.25L5.75 7.75L8.5 10.5L10.75 8.25L13.75 11.75","M9.75 5.25a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z"],
+    "screensaver":["M3.5 2.5h9a1.75 1.75 0 0 1 1.75 1.75v5a1.75 1.75 0 0 1 -1.75 1.75h-9a1.75 1.75 0 0 1 -1.75 -1.75v-5a1.75 1.75 0 0 1 1.75 -1.75ZM8 11L8 13.75M5 13.75L11 13.75","M7.25 4.65L7.9 6.1L9.35 6.75L7.9 7.4L7.25 8.85L6.6 7.4L5.15 6.75L6.6 6.1ZM10.45 5.15a0.7 0.7 0 1 0 1.4 0a0.7 0.7 0 1 0 -1.4 0Z"],
+    "search":["M2.25 7a4.75 4.75 0 1 0 9.5 0a4.75 4.75 0 1 0 -9.5 0ZM10.5 10.5L13.75 13.75"],
+    "settings":["M7.1 2.33Q7.22 1.85 7.66 1.85L8.34 1.85Q8.78 1.85 8.9 2.33L9.09 3.08Q9.21 3.56 9.51 3.68L9.98 3.88Q10.28 4 10.71 3.75L11.37 3.35Q11.8 3.1 12.11 3.41L12.59 3.89Q12.9 4.2 12.65 4.63L12.25 5.29Q12 5.72 12.12 6.02L12.32 6.49Q12.44 6.79 12.92 6.91L13.67 7.1Q14.15 7.22 14.15 7.66L14.15 8.34Q14.15 8.78 13.67 8.9L12.92 9.09Q12.44 9.21 12.32 9.51L12.12 9.98Q12 10.28 12.25 10.71L12.65 11.37Q12.9 11.8 12.59 12.11L12.11 12.59Q11.8 12.9 11.37 12.65L10.71 12.25Q10.28 12 9.98 12.12L9.51 12.32Q9.21 12.44 9.09 12.92L8.9 13.67Q8.78 14.15 8.34 14.15L7.66 14.15Q7.22 14.15 7.1 13.67L6.91 12.92Q6.79 12.44 6.49 12.32L6.02 12.12Q5.72 12 5.29 12.25L4.63 12.65Q4.2 12.9 3.89 12.59L3.41 12.11Q3.1 11.8 3.35 11.37L3.75 10.71Q4 10.28 3.88 9.98L3.68 9.51Q3.56 9.21 3.08 9.09L2.33 8.9Q1.85 8.78 1.85 8.34L1.85 7.66Q1.85 7.22 2.33 7.1L3.08 6.91Q3.56 6.79 3.68 6.49L3.88 6.02Q4 5.72 3.75 5.29L3.35 4.63Q3.1 4.2 3.41 3.89L3.89 3.41Q4.2 3.1 4.63 3.35L5.29 3.75Q5.72 4 6.02 3.88L6.49 3.68Q6.79 3.56 6.91 3.08ZM6 8a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z"],
+    "sun":["M5.15 8a2.85 2.85 0 1 0 5.7 0a2.85 2.85 0 1 0 -5.7 0ZM8 1.75L8 2.75M8 13.25L8 14.25M1.75 8L2.75 8M13.25 8L14.25 8M3.58 3.58L4.29 4.29M12.42 3.58L11.71 4.29M3.58 12.42L4.29 11.71M12.42 12.42L11.71 11.71"],
+    "swap":["M2.75 5L13.25 5M10.75 2.75L13.25 5L10.75 7.25M13.25 11L2.75 11M5.25 8.75L2.75 11L5.25 13.25"]
+  };
 
   function buildSvg(name, opts) {
-    var d = PATHS[name];
-    if (!d) return '';
+    var variant = (opts && opts.variant) === 'smooth' ? 'smooth' : 'pixel';
     var size = opts && opts.size;
     var label = opts && opts.label;
-    var attrs = 'viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" focusable="false"';
-    if (size) {
-      var s = typeof size === 'number' ? size + 'px' : String(size);
-      attrs += ' width="' + s + '" height="' + s + '"';
-    } else {
-      attrs += ' width="100%" height="100%"';
+    var sizeAttr = size
+      ? ' width="' + (typeof size === 'number' ? size + 'px' : String(size)) + '" height="' + (typeof size === 'number' ? size + 'px' : String(size)) + '"'
+      : ' width="100%" height="100%"';
+    var a11yAttr = label
+      ? ' role="img" aria-label="' + String(label).replace(/"/g, '&quot;') + '"'
+      : ' aria-hidden="true"';
+
+    if (variant === 'smooth') {
+      var sm = SMOOTH[name];
+      if (!sm) return '';
+      var sp = sm[0] || '';
+      var fp = sm[1] || '';
+      var sw = sm[2] != null ? sm[2] : 1.5;
+      var inner = '';
+      if (sp) {
+        inner += '<path fill="none" stroke="currentColor" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round" d="' + sp + '"/>';
+      }
+      if (fp) {
+        inner += '<path fill="currentColor" stroke="none" d="' + fp + '"/>';
+      }
+      return '<svg viewBox="0 0 16 16" fill="none" focusable="false"' + sizeAttr + a11yAttr + '>' + inner + '</svg>';
     }
-    if (label) {
-      attrs += ' role="img" aria-label="' + String(label).replace(/"/g, '&quot;') + '"';
-    } else {
-      attrs += ' aria-hidden="true"';
-    }
-    return '<svg ' + attrs + '><path fill-rule="evenodd" d="' + d + '"/></svg>';
+
+    var d = PATHS[name];
+    if (!d) return '';
+    return '<svg viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" focusable="false"' + sizeAttr + a11yAttr + '><path fill-rule="evenodd" d="' + d + '"/></svg>';
   }
 
   if (typeof HTMLElement !== 'undefined' && typeof customElements !== 'undefined') {
     class PixelIconElement extends HTMLElement {
       static get observedAttributes() {
-        return ['name', 'size', 'label'];
+        return ['name', 'size', 'label', 'variant'];
       }
       connectedCallback() {
         this._render();
@@ -73,6 +122,7 @@
         var name = this.getAttribute('name') || '';
         var size = this.getAttribute('size');
         var label = this.getAttribute('label');
+        var variant = this.getAttribute('variant') || 'pixel';
         if (size) {
           var cssSize = /^\d+(\.\d+)?$/.test(size) ? size + 'px' : size;
           this.style.width = cssSize;
@@ -81,7 +131,7 @@
         if (!this.style.display) {
           this.style.display = 'inline-flex';
         }
-        this.innerHTML = buildSvg(name, { label: label });
+        this.innerHTML = buildSvg(name, { label: label, variant: variant });
       }
     }
 
@@ -92,7 +142,9 @@
 
   global.PixelIcon = {
     paths: PATHS,
+    smooth: SMOOTH,
     names: Object.keys(PATHS),
+    variants: ['pixel', 'smooth'],
     renderSvg: buildSvg
   };
 })(typeof window !== 'undefined' ? window : globalThis);

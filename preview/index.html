@@ -74,7 +74,7 @@
       background: var(--card);
       color: var(--ink);
       font-size: 13px;
-      width: 190px;
+      width: 180px;
       outline: none;
     }
     input[type="search"]:focus { border-color: var(--accent); }
@@ -104,8 +104,11 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(152px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
       gap: 12px;
+    }
+    .grid.compare {
+      grid-template-columns: repeat(auto-fill, minmax(192px, 1fr));
     }
     .card {
       background: var(--card);
@@ -132,6 +135,17 @@
       align-items: center;
       justify-content: center;
       color: var(--ink);
+    }
+    .pair {
+      display: flex;
+      gap: 8px;
+    }
+    .pair .stage {
+      width: 74px;
+      height: 74px;
+    }
+    .pair .stage.smooth {
+      color: var(--accent);
     }
     pixel-icon {
       display: inline-flex;
@@ -175,6 +189,11 @@
       </div>
       <div class="controls">
         <input id="search" type="search" placeholder="搜索图标..." autocomplete="off">
+        <div class="seg" id="variants">
+          <button type="button" data-variant="pixel">Pixel</button>
+          <button type="button" data-variant="smooth">Smooth</button>
+          <button type="button" data-variant="compare" class="active">对比</button>
+        </div>
         <div class="seg" id="sizes">
           <button type="button" data-size="16">16</button>
           <button type="button" data-size="24">24</button>
@@ -187,7 +206,7 @@
         </div>
       </div>
     </header>
-    <main class="grid" id="grid"></main>
+    <main class="grid compare" id="grid"></main>
   </div>
   <div class="toast" id="toast"></div>
 
@@ -197,19 +216,30 @@
     const NAMES = (window.PixelIcon && window.PixelIcon.names) || Object.keys(LABELS);
 
     let size = 32;
+    let variant = 'compare';
     let query = '';
 
     function render() {
       const q = query.trim().toLowerCase();
       const list = NAMES.filter(name => !q || name.includes(q) || (LABELS[name] || '').includes(q));
+      const grid = document.getElementById('grid');
+      grid.classList.toggle('compare', variant === 'compare');
       document.getElementById('count').textContent = list.length + ' / ' + NAMES.length;
-      document.getElementById('grid').innerHTML = list.map(name =>
-        '<div class="card" data-name="' + name + '" title="点击复制图标名">' +
-          '<div class="stage"><pixel-icon name="' + name + '" size="' + size + '"></pixel-icon></div>' +
-          '<div class="name">' + name + '</div>' +
-          '<div class="label">' + (LABELS[name] || '') + '</div>' +
-        '</div>'
-      ).join('');
+      grid.innerHTML = list.map(name => {
+        const visual = variant === 'compare'
+          ? '<div class="pair">' +
+              '<div class="stage" title="pixel"><pixel-icon name="' + name + '" variant="pixel" size="' + size + '"></pixel-icon></div>' +
+              '<div class="stage smooth" title="smooth"><pixel-icon name="' + name + '" variant="smooth" size="' + size + '"></pixel-icon></div>' +
+            '</div>'
+          : '<div class="stage"><pixel-icon name="' + name + '" variant="' + variant + '" size="' + size + '"></pixel-icon></div>';
+        return (
+          '<div class="card" data-name="' + name + '" title="点击复制图标名">' +
+            visual +
+            '<div class="name">' + name + '</div>' +
+            '<div class="label">' + (LABELS[name] || '') + '</div>' +
+          '</div>'
+        );
+      }).join('');
     }
 
     function toast(msg) {
@@ -221,6 +251,16 @@
     }
 
     document.getElementById('search').oninput = e => { query = e.target.value; render(); };
+
+    document.getElementById('variants').onclick = e => {
+      const btn = e.target.closest('[data-variant]');
+      if (!btn) return;
+      variant = btn.dataset.variant;
+      document.querySelectorAll('#variants button').forEach(b => b.classList.toggle('active', b === btn));
+      const themeVariant = variant === 'smooth' ? 'smooth' : 'pixel';
+      document.querySelectorAll('#themes pixel-icon').forEach(el => el.setAttribute('variant', themeVariant));
+      render();
+    };
 
     document.getElementById('sizes').onclick = e => {
       const btn = e.target.closest('[data-size]');

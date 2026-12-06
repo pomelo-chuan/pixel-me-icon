@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { loadAndValidateIcons } from './validate.mjs';
 import { encodeLoopsToBytes, loopsToSvgPath, pixelsToLoops } from './contour.mjs';
+import { compileSmoothIcon } from './smooth.mjs';
 
 /**
  * Evaluate both even-odd and non-zero winding numbers for orthogonal loops
@@ -39,7 +40,7 @@ function sampleLoops(loops, px, py) {
   };
 }
 
-test('all 35 icons validate and respect 14x14 safe area', () => {
+test('all 35 icons validate (pixel + smooth) and respect 14x14 safe area', () => {
   const icons = loadAndValidateIcons();
   assert.equal(icons.length, 35);
 });
@@ -67,13 +68,26 @@ test('orthogonal contour tracing matches original 16x16 pixels 100% under both e
   }
 });
 
-test('built Web, SVG, Sprite, Meta and Swift artifacts exist and stay in sync', async () => {
+test('all 35 smooth icons compile into valid SVG paths and Int16 op streams within 14x14 safe area', () => {
+  const icons = loadAndValidateIcons();
+  for (const icon of icons) {
+    const sc = compileSmoothIcon(icon.smooth);
+    assert.ok(sc.strokePath.length > 0 || sc.fillPath.length > 0, `${icon.name}: empty smooth paths`);
+    assert.ok(sc.strokeOps.length > 0 || sc.fillOps.length > 0, `${icon.name}: empty smooth Swift ops`);
+    assert.ok(sc.bounds.minX >= 0.95 && sc.bounds.minY >= 0.95, `${icon.name}: smooth min bounds out of safe area`);
+    assert.ok(sc.bounds.maxX <= 15.05 && sc.bounds.maxY <= 15.05, `${icon.name}: smooth max bounds out of safe area`);
+  }
+});
+
+test('built Web, SVG, Sprite, Meta and Swift artifacts exist and stay in sync for both pixel and smooth', async () => {
   const icons = loadAndValidateIcons();
   const webMod = await import('../dist/web/index.mjs');
   assert.equal(webMod.iconNames.length, icons.length);
+  assert.deepEqual([...webMod.iconVariants], ['pixel', 'smooth']);
 
   const meta = JSON.parse(readFileSync('dist/meta/icons.json', 'utf8'));
   assert.equal(meta.count, icons.length);
+  assert.deepEqual(meta.variants, ['pixel', 'smooth']);
 
   for (const icon of icons) {
     const svgPath = `dist/svg/${icon.name}.svg`;
@@ -82,12 +96,25 @@ test('built Web, SVG, Sprite, Meta and Swift artifacts exist and stay in sync', 
     assert.ok(svg.includes('shape-rendering="crispEdges"'));
     assert.ok(svg.includes('fill="currentColor"'));
 
-    const rendered = webMod.renderSvg(icon.name, { size: 32, label: icon.label });
-    assert.ok(rendered.includes('width="32"'));
-    assert.ok(rendered.includes(`aria-label="${icon.label}"`));
+    const smoothSvgPath = `dist/svg-smooth/${icon.name}.svg`;
+    assert.ok(existsSync(smoothSvgPath), `Missing ${smoothSvgPath}`);
+    const smoothSvg = readFileSync(smoothSvgPath, 'utf8');
+    assert.ok(smoothSvg.includes('viewBox="0 0 16 16"'));
+    assert.ok(smoothSvg.includes('stroke-linecap="round"') || smoothSvg.includes('fill="currentColor"'));
+
+    const renderedPixel = webMod.renderSvg(icon.name, { size: 32, label: icon.label });
+    assert.ok(renderedPixel.includes('width="32"'));
+    assert.ok(renderedPixel.includes('shape-rendering="crispEdges"'));
+    assert.ok(renderedPixel.includes(`aria-label="${icon.label}"`));
+
+    const renderedSmooth = webMod.renderSvg(icon.name, { size: 24, label: icon.label, variant: 'smooth' });
+    assert.ok(renderedSmooth.includes('width="24"'));
+    assert.ok(!renderedSmooth.includes('crispEdges'));
+    assert.ok(renderedSmooth.includes(`aria-label="${icon.label}"`));
   }
 
   assert.ok(existsSync('dist/sprite/pixel-icons.svg'));
+  assert.ok(existsSync('dist/sprite/smooth-icons.svg'));
   assert.ok(existsSync('dist/web/pixel-icon.min.js'));
   assert.ok(existsSync('dist/web/index.d.ts'));
   assert.ok(existsSync('Sources/PixelIcon/Generated/PixelIconGlyph.swift'));

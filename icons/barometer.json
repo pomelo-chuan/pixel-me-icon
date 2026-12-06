@@ -31,5 +31,51 @@
     "...##......##...",
     ".....######.....",
     "................"
-  ]
+  ],
+  "smooth": {
+    "strokeWidth": 1.5,
+    "shapes": [
+      {
+        "type": "circle",
+        "cx": 8,
+        "cy": 8,
+        "r": 6.25
+      },
+      {
+        "type": "line",
+        "x1": 8,
+        "y1": 8,
+        "x2": 10.85,
+        "y2": 5.15
+      },
+      {
+        "type": "circle",
+        "cx": 8,
+        "cy": 8,
+        "r": 1,
+        "fill": true
+      },
+      {
+        "type": "circle",
+        "cx": 8,
+        "cy": 4.1,
+        "r": 0.65,
+        "fill": true
+      },
+      {
+        "type": "circle",
+        "cx": 4.1,
+        "cy": 8,
+        "r": 0.65,
+        "fill": true
+      },
+      {
+        "type": "circle",
+        "cx": 11.9,
+        "cy": 8,
+        "r": 0.65,
+        "fill": true
+      }
+    ]
+  }
 }

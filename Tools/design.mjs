@@ -26,16 +26,20 @@ function runOpenPencil(args, { withFonts = false } = {}) {
 }
 
 const orderedNames = [
-  // Row 1: Navigation & Controls (6)
-  'close', 'check', 'chevron-left', 'chevron-right', 'chevron-down', 'chevron-up',
-  // Row 2: Link, Theme & System (6)
-  'arrow-up-right', 'sun', 'moon', 'monitor', 'screensaver', 'settings',
-  // Row 3: Scene, Pet & Time (6)
-  'scene', 'paw', 'location', 'clock', 'hours-24', 'calendar',
-  // Row 4: Format, Language & App (6)
-  'date-format', 'globe', 'lightbulb', 'app-grid', 'license', 'heart',
-  // Row 5: Contact & Altitude (5)
-  'email', 'mountain', 'barometer', 'ruler', 'altitude',
+  // Row 1: Navigation & Controls (5)
+  'close', 'check', 'chevron-left', 'chevron-right', 'chevron-down',
+  // Row 2: Navigation & Utility (5)
+  'chevron-up', 'arrow-up-right', 'refresh', 'swap', 'search',
+  // Row 3: Theme & System (5)
+  'sun', 'moon', 'monitor', 'screensaver', 'settings',
+  // Row 4: Scene, Pet & Time (5)
+  'scene', 'paw', 'location', 'clock', 'hours-24',
+  // Row 5: Calendar, Format & App (5)
+  'calendar', 'date-format', 'globe', 'lightbulb', 'app-grid',
+  // Row 6: General & Altitude (5)
+  'license', 'heart', 'email', 'mountain', 'barometer',
+  // Row 7: Tools & Finance (5)
+  'ruler', 'altitude', 'chart-line', 'coins', 'percent',
 ];
 
 const iconMap = new Map(
@@ -63,6 +67,8 @@ const C = {
   sky: '#4b86a8',
   skySoft: '#e4eff5',
   amberSoft: '#faeadd',
+  purpleSoft: '#ede6f5',
+  purple: '#6b4f9c',
 };
 
 let serial = 0;
@@ -94,6 +100,9 @@ function text(parent, value, x, y, size, color = C.ink, bold = false, face) {
 const mono = (parent, value, x, y, size = 11, color = C.muted, bold = false) =>
   text(parent, value, x, y, size, color, bold, 'Menlo');
 
+// =========================================================================
+// PIXEL ICON RENDERER
+// =========================================================================
 function mergeRects(pixels) {
   const rows = pixels.length;
   const cols = pixels[0].length;
@@ -122,8 +131,8 @@ function mergeRects(pixels) {
   return rects;
 }
 
-function drawIcon(parent, icon, x, y, unit, color = C.green) {
-  const g = frame(parent, `icon:${icon.name}`, x, y, 16 * unit, 16 * unit);
+function drawPixelIcon(parent, icon, x, y, unit, color = C.green) {
+  const g = frame(parent, `pixel:${icon.name}`, x, y, 16 * unit, 16 * unit);
   const rects = mergeRects(icon.pixels);
   if (!rects.length) return g;
   const left = Math.min(...rects.map(r => r[0]));
@@ -139,6 +148,213 @@ function drawIcon(parent, icon, x, y, unit, color = C.green) {
   return g;
 }
 
+// =========================================================================
+// SMOOTH VECTOR ICON RENDERER (Exact SVG Path -> OpenPencil VectorNetwork)
+// =========================================================================
+function arcToCubics(x1, y1, rxIn, ryIn, phiDeg, largeArcFlag, sweepFlag, x2, y2) {
+  let rx = Math.abs(rxIn);
+  let ry = Math.abs(ryIn);
+  if (rx === 0 || ry === 0 || (Math.abs(x1 - x2) < 1e-9 && Math.abs(y1 - y2) < 1e-9)) {
+    return [[x1, y1, x2, y2, x2, y2]];
+  }
+  const phi = (phiDeg * Math.PI) / 180;
+  const cosP = Math.cos(phi);
+  const sinP = Math.sin(phi);
+  const dx2 = (x1 - x2) / 2;
+  const dy2 = (y1 - y2) / 2;
+  const x1p = cosP * dx2 + sinP * dy2;
+  const y1p = -sinP * dx2 + cosP * dy2;
+
+  let rxSq = rx * rx;
+  let rySq = ry * ry;
+  const x1pSq = x1p * x1p;
+  const y1pSq = y1p * y1p;
+  const lambda = x1pSq / rxSq + y1pSq / rySq;
+  if (lambda > 1) {
+    const s = Math.sqrt(lambda);
+    rx *= s;
+    ry *= s;
+    rxSq = rx * rx;
+    rySq = ry * ry;
+  }
+
+  const num = Math.max(0, rxSq * rySq - rxSq * y1pSq - rySq * x1pSq);
+  const den = rxSq * y1pSq + rySq * x1pSq;
+  const coef = (largeArcFlag === sweepFlag ? -1 : 1) * Math.sqrt(num / den);
+  const cxp = coef * ((rx * y1p) / ry);
+  const cyp = coef * (-(ry * x1p) / rx);
+
+  const vecAngle = (ux, uy, vx, vy) => {
+    const dot = ux * vx + uy * vy;
+    const len = Math.hypot(ux, uy) * Math.hypot(vx, vy);
+    const ratio = Math.max(-1, Math.min(1, dot / len));
+    const sign = ux * vy - uy * vx < 0 ? -1 : 1;
+    return sign * Math.acos(ratio);
+  };
+
+  const theta1 = vecAngle(1, 0, (x1p - cxp) / rx, (y1p - cyp) / ry);
+  let dTheta = vecAngle((x1p - cxp) / rx, (y1p - cyp) / ry, (-x1p - cxp) / rx, (-y1p - cyp) / ry);
+  if (!sweepFlag && dTheta > 0) dTheta -= Math.PI * 2;
+  if (sweepFlag && dTheta < 0) dTheta += Math.PI * 2;
+
+  const segs = Math.max(1, Math.ceil(Math.abs(dTheta) / (Math.PI / 2)));
+  const delta = dTheta / segs;
+  const alpha = (4 / 3) * Math.tan(delta / 4);
+
+  const mapPt = (px, py) => [
+    cosP * px - sinP * py + (x1 + x2) / 2,
+    sinP * px + cosP * py + (y1 + y2) / 2,
+  ];
+
+  const out = [];
+  for (let i = 0; i < segs; i++) {
+    const t1 = theta1 + i * delta;
+    const t2 = t1 + delta;
+    const c1 = Math.cos(t1), s1 = Math.sin(t1);
+    const c2 = Math.cos(t2), s2 = Math.sin(t2);
+    const p1x = cxp + rx * (c1 - alpha * s1);
+    const p1y = cyp + ry * (s1 + alpha * c1);
+    const p2x = cxp + rx * (c2 + alpha * s2);
+    const p2y = cyp + ry * (s2 - alpha * c2);
+    const ex = cxp + rx * c2;
+    const ey = cyp + ry * s2;
+    const [cp1x, cp1y] = mapPt(p1x, p1y);
+    const [cp2x, cp2y] = mapPt(p2x, p2y);
+    const [endx, endy] = mapPt(ex, ey);
+    out.push([cp1x, cp1y, cp2x, cp2y, endx, endy]);
+  }
+  return out;
+}
+
+function normalizeAndScalePath(d, unit) {
+  const tokens = d.match(/[A-Za-z]|[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/gi) || [];
+  let i = 0;
+  let cmd = '';
+  let cx = 0, cy = 0, sx = 0, sy = 0;
+  const parts = [];
+  const vertices = [];
+  const fmt = v => Number((v * unit).toFixed(4));
+  const record = (x, y) => vertices.push([x * unit, y * unit]);
+
+  while (i < tokens.length) {
+    if (/^[A-Za-z]$/.test(tokens[i])) {
+      cmd = tokens[i++];
+      if (cmd === 'Z' || cmd === 'z') {
+        parts.push('Z');
+        cx = sx;
+        cy = sy;
+        continue;
+      }
+    }
+    const num = () => parseFloat(tokens[i++]);
+    if (cmd === 'M') {
+      cx = num(); cy = num(); sx = cx; sy = cy;
+      parts.push(`M${fmt(cx)} ${fmt(cy)}`);
+      record(cx, cy);
+      cmd = 'L';
+    } else if (cmd === 'L') {
+      cx = num(); cy = num();
+      parts.push(`L${fmt(cx)} ${fmt(cy)}`);
+      record(cx, cy);
+    } else if (cmd === 'H') {
+      cx = num();
+      parts.push(`L${fmt(cx)} ${fmt(cy)}`);
+      record(cx, cy);
+    } else if (cmd === 'V') {
+      cy = num();
+      parts.push(`L${fmt(cx)} ${fmt(cy)}`);
+      record(cx, cy);
+    } else if (cmd === 'C') {
+      const x1 = num(), y1 = num(), x2 = num(), y2 = num(), x = num(), y = num();
+      parts.push(`C${fmt(x1)} ${fmt(y1)} ${fmt(x2)} ${fmt(y2)} ${fmt(x)} ${fmt(y)}`);
+      cx = x; cy = y;
+      record(cx, cy);
+    } else if (cmd === 'Q') {
+      const qx = num(), qy = num(), x = num(), y = num();
+      parts.push(`Q${fmt(qx)} ${fmt(qy)} ${fmt(x)} ${fmt(y)}`);
+      cx = x; cy = y;
+      record(cx, cy);
+    } else if (cmd === 'A') {
+      const rx = num(), ry = num(), rot = num(), laf = num(), sf = num(), x = num(), y = num();
+      const cubics = arcToCubics(cx, cy, rx, ry, rot, laf, sf, x, y);
+      for (const [x1, y1, x2, y2, ex, ey] of cubics) {
+        parts.push(`C${fmt(x1)} ${fmt(y1)} ${fmt(x2)} ${fmt(y2)} ${fmt(ex)} ${fmt(ey)}`);
+        record(ex, ey);
+      }
+      cx = x; cy = y;
+    } else {
+      throw new Error(`Unsupported path command in design.mjs: ${cmd}`);
+    }
+  }
+
+  const xs = vertices.map(v => v[0]);
+  const ys = vertices.map(v => v[1]);
+  const vnW = xs.length ? Math.max(...xs) - Math.min(...xs) : 0;
+  const vnH = ys.length ? Math.max(...ys) - Math.min(...ys) : 0;
+  return { geometry: parts.join(' '), width: vnW, height: vnH };
+}
+
+function drawSmoothIcon(parent, icon, x, y, unit, color = C.green) {
+  const g = frame(parent, `smooth:${icon.name}`, x, y, 16 * unit, 16 * unit);
+  const spec = icon.smooth;
+  if (!spec || !spec.shapes) return g;
+  const baseW = (spec.strokeWidth ?? 1.5) * unit;
+
+  spec.shapes.forEach((sh, idx) => {
+    const isFill = Boolean(sh.fill);
+    const sw = (sh.strokeWidth ?? spec.strokeWidth ?? 1.5) * unit;
+    const styleProps = isFill
+      ? { fill: color }
+      : {
+          stroke: {
+            fill: color,
+            thickness: sw || baseW,
+            cap: 'round',
+            join: 'round',
+            align: 'center',
+          },
+        };
+
+    if (sh.type === 'circle') {
+      const d = sh.r * 2 * unit;
+      node(g, 'ellipse', `s${idx}`, (sh.cx - sh.r) * unit, (sh.cy - sh.r) * unit, d, d, styleProps);
+    } else if (sh.type === 'ellipse') {
+      node(
+        g,
+        'ellipse',
+        `s${idx}`,
+        (sh.cx - sh.rx) * unit,
+        (sh.cy - sh.ry) * unit,
+        sh.rx * 2 * unit,
+        sh.ry * 2 * unit,
+        styleProps
+      );
+    } else if (sh.type === 'rect') {
+      node(
+        g,
+        'rectangle',
+        `s${idx}`,
+        sh.x * unit,
+        sh.y * unit,
+        sh.width * unit,
+        sh.height * unit,
+        { cornerRadius: (sh.rx ?? 0) * unit, ...styleProps }
+      );
+    } else if (sh.type === 'line') {
+      const d = `M${sh.x1} ${sh.y1}L${sh.x2} ${sh.y2}`;
+      const { geometry, width, height } = normalizeAndScalePath(d, unit);
+      node(g, 'path', `s${idx}`, 0, 0, width, height, { geometry, ...styleProps });
+    } else if (sh.type === 'path') {
+      const { geometry, width, height } = normalizeAndScalePath(sh.d, unit);
+      node(g, 'path', `s${idx}`, 0, 0, width, height, { geometry, ...styleProps });
+    }
+  });
+  return g;
+}
+
+// =========================================================================
+// GRID & UI HELPERS
+// =========================================================================
 function drawPixelGrid(parent, x, y, unit, lineColor = '#e6e8dd', safeColor = null) {
   const size = 16 * unit;
   const grid = frame(parent, 'pixel-grid', x, y, size, size);
@@ -156,6 +372,20 @@ function drawPixelGrid(parent, x, y, unit, lineColor = '#e6e8dd', safeColor = nu
   return grid;
 }
 
+function drawSafeFrame(parent, x, y, unit, safeColor = '#365e4a44') {
+  const size = 16 * unit;
+  const grid = frame(parent, 'safe-frame', x, y, size, size);
+  const m = unit, s = 14 * unit;
+  box(grid, 'st', m, m, s, 0.75, safeColor);
+  box(grid, 'sb', m, m + s - 0.75, s, 0.75, safeColor);
+  box(grid, 'sl', m, m, 0.75, s, safeColor);
+  box(grid, 'sr', m + s - 0.75, m, 0.75, s, safeColor);
+  // Subtle center crosshair
+  box(grid, 'cx', 8 * unit, m, 0.5, s, '#d8ddd0');
+  box(grid, 'cy', m, 8 * unit, s, 0.5, '#d8ddd0');
+  return grid;
+}
+
 function pill(parent, label, x, y, bg, fg, w, h = 28, fontSize = 10.5) {
   const p = frame(parent, `pill:${label}`, x, y, w, h, bg, h / 2);
   const t = mono(p, label, 0, Math.round((h - fontSize) / 2) - 1, fontSize, fg, true);
@@ -168,7 +398,7 @@ function sourceBadge(parent, source, x, y) {
     '共用': { bg: C.greenSoft, fg: C.green, w: 38 },
     'iOS': { bg: C.skySoft, fg: C.sky, w: 34 },
     'Web': { bg: C.amberSoft, fg: C.amber, w: 38 },
-    '新增': { bg: '#ede6f5', fg: '#6b4f9c', w: 38 },
+    '新增': { bg: C.purpleSoft, fg: C.purple, w: 38 },
   };
   const st = styles[source] ?? { bg: C.cardSoft, fg: C.muted, w: 38 };
   const p = frame(parent, `src:${source}`, x, y, st.w, 18, st.bg, 9);
@@ -177,60 +407,70 @@ function sourceBadge(parent, source, x, y) {
   return p;
 }
 
-// Pure Monochrome Icon Card (250 x 154)
-function drawMonoCard(parent, icon, x, y, w = 250, h = 154) {
+// Dual-Style Side-by-Side Comparison Card (304 x 162)
+function drawDualCard(parent, icon, x, y, w = 304, h = 162) {
   box(parent, `border:${icon.name}`, x - 1, y - 1, w + 2, h + 2, C.line, 13);
   const card = frame(parent, `card:${icon.name}`, x, y, w, h, C.card, 12);
 
-  // Left: 4x zoomed preview (64x64 inside 80x80 paper well)
-  const wellS = 80;
-  box(card, 'wb', 13, 13, wellS + 2, wellS + 2, '#e3e6db', 9);
-  const well = frame(card, 'well-4x', 14, 14, wellS, wellS, C.paper, 8);
-  drawPixelGrid(well, 8, 8, 4, '#e6e8dd');
-  drawIcon(well, icon, 8, 8, 4, C.ink);
+  // Left well: Pixel 4x (64px inside 76x76 well)
+  const wellS = 76;
+  box(card, 'wb-p', 13, 13, wellS + 2, wellS + 2, '#e3e6db', 9);
+  const wellP = frame(card, 'well-pixel', 14, 14, wellS, wellS, C.paper, 8);
+  drawPixelGrid(wellP, 6, 6, 4, '#e6e8dd');
+  drawPixelIcon(wellP, icon, 6, 6, 4, C.ink);
+  mono(card, 'PIXEL', 34, 94, 8.5, '#8b9990', true);
 
-  // Right top: Light 1x (16px) + Dark 1x (16px) + Dark 2x? Clean 3-chip preview:
-  // Top row: Light 1x (36x36) + Dark 1x (36x36) + Light 2x (48x48)?
-  // Card inner right width: x=108..236 -> 128px!
-  const rx = 108;
-  const light1x = frame(card, 'l1x', rx, 14, 38, 38, C.paper, 8);
-  drawIcon(light1x, icon, 11, 11, 1, C.green);
+  // Middle well: Smooth 4x (64px inside 76x76 well)
+  const sx = 100;
+  box(card, 'wb-s', sx - 1, 13, wellS + 2, wellS + 2, '#d1dfd6', 9);
+  const wellSBox = frame(card, 'well-smooth', sx, 14, wellS, wellS, C.paper, 8);
+  drawSafeFrame(wellSBox, 6, 6, 4, '#365e4a33');
+  drawSmoothIcon(wellSBox, icon, 6, 6, 4, C.green);
+  mono(card, 'SMOOTH', sx + 17, 94, 8.5, C.green, true);
 
-  const dark1x = frame(card, 'd1x', rx + 44, 14, 38, 38, C.board, 8);
-  drawIcon(dark1x, icon, 11, 11, 1, C.mint);
+  // Right column: 16px 1x Light & Dark comparison (Pixel top, Smooth bottom)
+  const rx = 188;
+  // Light 1x chip (both icons)
+  const lChip = frame(card, 'l1x', rx, 14, 102, 34, C.paper, 8);
+  drawPixelIcon(lChip, icon, 14, 9, 1, C.ink);
+  box(lChip, 'ldiv', 50, 9, 1, 16, '#dce0d4');
+  drawSmoothIcon(lChip, icon, 72, 9, 1, C.green);
 
-  const cream1x = frame(card, 'c1x', rx + 88, 14, 38, 38, '#253c35', 8);
-  drawIcon(cream1x, icon, 11, 11, 1, C.cream);
+  // Dark 1x chip (both icons)
+  const dChip = frame(card, 'd1x', rx, 54, 102, 34, C.board, 8);
+  drawPixelIcon(dChip, icon, 14, 9, 1, C.cream);
+  box(dChip, 'ddiv', 50, 9, 1, 16, '#304940');
+  drawSmoothIcon(dChip, icon, 72, 9, 1, C.mint);
 
-  text(card, '16px 1× · 浅 / 深 / 暖', rx, 58, 10, '#8b9990');
-  sourceBadge(card, icon.source, rx, 76);
+  text(card, '16px 1× 对比', rx + 18, 92, 9.5, '#8b9990');
 
-  // Bottom divider & labels
-  box(card, 'cdiv', 14, 104, w - 28, 1, '#eceee4');
-  mono(card, icon.name, 14, 112, 12.5, C.ink, true);
-  text(card, icon.label, 14, 131, 11.5, C.muted);
+  // Bottom divider & metadata
+  box(card, 'cdiv', 14, 112, w - 28, 1, '#eceee4');
+  mono(card, icon.name, 14, 120, 12.5, C.ink, true);
+  text(card, icon.label, 14, 139, 11.5, C.muted);
+  sourceBadge(card, icon.source, w - 52, 126);
 }
 
 // =========================================================================
-// BUILD V3 SINGLE-SHEET OPENPENCIL DOCUMENT (24 UNIFIED 16x16 MONOCHROME ICONS)
+// BUILD SINGLE-SHEET OPENPENCIL DOCUMENT (35 PIXEL + 35 SMOOTH ICONS)
 // =========================================================================
 const W = 1680;
 const M = 48;
 const CW = W - M * 2; // 1584
 
 const doc = { version: '2.8', children: [] };
-const sheet = frame(doc, 'Pixel Icon 16×16 统一单色设计稿', 0, 0, W, 2400, C.paper);
+const sheet = frame(doc, 'Pixel Icon 16×16 像素与平滑双版本设计稿', 0, 0, W, 3200, C.paper);
 
 // ----- HEADER -----
-mono(sheet, 'PIXEL ICON SYSTEM   /   UNIFIED 16×16 MONOCHROME PIXEL GRID   ·   IOS & WEB', M, 36, 11.5, C.green, true);
-text(sheet, '像素图标库 · 统一单色设计稿', M, 58, 34, C.ink, true);
-text(sheet, `沿用 16×16 整数像素网格与 14×14 安全区 · 收纳 pixel-timer 与 pixel-me-website 全部 ${iconMap.size} 枚图标 · 纯单色自适应着色`, M, 108, 14, C.muted);
+mono(sheet, 'PIXEL ICON SYSTEM   /   UNIFIED 16×16 PIXEL & SMOOTH VECTOR   ·   IOS & WEB', M, 36, 11.5, C.green, true);
+text(sheet, '像素图标库 · 像素与平滑双风格设计稿', M, 58, 34, C.ink, true);
+text(sheet, `统一 16×16 坐标系与 14×14 安全区 · 全套 ${iconMap.size} 枚图标双版本 1:1 对应 · 像素锐利版 × 1.5px 现代圆润矢量版`, M, 108, 14, C.muted);
 
 const stats = [
   ['GRID 16×16', C.ink, C.white, 100],
   ['SAFE 14×14', C.greenSoft, C.green, 98],
-  [`${iconMap.size} ICONS`, C.card, C.ink, 88],
-  ['PURE MONO', C.board, C.mint, 104],
+  [`${iconMap.size} × 2 ICONS`, C.card, C.ink, 108],
+  ['STROKE 1.5PX', C.board, C.mint, 112],
 ];
 let pillX = W - M - stats.reduce((a, s) => a + s[3] + 10, -10);
 for (const [label, bg, fg, pw] of stats) {
@@ -239,31 +479,38 @@ for (const [label, bg, fg, pw] of stats) {
 }
 box(sheet, 'header-rule', M, 148, CW, 1, C.line);
 
-// ----- SECTION 01: MONOCHROME DESIGN SPEC -----
+// ----- SECTION 01: DUAL-STYLE DESIGN SPEC -----
 let y = 170;
-mono(sheet, '01   /   16×16 MONOCHROME GRID SPECIFICATION', M, y, 11.5, C.green, true);
-text(sheet, '网格规范与单色着色体系', M, y + 18, 22, C.ink, true);
+mono(sheet, '01   /   DUAL-STYLE SPECIFICATION  (PIXEL 1PX/2PX  ×  SMOOTH 1.5PX ROUND)', M, y, 11.5, C.green, true);
+text(sheet, '双版本同源规范与视觉对齐体系', M, y + 18, 22, C.ink, true);
 y += 56;
 
 const specGap = 20;
 const specW = (CW - specGap * 3) / 4; // 381
-const specH = 202;
+const specH = 206;
 
-// Spec 1: 16x16 grid + 14x14 safe area
+// Spec 1: 16x16 grid + 14x14 safe area alignment
 {
   const cx = M;
   box(sheet, 's1-b', cx - 1, y - 1, specW + 2, specH + 2, C.line, 13);
-  const c = frame(sheet, '规范1 · 16×16网格', cx, y, specW, specH, C.card, 12);
-  const well = frame(c, 'grid-demo', 18, 18, 128, 128, C.paper, 8);
-  drawPixelGrid(well, 8, 8, 7, '#e2e6da', '#365e4a77');
-  drawIcon(well, iconMap.get('globe'), 8, 8, 7, C.green);
-  text(c, '16×16 整数网格', 162, 22, 15, C.ink, true);
-  mono(c, 'LIVE AREA: 14×14 (1PX PAD)', 162, 46, 9.5, C.green, true);
-  text(c, '四周统一保留 1px 安全边距，', 162, 70, 12, C.muted);
-  text(c, '原多色齿轮与爱心统一转制为', 162, 90, 12, C.muted);
-  text(c, '高辨识度纯单色像素剪影，零', 162, 110, 12, C.muted);
-  text(c, '杂色干扰。', 162, 130, 12, C.muted);
-  text(c, '封闭线框 1px · 开放箭头纯净 2px 阶梯笔触', 18, 168, 11, C.muted);
+  const c = frame(sheet, '规范1 · 同源安全区', cx, y, specW, specH, C.card, 12);
+  text(c, '16×16 同源安全区对齐', 18, 18, 15, C.ink, true);
+  mono(c, 'LIVE AREA: 14×14 (1PX PAD)', 18, 41, 9.5, C.green, true);
+
+  const wp = frame(c, 'sp-pixel', 18, 62, 104, 104, C.paper, 8);
+  drawPixelGrid(wp, 12, 12, 5, '#e2e6da', '#365e4a77');
+  drawPixelIcon(wp, iconMap.get('globe'), 12, 12, 5, C.ink);
+
+  const ws = frame(c, 'sp-smooth', 132, 62, 104, 104, C.paper, 8);
+  drawSafeFrame(ws, 12, 12, 5, '#365e4a77');
+  drawSmoothIcon(ws, iconMap.get('globe'), 12, 12, 5, C.green);
+
+  text(c, '平滑描边外沿', 248, 70, 12, C.ink, true);
+  text(c, '严格收束在', 248, 92, 11.5, C.muted);
+  text(c, '14×14 安全区，', 248, 111, 11.5, C.muted);
+  text(c, '双风格切换', 248, 130, 11.5, C.muted);
+  text(c, '零体积跳动。', 248, 149, 11.5, C.muted);
+  text(c, '1.5px 圆头圆角描边 · 局部微点实心填充', 18, 176, 11, C.muted);
 }
 
 // Spec 2: Shared Geometric DNA
@@ -271,19 +518,19 @@ const specH = 202;
   const cx = M + (specW + specGap) * 1;
   box(sheet, 's2-b', cx - 1, y - 1, specW + 2, specH + 2, C.line, 13);
   const c = frame(sheet, '规范2 · 同源几何', cx, y, specW, specH, C.card, 12);
-  text(c, '同源轮廓与光学平衡', 18, 18, 15, C.ink, true);
-  mono(c, 'SHARED GEOMETRIC DNA', 18, 41, 9.5, C.green, true);
+  text(c, '同源轮廓与几何一致', 18, 18, 15, C.ink, true);
+  mono(c, 'SHARED GEOMETRIC DNA (SMOOTH)', 18, 41, 9.5, C.green, true);
 
   const pairs = [
-    ['clock', 'globe', '同源 14×14 圆环'],
-    ['monitor', 'screensaver', '同源显示器外框'],
+    ['clock', 'globe', '同源 r=6.25 圆环'],
+    ['monitor', 'screensaver', '同源圆角显示器'],
   ];
   pairs.forEach(([a, b, cap], idx) => {
     const px = 18 + idx * 178;
-    const wBox = frame(c, `pair-${idx}`, px, 64, 166, 90, C.paper, 8);
-    drawIcon(wBox, iconMap.get(a), 14, 13, 4, C.ink);
-    drawIcon(wBox, iconMap.get(b), 88, 13, 4, C.green);
-    text(c, cap, px + 4, 166, 11.5, C.muted);
+    const wBox = frame(c, `pair-${idx}`, px, 64, 166, 94, C.paper, 8);
+    drawSmoothIcon(wBox, iconMap.get(a), 14, 15, 4, C.ink);
+    drawSmoothIcon(wBox, iconMap.get(b), 88, 15, 4, C.green);
+    text(c, cap, px + 4, 170, 11.5, C.muted);
   });
 }
 
@@ -292,8 +539,8 @@ const specH = 202;
   const cx = M + (specW + specGap) * 2;
   box(sheet, 's3-b', cx - 1, y - 1, specW + 2, specH + 2, C.line, 13);
   const c = frame(sheet, '规范3 · 单色着色', cx, y, specW, specH, C.card, 12);
-  text(c, '纯单色自适应主题色', 18, 18, 15, C.ink, true);
-  mono(c, 'CURRENTCOLOR / .FOREGROUND', 18, 41, 9.5, C.green, true);
+  text(c, '平滑版同源单色自适应', 18, 18, 15, C.ink, true);
+  mono(c, 'CURRENTCOLOR / .FOREGROUNDSTYLE', 18, 41, 9.5, C.green, true);
 
   const demos = [
     { bg: C.paper, fg: C.green, name: '浅色松绿' },
@@ -304,38 +551,41 @@ const specH = 202;
   demos.forEach((d, i) => {
     const dx = 18 + i * 88;
     const chip = frame(c, `md-${i}`, dx, 66, 78, 78, d.bg, 9);
-    drawIcon(chip, iconMap.get('sun'), 15, 15, 3, d.fg);
+    drawSmoothIcon(chip, iconMap.get('sun'), 15, 15, 3, d.fg);
     text(c, d.name, dx + 14, 152, 11, C.muted);
   });
-  text(c, 'Web 继承 CSS color，iOS 继承 foregroundStyle', 18, 175, 11, C.muted);
+  text(c, 'Web 继承 CSS color，iOS 继承 foregroundStyle', 18, 176, 11, C.muted);
 }
 
-// Spec 4: Integer Pixel Scaling & Path Merge
+// Spec 4: Pixel vs Smooth Multi-scale comparison
 {
   const cx = M + (specW + specGap) * 3;
   box(sheet, 's4-b', cx - 1, y - 1, specW + 2, specH + 2, C.line, 13);
-  const c = frame(sheet, '规范4 · 整数倍缩放', cx, y, specW, specH, C.card, 12);
-  text(c, '整数倍锐利缩放与单路径合并', 18, 18, 15, C.ink, true);
-  mono(c, 'CRISP EDGES · SINGLE MERGED PATH', 18, 41, 9.5, C.green, true);
+  const c = frame(sheet, '规范4 · 多倍率对比', cx, y, specW, specH, C.card, 12);
+  text(c, '像素锐利 × 平滑抗锯齿对比', 18, 18, 15, C.ink, true);
+  mono(c, 'CRISP PIXEL  VS  SMOOTH VECTOR', 18, 41, 9.5, C.green, true);
 
-  const stage = frame(c, 'gear-scales', 18, 66, specW - 36, 78, C.board, 9);
-  drawIcon(stage, iconMap.get('settings'), 28, 31, 1, C.cream);
-  mono(stage, '16px', 23, 56, 9, C.mint);
-  drawIcon(stage, iconMap.get('settings'), 108, 17, 2, C.cream);
-  mono(stage, '32px', 111, 56, 9, C.mint);
-  drawIcon(stage, iconMap.get('settings'), 208, 7, 3, C.cream);
-  mono(stage, '48px', 219, 59, 9, C.mint);
-  text(stage, '原双色齿轮', 274, 24, 11, C.white, true);
-  text(stage, '已转纯单色', 274, 42, 11, C.mint);
+  const stage = frame(c, 'gear-scales', 18, 66, specW - 36, 86, C.board, 9);
+  drawPixelIcon(stage, iconMap.get('settings'), 20, 26, 1, C.cream);
+  drawSmoothIcon(stage, iconMap.get('settings'), 46, 26, 1, C.mint);
+  mono(stage, '16px', 28, 62, 9, C.mint);
 
-  text(c, '同色像素编译合并为单一矢量路径，杜绝缩放白缝', 18, 164, 11, C.muted);
+  drawPixelIcon(stage, iconMap.get('settings'), 96, 18, 2, C.cream);
+  drawSmoothIcon(stage, iconMap.get('settings'), 138, 18, 2, C.mint);
+  mono(stage, '32px', 122, 62, 9, C.mint);
+
+  drawPixelIcon(stage, iconMap.get('settings'), 204, 10, 3, C.cream);
+  drawSmoothIcon(stage, iconMap.get('settings'), 266, 10, 3, C.mint);
+  mono(stage, '48px', 246, 65, 9, C.mint);
+
+  text(c, '同库双变体切换：variant="pixel | smooth"', 18, 170, 11, C.muted);
 }
 
 y += specH + 38;
 
-// ----- SECTION 02: ALL 24 MONOCHROME ICONS (6x4 MATRIX) -----
-mono(sheet, `02   /   COMPLETE ${iconMap.size}-ICON MONOCHROME CATALOG  (UNIFIED 16×16)`, M, y, 11.5, C.green, true);
-text(sheet, `全套 ${iconMap.size} 枚单色图标精审`, M, y + 18, 22, C.ink, true);
+// ----- SECTION 02: ALL 35 ICONS SIDE-BY-SIDE MATRIX (5x7) -----
+mono(sheet, `02   /   COMPLETE ${iconMap.size}-ICON SIDE-BY-SIDE CATALOG  (PIXEL  ×  SMOOTH 1:1)`, M, y, 11.5, C.green, true);
+text(sheet, `全套 ${iconMap.size} 枚图标 · 像素与平滑逐枚精审`, M, y + 18, 22, C.ink, true);
 
 sourceBadge(sheet, '共用', W - M - 266, y + 22);
 text(sheet, 'iOS+Web', W - M - 222, y + 23, 11, C.muted);
@@ -344,130 +594,159 @@ sourceBadge(sheet, 'Web', W - M - 118, y + 22);
 sourceBadge(sheet, '新增', W - M - 70, y + 22);
 y += 58;
 
-const colW = 250, colGap = 16, cardH = 154, rowGap = 16;
-orderedNames.forEach((name, idx) => {
-  const col = idx % 6;
-  const row = Math.floor(idx / 6);
-  drawMonoCard(sheet, iconMap.get(name), M + col * (colW + colGap), y + row * (cardH + rowGap), colW, cardH);
-});
-y += Math.ceil(iconMap.size / 6) * (cardH + rowGap) - rowGap + 38;
+const cols = 5;
+const colGap = 16;
+const colW = (CW - colGap * (cols - 1)) / cols; // (1584 - 64)/5 = 304
+const cardH = 162;
+const rowGap = 16;
 
-// ----- SECTION 03: DARK SHOWCASE — 24-ICON UNIFIED FAMILY WALL (2x & 1x) -----
-const darkH = 312;
-const darkBoard = frame(sheet, '暗底单色家族总览墙', M, y, CW, darkH, C.board, 18);
-mono(darkBoard, '03   /   UNIFIED MONOCHROME FAMILY WALL  (32PX 2× & 16PX 1×)', 32, 24, 11.5, C.mint, true);
-text(darkBoard, `${iconMap.size} 枚单色图标家族一致性总览`, 32, 44, 22, C.white, true);
-text(darkBoard, '全员同一基线排布，检验线宽、像素密度与光学体积的整体统一感', 366, 51, 12.5, '#8fb09f');
+orderedNames.forEach((name, idx) => {
+  const col = idx % cols;
+  const row = Math.floor(idx / cols);
+  drawDualCard(sheet, iconMap.get(name), M + col * (colW + colGap), y + row * (cardH + rowGap), colW, cardH);
+});
+y += Math.ceil(iconMap.size / cols) * (cardH + rowGap) - rowGap + 38;
+
+// ----- SECTION 03: DARK SHOWCASE — 35-ICON SMOOTH FAMILY WALL + 1X STRIPS -----
+const darkH = 384;
+const darkBoard = frame(sheet, '暗底双版本家族总览墙', M, y, CW, darkH, C.board, 18);
+mono(darkBoard, `03   /   UNIFIED ${iconMap.size}-ICON SMOOTH FAMILY WALL  (32PX 2× & 16PX 1× COMPARISON)`, 32, 24, 11.5, C.mint, true);
+text(darkBoard, `全套 ${iconMap.size} 枚平滑图标家族一致性总览`, 32, 44, 22, C.white, true);
+text(darkBoard, '全员同一基线排布，检验 1.5px 线宽、圆角曲率与光学体积的整体统一感，并同屏比对像素版 1× 实寸', 416, 51, 12.5, '#8fb09f');
 
 const wallW = CW - 64; // 1520
-const wallColumns = Math.ceil(iconMap.size / 2);
-const cellW = Math.floor(wallW / wallColumns);
-const wall2x = frame(darkBoard, 'family-wall-2x', 32, 86, wallW, 146, C.boardWell, 12);
+const wallCols = 18; // 18 on row 1, 17 on row 2
+const cellW = Math.floor(wallW / wallCols);
+const wall2x = frame(darkBoard, 'family-wall-smooth-2x', 32, 86, wallW, 152, C.boardWell, 12);
 orderedNames.forEach((name, idx) => {
-  const col = idx % wallColumns;
-  const row = Math.floor(idx / wallColumns);
+  const col = idx % wallCols;
+  const row = Math.floor(idx / wallCols);
   const cx = Math.round(col * cellW + (cellW - 32) / 2);
-  const cy = 18 + row * 65;
-  drawIcon(wall2x, iconMap.get(name), cx, cy, 2, C.cream);
-  const lbl = mono(wall2x, name, col * cellW + 4, cy + 37, 9, '#7da190');
-  Object.assign(lbl, { width: cellW - 8, height: 12, textGrowth: 'fixed-width', textAlign: 'center' });
+  const cy = 20 + row * 68;
+  drawSmoothIcon(wall2x, iconMap.get(name), cx, cy, 2, C.cream);
+  const lbl = mono(wall2x, name, col * cellW + 2, cy + 38, 8, '#7da190');
+  Object.assign(lbl, { width: cellW - 4, height: 12, textGrowth: 'fixed-width', textAlign: 'center' });
 });
 
-// Single-row 24-icon 16px (1x) real-size strip
-const strip1x = frame(darkBoard, 'family-strip-1x', 32, 246, wallW, 44, C.boardCard, 10);
-mono(strip1x, '16px · 1×', 16, 16, 10, C.mint, true);
-const step1x = (wallW - 112) / iconMap.size;
+// Single-row 35-icon 16px (1x) Smooth strip
+const stripSmooth = frame(darkBoard, 'family-strip-smooth-1x', 32, 252, wallW, 46, C.boardCard, 10);
+mono(stripSmooth, 'SMOOTH 1×', 16, 17, 10, C.mint, true);
+const step1x = (wallW - 118) / iconMap.size;
 orderedNames.forEach((name, i) => {
-  const ix = Math.round(98 + i * step1x + (step1x - 16) / 2);
-  drawIcon(strip1x, iconMap.get(name), ix, 14, 1, C.mint);
+  const ix = Math.round(104 + i * step1x + (step1x - 16) / 2);
+  drawSmoothIcon(stripSmooth, iconMap.get(name), ix, 15, 1, C.mint);
+});
+
+// Single-row 35-icon 16px (1x) Pixel strip right underneath for 1:1 volume check
+const stripPixel = frame(darkBoard, 'family-strip-pixel-1x', 32, 310, wallW, 46, C.boardWell, 10);
+mono(stripPixel, 'PIXEL  1×', 16, 17, 10, C.cream, true);
+orderedNames.forEach((name, i) => {
+  const ix = Math.round(104 + i * step1x + (step1x - 16) / 2);
+  drawPixelIcon(stripPixel, iconMap.get(name), ix, 15, 1, C.cream);
 });
 
 y += darkH + 38;
 
 // ----- SECTION 04: REAL-WORLD 1:1 CONTEXT (IOS & WEB) -----
-mono(sheet, '04   /   REAL-WORLD 1:1 CONTEXT  (IOS & WEB MONOCHROME)', M, y, 11.5, C.green, true);
-text(sheet, 'iOS 与 Web 实寸落地预览（16px 单色）', M, y + 18, 22, C.ink, true);
+mono(sheet, '04   /   REAL-WORLD 1:1 CONTEXT  (IOS & WEB — SMOOTH VS PIXEL)', M, y, 11.5, C.green, true);
+text(sheet, 'iOS 与 Web 实寸落地预览（16px 双风格对比）', M, y + 18, 22, C.ink, true);
 y += 56;
 
-const ctxH = 382;
+const ctxH = 442;
 const leftW = 860;
 const rightW = CW - leftW - 24;
 
-// Left Panel: iOS Settings (Light + Dark) + Floating Mono Settings Button
+// Left Panel: iOS Settings (Light Smooth + Dark Smooth) + Home Button Pixel vs Smooth
 {
   box(sheet, 'ios-b', M - 1, y - 1, leftW + 2, ctxH + 2, C.line, 15);
-  const panel = frame(sheet, 'iOS 实寸预览 · pixel-timer', M, y, leftW, ctxH, C.card, 14);
-  text(panel, 'iOS · pixel-timer 设置页与首页按键实寸预览（16pt 纯单色）', 22, 18, 14.5, C.ink, true);
-  mono(panel, 'SWIFTUI CANVAS · .FOREGROUNDSTYLE ADAPTIVE', 22, 40, 10, C.green, true);
+  const panel = frame(sheet, 'iOS 实寸预览 · Smooth', M, y, leftW, ctxH, C.card, 14);
+  text(panel, 'iOS · 设置页与功能列表实寸预览（16pt Smooth 平滑版）', 22, 18, 14.5, C.ink, true);
+  mono(panel, 'SWIFTUI · PIXELICON(.SCENE, SIZE: 16, STYLE: .SMOOTH)', 22, 40, 10, C.green, true);
 
   const rows = [
     ['scene', '场景', '汐轨城', 'chevron-right'],
     ['paw', '宠物', '橘白猫', 'chevron-right'],
     ['sun', '跟随本地时间', '已开启', 'check'],
     ['hours-24', '24 小时制', '开', 'check'],
-    ['calendar', '显示日期', '开', 'check'],
-    ['globe', '语言', '简体中文', 'chevron-right'],
+    ['mountain', '海拔与气压', '1,240m', 'chevron-right'],
+    ['coins', '币种与汇率', 'CNY / USD', 'chevron-right'],
     ['screensaver', '屏保', '5 分钟', 'chevron-right'],
     ['email', '联系&反馈', '', null],
   ];
 
-  // Light iOS list
-  const lList = frame(panel, 'ios-list-light', 22, 62, 304, 298, '#f2f2f7', 12);
-  const lCard = frame(lList, 'ios-group-light', 12, 12, 280, 274, '#ffffff', 10);
+  // Light iOS list (Smooth)
+  const lList = frame(panel, 'ios-list-light', 22, 68, 304, 348, '#f2f2f7', 12);
+  const lCard = frame(lList, 'ios-group-light', 12, 12, 280, 324, '#ffffff', 10);
   rows.forEach(([ic, title, val, trail], idx) => {
-    const ry = idx * 34;
+    const ry = idx * 40.5;
     if (idx > 0) box(lCard, `ldiv-${idx}`, 42, ry, 238, 0.75, '#e5e5ea');
-    drawIcon(lCard, iconMap.get(ic), 14, ry + 9, 1, C.green);
-    text(lCard, title, 40, ry + 8, 13, '#1c1c1e');
-    const vt = text(lCard, val, 174, ry + 9, 12, '#8e8e93');
+    drawSmoothIcon(lCard, iconMap.get(ic), 14, ry + 12, 1, C.green);
+    text(lCard, title, 40, ry + 11, 13, '#1c1c1e');
+    const vt = text(lCard, val, 174, ry + 12, 12, '#8e8e93');
     Object.assign(vt, { width: 74, height: 16, textGrowth: 'fixed-width', textAlign: 'right' });
-    if (trail) drawIcon(lCard, iconMap.get(trail), 254, ry + 9, 1, trail === 'check' ? C.green : '#c7c7cc');
+    if (trail) drawSmoothIcon(lCard, iconMap.get(trail), 254, ry + 12, 1, trail === 'check' ? C.green : '#c7c7cc');
   });
 
-  // Dark iOS list
-  const dList = frame(panel, 'ios-list-dark', 342, 62, 304, 298, '#141718', 12);
-  const dCard = frame(dList, 'ios-group-dark', 12, 12, 280, 274, '#1f2426', 10);
+  // Dark iOS list (Smooth)
+  const dList = frame(panel, 'ios-list-dark', 342, 68, 304, 348, '#141718', 12);
+  const dCard = frame(dList, 'ios-group-dark', 12, 12, 280, 324, '#1f2426', 10);
   rows.forEach(([ic, title, val, trail], idx) => {
-    const ry = idx * 34;
+    const ry = idx * 40.5;
     if (idx > 0) box(dCard, `ddiv-${idx}`, 42, ry, 238, 0.75, '#2f373a');
-    drawIcon(dCard, iconMap.get(ic), 14, ry + 9, 1, C.mint);
-    text(dCard, title, 40, ry + 8, 13, '#eff3f0');
-    const vt = text(dCard, val, 174, ry + 9, 12, '#8e9c96');
+    drawSmoothIcon(dCard, iconMap.get(ic), 14, ry + 12, 1, C.mint);
+    text(dCard, title, 40, ry + 11, 13, '#eff3f0');
+    const vt = text(dCard, val, 174, ry + 12, 12, '#8e9c96');
     Object.assign(vt, { width: 74, height: 16, textGrowth: 'fixed-width', textAlign: 'right' });
-    if (trail) drawIcon(dCard, iconMap.get(trail), 254, ry + 9, 1, trail === 'check' ? C.mint : '#5e6b66');
+    if (trail) drawSmoothIcon(dCard, iconMap.get(trail), 254, ry + 12, 1, trail === 'check' ? C.mint : '#5e6b66');
   });
 
-  // Home 44x44 Mono Settings Button + Nav controls
-  const bc = frame(panel, 'ios-home-controls', 664, 62, 174, 298, C.paper, 12);
-  text(bc, '首页设置键（单色）', 16, 16, 12.5, C.ink, true);
-  mono(bc, '44×44 · #FFF1D3', 16, 36, 9.5, C.muted);
-  const g44 = frame(bc, 'g44', 65, 62, 44, 44, '#253c35', 5);
-  drawIcon(g44, iconMap.get('settings'), 6, 6, 2, C.cream);
+  // Home 44x44 Settings Button (Pixel vs Smooth) + Nav controls
+  const bc = frame(panel, 'ios-home-controls', 664, 68, 174, 348, C.paper, 12);
+  text(bc, '首页设置键对比', 16, 18, 12.5, C.ink, true);
+  mono(bc, 'PIXEL  ×  SMOOTH', 16, 38, 9.5, C.muted);
 
-  const g88 = frame(bc, 'g88', 43, 122, 88, 88, '#253c35', 10);
-  drawIcon(g88, iconMap.get('settings'), 12, 12, 4, C.cream);
+  const gp44 = frame(bc, 'gp44', 24, 68, 54, 54, '#253c35', 10);
+  drawPixelIcon(gp44, iconMap.get('settings'), 11, 11, 2, C.cream);
+  mono(bc, 'PIXEL', 33, 128, 8.5, C.muted, true);
 
-  box(bc, 'bdiv', 16, 226, 142, 1, C.line);
-  text(bc, '导航 / 互动图标', 16, 238, 11.5, C.ink, true);
-  const nb = frame(bc, 'nav-row', 16, 260, 142, 26);
+  const gs44 = frame(bc, 'gs44', 96, 68, 54, 54, '#253c35', 10);
+  drawSmoothIcon(gs44, iconMap.get('settings'), 11, 11, 2, C.mint);
+  mono(bc, 'SMOOTH', 102, 128, 8.5, C.green, true);
+
+  box(bc, 'bdiv1', 16, 158, 142, 1, C.line);
+  text(bc, '工具栏实寸（Smooth）', 16, 172, 11.5, C.ink, true);
+  const nb1 = frame(bc, 'nav-row-1', 16, 200, 142, 32);
+  [
+    ['search', C.card, C.ink],
+    ['swap', C.card, C.green],
+    ['refresh', C.card, C.ink],
+    ['chart-line', C.board, C.mint],
+  ].forEach(([ic, bg, fg], i) => {
+    const b = frame(nb1, `nb1-${i}`, i * 36, 0, 32, 32, bg, 7);
+    drawSmoothIcon(b, iconMap.get(ic), 8, 8, 1, fg);
+  });
+
+  box(bc, 'bdiv2', 16, 250, 142, 1, C.line);
+  text(bc, '导航 / 互动（Smooth）', 16, 264, 11.5, C.ink, true);
+  const nb2 = frame(bc, 'nav-row-2', 16, 292, 142, 32);
   [
     ['chevron-left', C.card, C.ink],
     ['close', C.card, C.ink],
     ['heart', C.card, C.coral],
     ['chevron-right', C.board, C.mint],
   ].forEach(([ic, bg, fg], i) => {
-    const b = frame(nb, `nb-${i}`, i * 36, 0, 30, 26, bg, 6);
-    drawIcon(b, iconMap.get(ic), 7, 5, 1, fg);
+    const b = frame(nb2, `nb2-${i}`, i * 36, 0, 32, 32, bg, 7);
+    drawSmoothIcon(b, iconMap.get(ic), 8, 8, 1, fg);
   });
 }
 
-// Right Panel: Web Topbar (Light & Dark) + Multi-Size Crispness Strip
+// Right Panel: Web Topbar (Light & Dark Smooth) + Multi-Size Smoothness Strip
 {
   const rx = M + leftW + 24;
   box(sheet, 'web-b', rx - 1, y - 1, rightW + 2, ctxH + 2, C.line, 15);
-  const panel = frame(sheet, 'Web 实寸预览 · pixel-me-website', rx, y, rightW, ctxH, C.card, 14);
-  text(panel, 'Web · pixel-me-website 顶栏实寸替换（16px）', 22, 18, 14.5, C.ink, true);
-  mono(panel, 'ZERO-BUILD SVG / WEB COMPONENT · CURRENTCOLOR', 22, 40, 10, C.green, true);
+  const panel = frame(sheet, 'Web 实寸预览 · Smooth', rx, y, rightW, ctxH, C.card, 14);
+  text(panel, 'Web · 顶栏与多倍率实寸预览（Smooth 平滑版）', 22, 18, 14.5, C.ink, true);
+  mono(panel, '<PIXEL-ICON NAME="SUN" VARIANT="SMOOTH" SIZE="16">', 22, 40, 10, C.green, true);
 
   const barW = rightW - 44; // 656
   // Light topbar
@@ -476,13 +755,13 @@ const rightW = CW - leftW - 24;
   mono(lbar, 'PIXEL CLOCK', 66, 14, 12, C.ink, true);
   const lseg = frame(lbar, 'lseg', barW - 246, 8, 106, 28, '#e7eadf', 7);
   box(lseg, 'lap', 3, 3, 30, 22, C.card, 5);
-  drawIcon(lseg, iconMap.get('sun'), 10, 6, 1, C.green);
-  drawIcon(lseg, iconMap.get('moon'), 44, 6, 1, '#7b8c82');
-  drawIcon(lseg, iconMap.get('monitor'), 78, 6, 1, '#7b8c82');
+  drawSmoothIcon(lseg, iconMap.get('sun'), 10, 6, 1, C.green);
+  drawSmoothIcon(lseg, iconMap.get('moon'), 44, 6, 1, '#7b8c82');
+  drawSmoothIcon(lseg, iconMap.get('monitor'), 78, 6, 1, '#7b8c82');
   const llang = frame(lbar, 'llang', barW - 128, 8, 116, 28, C.card, 7);
-  drawIcon(llang, iconMap.get('globe'), 10, 6, 1, C.green);
+  drawSmoothIcon(llang, iconMap.get('globe'), 10, 6, 1, C.green);
   text(llang, '简体中文', 32, 6, 12, C.ink);
-  drawIcon(llang, iconMap.get('chevron-down'), 92, 6, 1, '#7b8c82');
+  drawSmoothIcon(llang, iconMap.get('chevron-down'), 92, 6, 1, '#7b8c82');
 
   // Dark topbar
   const dbar = frame(panel, 'w-dark', 22, 118, barW, 44, C.board, 9);
@@ -490,36 +769,37 @@ const rightW = CW - leftW - 24;
   mono(dbar, 'PIXEL CLOCK', 66, 14, 12, C.white, true);
   const dseg = frame(dbar, 'dseg', barW - 246, 8, 106, 28, '#14221d', 7);
   box(dseg, 'dap', 37, 3, 30, 22, '#273e35', 5);
-  drawIcon(dseg, iconMap.get('sun'), 10, 6, 1, '#6b877a');
-  drawIcon(dseg, iconMap.get('moon'), 44, 6, 1, C.mint);
-  drawIcon(dseg, iconMap.get('monitor'), 78, 6, 1, '#6b877a');
+  drawSmoothIcon(dseg, iconMap.get('sun'), 10, 6, 1, '#6b877a');
+  drawSmoothIcon(dseg, iconMap.get('moon'), 44, 6, 1, C.mint);
+  drawSmoothIcon(dseg, iconMap.get('monitor'), 78, 6, 1, '#6b877a');
   const dlang = frame(dbar, 'dlang', barW - 128, 8, 116, 28, '#273e35', 7);
-  drawIcon(dlang, iconMap.get('globe'), 10, 6, 1, C.mint);
+  drawSmoothIcon(dlang, iconMap.get('globe'), 10, 6, 1, C.mint);
   text(dlang, '简体中文', 32, 6, 12, C.white);
-  drawIcon(dlang, iconMap.get('chevron-down'), 92, 6, 1, '#7b998b');
+  drawSmoothIcon(dlang, iconMap.get('chevron-down'), 92, 6, 1, '#7b998b');
 
-  // Multi-size crispness rows (16px / 32px / 48px)
+  // Multi-size smoothness rows (16px / 24px / 32px / 48px)
   box(panel, 'wdiv', 22, 178, barW, 1, C.line);
-  text(panel, '多倍率整数像素锐利度验证', 22, 188, 13, C.ink, true);
+  text(panel, '平滑版多倍率清晰度验证（含非整数倍率 24px）', 22, 188, 13, C.ink, true);
 
-  const sample = ['sun', 'moon', 'globe', 'paw', 'calendar', 'settings', 'heart', 'screensaver'];
+  const sample = ['sun', 'moon', 'globe', 'paw', 'calendar', 'settings', 'heart', 'coins'];
   const tiers = [
-    { u: 1, label: '16px · 1×', bg: C.paper, fg: C.green, h: 42 },
-    { u: 2, label: '32px · 2×', bg: C.paper, fg: C.ink, h: 52 },
-    { u: 3, label: '48px · 3×', bg: C.board, fg: C.cream, h: 66 },
+    { u: 1, label: '16px · 1×', bg: C.paper, fg: C.green, h: 36 },
+    { u: 1.5, label: '24px · 1.5×', bg: C.paper, fg: C.ink, h: 40 },
+    { u: 2, label: '32px · 2×', bg: C.paper, fg: C.green, h: 46 },
+    { u: 3, label: '48px · 3×', bg: C.board, fg: C.cream, h: 60 },
   ];
-  let ty = 214;
+  let ty = 212;
   for (const t of tiers) {
     const strip = frame(panel, `t-${t.u}x`, 22, ty, barW, t.h, t.bg, 9);
-    mono(strip, t.label, 14, Math.round((t.h - 12) / 2), 10, t.bg === C.board ? C.mint : C.muted, true);
+    mono(strip, t.label, 12, Math.round((t.h - 12) / 2), 9.5, t.bg === C.board ? C.mint : C.muted, true);
     const sz = 16 * t.u;
-    const step = (barW - 108) / sample.length;
+    const step = (barW - 110) / sample.length;
     sample.forEach((n, i) => {
-      const ix = Math.round(96 + i * step + (step - sz) / 2);
+      const ix = Math.round(100 + i * step + (step - sz) / 2);
       const iy = Math.round((t.h - sz) / 2);
-      drawIcon(strip, iconMap.get(n), ix, iy, t.u, t.fg);
+      drawSmoothIcon(strip, iconMap.get(n), ix, iy, t.u, t.fg);
     });
-    ty += t.h + 10;
+    ty += t.h + 8;
   }
 }
 

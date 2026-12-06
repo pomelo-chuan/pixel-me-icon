@@ -1,15 +1,24 @@
 import SwiftUI
 
-/// A resolution-independent, zero-seam 16×16 pixel icon `Shape`.
+/// Visual style variant for ``PixelIcon`` and ``PixelIconShape``.
+public enum PixelIconStyle: String, CaseIterable, Hashable, Sendable {
+    /// Crisp 16×16 integer pixel art (non-antialiased, physical pixel snapped by default).
+    case pixel
+    /// Modern rounded vector style in the same 16×16 / 14×14 safe area (antialiased 1.5pt round stroke).
+    case smooth
+}
+
+/// A resolution-independent 16×16 monochrome icon `Shape` supporting both `.pixel` and `.smooth` styles.
 ///
-/// The icon's merged orthogonal contours are scaled uniformly to fit the largest
-/// centered square inside `rect`. Use directly with `.fill(...)`, `.foregroundStyle(...)`,
-/// gradients, or via the higher-level ``PixelIcon`` view.
+/// The icon is scaled uniformly to fit the largest centered square inside `rect`.
+/// Use directly with `.fill(...)`, `.foregroundStyle(...)`, gradients, or via the higher-level ``PixelIcon`` view.
 public struct PixelIconShape: Shape {
     public let glyph: PixelIconGlyph
+    public let style: PixelIconStyle
 
-    public init(_ glyph: PixelIconGlyph) {
+    public init(_ glyph: PixelIconGlyph, style: PixelIconStyle = .pixel) {
         self.glyph = glyph
+        self.style = style
     }
 
     public func path(in rect: CGRect) -> Path {
@@ -20,20 +29,42 @@ public struct PixelIconShape: Shape {
         let originX = rect.midX - side / 2
         let originY = rect.midY - side / 2
 
-        return Self.buildPath(
-            encoded: glyph.encodedContours,
-            originX: originX,
-            originY: originY,
-            unit: unit
-        )
+        switch style {
+        case .pixel:
+            return Self.buildPixelPath(
+                encoded: glyph.encodedContours,
+                originX: originX,
+                originY: originY,
+                unit: unit
+            )
+        case .smooth:
+            return Self.buildCombinedSmoothPath(
+                for: glyph,
+                originX: originX,
+                originY: originY,
+                unit: unit
+            )
+        }
     }
 
     /// Build a raw `Path` in the native 16×16 coordinate space (unit = 1.0, origin = 0,0).
-    public static func unitPath(for glyph: PixelIconGlyph) -> Path {
-        buildPath(encoded: glyph.encodedContours, originX: 0, originY: 0, unit: 1)
+    public static func unitPath(for glyph: PixelIconGlyph, style: PixelIconStyle = .pixel) -> Path {
+        switch style {
+        case .pixel:
+            return buildPixelPath(encoded: glyph.encodedContours, originX: 0, originY: 0, unit: 1)
+        case .smooth:
+            return buildCombinedSmoothPath(for: glyph, originX: 0, originY: 0, unit: 1)
+        }
     }
 
-    internal static func buildPath(
+    /// Build separate stroke and fill `Path`s for the smooth variant in the native 16×16 coordinate space.
+    public static func smoothUnitPaths(for glyph: PixelIconGlyph) -> (stroke: Path, fill: Path, strokeWidth: CGFloat) {
+        let stroke = buildSmoothPath(encoded: glyph.encodedSmoothStrokeOps, originX: 0, originY: 0, unit: 1)
+        let fill = buildSmoothPath(encoded: glyph.encodedSmoothFillOps, originX: 0, originY: 0, unit: 1)
+        return (stroke, fill, glyph.smoothStrokeWidth)
+    }
+
+    internal static func buildPixelPath(
         encoded: [UInt8],
         originX: CGFloat,
         originY: CGFloat,
@@ -67,28 +98,133 @@ public struct PixelIconShape: Shape {
 
         return path
     }
+
+    /// Decode compact smooth path commands (`Int16` at 1/100 unit fixed-point precision):
+    /// `0 = move(x, y)`, `1 = line(x, y)`, `2 = quad(qx, qy, x, y)`,
+    /// `3 = cubic(x1, y1, x2, y2, x, y)`, `4 = close()`.
+    internal static func buildSmoothPath(
+        encoded: [Int16],
+        originX: CGFloat,
+        originY: CGFloat,
+        unit: CGFloat
+    ) -> Path {
+        var path = Path()
+        guard !encoded.isEmpty else { return path }
+
+        let scale = unit / 100.0
+        var idx = 0
+        let count = encoded.count
+
+        @inline(__always)
+        func pt(_ i: Int) -> CGPoint {
+            CGPoint(
+                x: originX + CGFloat(encoded[i]) * scale,
+                y: originY + CGFloat(encoded[i + 1]) * scale
+            )
+        }
+
+        while idx < count {
+            let op = encoded[idx]
+            idx += 1
+            switch op {
+            case 0: // move
+                guard idx + 1 < count else { return path }
+                path.move(to: pt(idx))
+                idx += 2
+            case 1: // line
+                guard idx + 1 < count else { return path }
+                path.addLine(to: pt(idx))
+                idx += 2
+            case 2: // quad
+                guard idx + 3 < count else { return path }
+                path.addQuadCurve(to: pt(idx + 2), control: pt(idx))
+                idx += 4
+            case 3: // cubic
+                guard idx + 5 < count else { return path }
+                path.addCurve(to: pt(idx + 4), control1: pt(idx), control2: pt(idx + 2))
+                idx += 6
+            case 4: // close
+                path.closeSubpath()
+            default:
+                return path
+            }
+        }
+
+        return path
+    }
+
+    internal static func buildCombinedSmoothPath(
+        for glyph: PixelIconGlyph,
+        originX: CGFloat,
+        originY: CGFloat,
+        unit: CGFloat
+    ) -> Path {
+        var combined = Path()
+        let strokeRaw = buildSmoothPath(
+            encoded: glyph.encodedSmoothStrokeOps,
+            originX: originX,
+            originY: originY,
+            unit: unit
+        )
+        if !strokeRaw.isEmpty {
+            let stroked = strokeRaw.strokedPath(
+                StrokeStyle(
+                    lineWidth: glyph.smoothStrokeWidth * unit,
+                    lineCap: .round,
+                    lineJoin: .round
+                )
+            )
+            combined.addPath(stroked)
+        }
+        let fillRaw = buildSmoothPath(
+            encoded: glyph.encodedSmoothFillOps,
+            originX: originX,
+            originY: originY,
+            unit: unit
+        )
+        if !fillRaw.isEmpty {
+            combined.addPath(fillRaw)
+        }
+        return combined
+    }
+
+    // Backwards-compatible internal alias
+    internal static func buildPath(
+        encoded: [UInt8],
+        originX: CGFloat,
+        originY: CGFloat,
+        unit: CGFloat
+    ) -> Path {
+        buildPixelPath(encoded: encoded, originX: originX, originY: originY, unit: unit)
+    }
 }
 
-/// A crisp 16×16 monochrome pixel icon view for SwiftUI.
+/// A 16×16 monochrome icon view for SwiftUI supporting both crisp `.pixel` and rounded `.smooth` styles.
 ///
 /// Automatically inherits `.foregroundStyle(...)`, `.tint(...)`, and Dynamic Light/Dark colors.
-/// By default, snaps the rendered icon to integer physical pixels on Retina displays
-/// to eliminate half-pixel anti-aliasing blur.
 public struct PixelIcon: View {
     public let glyph: PixelIconGlyph
     public let size: CGFloat?
+    public let style: PixelIconStyle
     public let pixelSnapped: Bool
 
     @Environment(\.displayScale) private var displayScale
 
-    /// Creates a pixel icon that adapts to its container frame (or renders at an explicit `size`).
+    /// Creates an icon view that adapts to its container frame (or renders at an explicit `size`).
     /// - Parameters:
     ///   - glyph: The icon glyph to render.
-    ///   - size: Optional explicit square point size (e.g. `16`, `32`). When `nil`, fills parent `.frame(...)`.
-    ///   - pixelSnapped: Snaps unit scale to integer physical pixels when possible (default `true`).
-    public init(_ glyph: PixelIconGlyph, size: CGFloat? = nil, pixelSnapped: Bool = true) {
+    ///   - size: Optional explicit square point size (e.g. `16`, `24`, `32`). When `nil`, fills parent `.frame(...)`.
+    ///   - style: Visual style variant: `.pixel` (default) or `.smooth`.
+    ///   - pixelSnapped: Snaps unit scale to integer physical pixels in `.pixel` style (default `true`).
+    public init(
+        _ glyph: PixelIconGlyph,
+        size: CGFloat? = nil,
+        style: PixelIconStyle = .pixel,
+        pixelSnapped: Bool = true
+    ) {
         self.glyph = glyph
         self.size = size
+        self.style = style
         self.pixelSnapped = pixelSnapped
     }
 
@@ -104,29 +240,66 @@ public struct PixelIcon: View {
             guard available > 0 else { return }
 
             let grid = CGFloat(PixelIconGlyph.gridSize)
-            let scale = max(1, displayScale)
-            let unit: CGFloat
-            if pixelSnapped {
-                let physicalUnit = floor((available * scale) / grid)
-                unit = physicalUnit >= 1 ? (physicalUnit / scale) : (available / grid)
-            } else {
-                unit = available / grid
+
+            switch style {
+            case .pixel:
+                let scale = max(1, displayScale)
+                let unit: CGFloat
+                if pixelSnapped {
+                    let physicalUnit = floor((available * scale) / grid)
+                    unit = physicalUnit >= 1 ? (physicalUnit / scale) : (available / grid)
+                } else {
+                    unit = available / grid
+                }
+
+                let drawSide = unit * grid
+                let rawX = (canvasSize.width - drawSide) / 2
+                let rawY = (canvasSize.height - drawSide) / 2
+                let originX = pixelSnapped ? (round(rawX * scale) / scale) : rawX
+                let originY = pixelSnapped ? (round(rawY * scale) / scale) : rawY
+
+                let path = PixelIconShape.buildPixelPath(
+                    encoded: glyph.encodedContours,
+                    originX: originX,
+                    originY: originY,
+                    unit: unit
+                )
+                context.fill(path, with: .foreground, style: FillStyle(eoFill: true, antialiased: false))
+
+            case .smooth:
+                let unit = available / grid
+                let drawSide = unit * grid
+                let originX = (canvasSize.width - drawSide) / 2
+                let originY = (canvasSize.height - drawSide) / 2
+
+                let strokePath = PixelIconShape.buildSmoothPath(
+                    encoded: glyph.encodedSmoothStrokeOps,
+                    originX: originX,
+                    originY: originY,
+                    unit: unit
+                )
+                if !strokePath.isEmpty {
+                    context.stroke(
+                        strokePath,
+                        with: .foreground,
+                        style: StrokeStyle(
+                            lineWidth: glyph.smoothStrokeWidth * unit,
+                            lineCap: .round,
+                            lineJoin: .round
+                        )
+                    )
+                }
+
+                let fillPath = PixelIconShape.buildSmoothPath(
+                    encoded: glyph.encodedSmoothFillOps,
+                    originX: originX,
+                    originY: originY,
+                    unit: unit
+                )
+                if !fillPath.isEmpty {
+                    context.fill(fillPath, with: .foreground, style: FillStyle(eoFill: false, antialiased: true))
+                }
             }
-
-            let drawSide = unit * grid
-            // Align origin to physical pixel boundary as well
-            let rawX = (canvasSize.width - drawSide) / 2
-            let rawY = (canvasSize.height - drawSide) / 2
-            let originX = pixelSnapped ? (round(rawX * scale) / scale) : rawX
-            let originY = pixelSnapped ? (round(rawY * scale) / scale) : rawY
-
-            let path = PixelIconShape.buildPath(
-                encoded: glyph.encodedContours,
-                originX: originX,
-                originY: originY,
-                unit: unit
-            )
-            context.fill(path, with: .foreground, style: FillStyle(eoFill: true, antialiased: false))
         }
         .aspectRatio(1, contentMode: .fit)
     }

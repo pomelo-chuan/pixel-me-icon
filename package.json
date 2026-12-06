@@ -1,7 +1,7 @@
 {
   "name": "pixel-icon",
-  "version": "1.0.0",
-  "description": "Unified 16x16 monochrome pixel icon library for iOS (SwiftUI) and Web.",
+  "version": "1.1.0",
+  "description": "Unified 16x16 monochrome icon library (pixel & smooth variants) for iOS (SwiftUI) and Web.",
   "type": "module",
   "main": "./dist/web/index.mjs",
   "module": "./dist/web/index.mjs",
@@ -13,8 +13,10 @@
     },
     "./web-component": "./dist/web/pixel-icon.min.js",
     "./sprite": "./dist/sprite/pixel-icons.svg",
+    "./sprite-smooth": "./dist/sprite/smooth-icons.svg",
     "./meta": "./dist/meta/icons.json",
-    "./svg/*": "./dist/svg/*.svg"
+    "./svg/*": "./dist/svg/*.svg",
+    "./svg-smooth/*": "./dist/svg-smooth/*.svg"
   },
   "files": [
     "dist",

@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { compileSmoothIcon } from './smooth.mjs';
 
 const KEBAB_RE = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 
@@ -76,6 +77,26 @@ export function loadAndValidateIcons(iconsDir = resolve('icons')) {
       throw new Error(`${file}: icon has zero ink pixels`);
     }
 
+    // Validate smooth vector counterpart (1:1 required for every icon)
+    if (!data.smooth || !Array.isArray(data.smooth.shapes) || data.smooth.shapes.length === 0) {
+      throw new Error(`${file}: missing or empty "smooth.shapes" definition`);
+    }
+    const smoothCompiled = compileSmoothIcon(data.smooth);
+    const { minX, minY, maxX, maxY } = smoothCompiled.bounds;
+    const SAFE_MIN = 0.95; // 1.0px safe margin (0.05 tolerance for curve rounding)
+    const SAFE_MAX = 15.05;
+    if (
+      !Number.isFinite(minX) ||
+      minX < SAFE_MIN ||
+      minY < SAFE_MIN ||
+      maxX > SAFE_MAX ||
+      maxY > SAFE_MAX
+    ) {
+      throw new Error(
+        `${file}: smooth bounds [${minX.toFixed(2)}, ${minY.toFixed(2)}, ${maxX.toFixed(2)}, ${maxY.toFixed(2)}] violate 14x14 safe area [1, 15]`
+      );
+    }
+
     icons.push({
       ...data,
       camelName,
@@ -88,5 +109,5 @@ export function loadAndValidateIcons(iconsDir = resolve('icons')) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const icons = loadAndValidateIcons();
-  console.log(`✓ Validated ${icons.length} monochrome 16×16 icons (all within 14×14 safe area).`);
+  console.log(`✓ Validated ${icons.length} monochrome 16×16 icons (pixel + smooth, all within 14×14 safe area).`);
 }

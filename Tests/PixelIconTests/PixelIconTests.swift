@@ -28,14 +28,33 @@ final class PixelIconTests: XCTestCase {
         let safeRect = CGRect(x: 1, y: 1, width: 14, height: 14)
 
         for glyph in PixelIconGlyph.allCases {
-            let path = PixelIconShape.unitPath(for: glyph)
-            XCTAssertFalse(path.isEmpty, "Glyph \(glyph.rawValue) produced empty path")
+            let path = PixelIconShape.unitPath(for: glyph, style: .pixel)
+            XCTAssertFalse(path.isEmpty, "Pixel glyph \(glyph.rawValue) produced empty path")
 
             let bounds = path.boundingRect
             XCTAssertGreaterThanOrEqual(bounds.minX, safeRect.minX, "\(glyph.rawValue) violates left safe margin")
             XCTAssertGreaterThanOrEqual(bounds.minY, safeRect.minY, "\(glyph.rawValue) violates top safe margin")
             XCTAssertLessThanOrEqual(bounds.maxX, safeRect.maxX, "\(glyph.rawValue) violates right safe margin")
             XCTAssertLessThanOrEqual(bounds.maxY, safeRect.maxY, "\(glyph.rawValue) violates bottom safe margin")
+        }
+    }
+
+    func testEveryGlyphProducesValidNonEmptySmoothPathWithinSafeArea() {
+        for glyph in PixelIconGlyph.allCases {
+            let parts = PixelIconShape.smoothUnitPaths(for: glyph)
+            XCTAssertFalse(
+                parts.stroke.isEmpty && parts.fill.isEmpty,
+                "Smooth glyph \(glyph.rawValue) produced empty stroke and fill paths"
+            )
+
+            let combined = PixelIconShape.unitPath(for: glyph, style: .smooth)
+            XCTAssertFalse(combined.isEmpty, "Smooth combined path for \(glyph.rawValue) is empty")
+
+            let bounds = combined.boundingRect
+            XCTAssertGreaterThanOrEqual(bounds.minX, 0.85, "Smooth \(glyph.rawValue) violates left safe margin: \(bounds.minX)")
+            XCTAssertGreaterThanOrEqual(bounds.minY, 0.85, "Smooth \(glyph.rawValue) violates top safe margin: \(bounds.minY)")
+            XCTAssertLessThanOrEqual(bounds.maxX, 15.15, "Smooth \(glyph.rawValue) violates right safe margin: \(bounds.maxX)")
+            XCTAssertLessThanOrEqual(bounds.maxY, 15.15, "Smooth \(glyph.rawValue) violates bottom safe margin: \(bounds.maxY)")
         }
     }
 
@@ -50,6 +69,13 @@ final class PixelIconTests: XCTestCase {
         XCTAssertEqual(bounds.minY, 2, accuracy: 0.001)
         XCTAssertEqual(bounds.width, 28, accuracy: 0.001)
         XCTAssertEqual(bounds.height, 28, accuracy: 0.001)
+
+        // Smooth shape also centers cleanly in the same 32x32 centered square (16..48)
+        let smoothBounds = PixelIconShape(.clock, style: .smooth).path(in: rect).boundingRect
+        XCTAssertEqual(smoothBounds.midX, 32, accuracy: 0.1)
+        XCTAssertEqual(smoothBounds.midY, 16, accuracy: 0.1)
+        XCTAssertEqual(smoothBounds.width, 28, accuracy: 0.25)
+        XCTAssertEqual(smoothBounds.height, 28, accuracy: 0.25)
     }
 
     func testEncodedContoursIntegrity() {
@@ -66,6 +92,35 @@ final class PixelIconTests: XCTestCase {
                 idx += 1 + vCount * 2
             }
             XCTAssertEqual(idx, bytes.count, "\(glyph.rawValue) contour byte length mismatch")
+        }
+    }
+
+    func testEncodedSmoothOpsIntegrity() {
+        func verifyOps(_ ops: [Int16], name: String) {
+            var idx = 0
+            while idx < ops.count {
+                let op = ops[idx]
+                idx += 1
+                switch op {
+                case 0, 1: idx += 2
+                case 2: idx += 4
+                case 3: idx += 6
+                case 4: break
+                default:
+                    XCTFail("\(name): unknown smooth op code \(op)")
+                    return
+                }
+            }
+            XCTAssertEqual(idx, ops.count, "\(name): smooth op stream truncated")
+        }
+
+        for glyph in PixelIconGlyph.allCases {
+            XCTAssertFalse(
+                glyph.encodedSmoothStrokeOps.isEmpty && glyph.encodedSmoothFillOps.isEmpty,
+                "\(glyph.rawValue): missing smooth ops"
+            )
+            verifyOps(glyph.encodedSmoothStrokeOps, name: glyph.rawValue)
+            verifyOps(glyph.encodedSmoothFillOps, name: glyph.rawValue)
         }
     }
 }
