@@ -40,6 +40,12 @@ const orderedNames = [
   'license', 'heart', 'email', 'mountain', 'barometer',
   // Row 7: Tools & Finance (5)
   'ruler', 'altitude', 'chart-line', 'coins', 'percent',
+  // Row 8: Game & Controls (5)
+  'play', 'pause', 'undo', 'eye', 'layers',
+  // Row 9: Achievements & Audio (5)
+  'star', 'trophy', 'shuffle', 'music', 'volume',
+  // Row 10: Tactile & Decor (3)
+  'vibrate', 'hash', 'sparkle',
 ];
 
 const iconMap = new Map(
@@ -608,16 +614,18 @@ orderedNames.forEach((name, idx) => {
 y += Math.ceil(iconMap.size / cols) * (cardH + rowGap) - rowGap + 38;
 
 // ----- SECTION 03: DARK SHOWCASE — 35-ICON SMOOTH FAMILY WALL + 1X STRIPS -----
-const darkH = 384;
+const wallW = CW - 64; // 1520
+const wallCols = iconMap.size > 36 ? 16 : 18;
+const wallRows = Math.ceil(iconMap.size / wallCols);
+const wall2xH = 20 + wallRows * 68 + 8;
+const darkH = 86 + wall2xH + 14 + 46 + 12 + 46 + 24;
 const darkBoard = frame(sheet, '暗底双版本家族总览墙', M, y, CW, darkH, C.board, 18);
 mono(darkBoard, `03   /   UNIFIED ${iconMap.size}-ICON SMOOTH FAMILY WALL  (32PX 2× & 16PX 1× COMPARISON)`, 32, 24, 11.5, C.mint, true);
 text(darkBoard, `全套 ${iconMap.size} 枚平滑图标家族一致性总览`, 32, 44, 22, C.white, true);
 text(darkBoard, '全员同一基线排布，检验 1.5px 线宽、圆角曲率与光学体积的整体统一感，并同屏比对像素版 1× 实寸', 416, 51, 12.5, '#8fb09f');
 
-const wallW = CW - 64; // 1520
-const wallCols = 18; // 18 on row 1, 17 on row 2
 const cellW = Math.floor(wallW / wallCols);
-const wall2x = frame(darkBoard, 'family-wall-smooth-2x', 32, 86, wallW, 152, C.boardWell, 12);
+const wall2x = frame(darkBoard, 'family-wall-smooth-2x', 32, 86, wallW, wall2xH, C.boardWell, 12);
 orderedNames.forEach((name, idx) => {
   const col = idx % wallCols;
   const row = Math.floor(idx / wallCols);
@@ -628,8 +636,9 @@ orderedNames.forEach((name, idx) => {
   Object.assign(lbl, { width: cellW - 4, height: 12, textGrowth: 'fixed-width', textAlign: 'center' });
 });
 
-// Single-row 35-icon 16px (1x) Smooth strip
-const stripSmooth = frame(darkBoard, 'family-strip-smooth-1x', 32, 252, wallW, 46, C.boardCard, 10);
+// Single-row 16px (1x) Smooth strip
+const stripY = 86 + wall2xH + 14;
+const stripSmooth = frame(darkBoard, 'family-strip-smooth-1x', 32, stripY, wallW, 46, C.boardCard, 10);
 mono(stripSmooth, 'SMOOTH 1×', 16, 17, 10, C.mint, true);
 const step1x = (wallW - 118) / iconMap.size;
 orderedNames.forEach((name, i) => {
@@ -637,8 +646,8 @@ orderedNames.forEach((name, i) => {
   drawSmoothIcon(stripSmooth, iconMap.get(name), ix, 15, 1, C.mint);
 });
 
-// Single-row 35-icon 16px (1x) Pixel strip right underneath for 1:1 volume check
-const stripPixel = frame(darkBoard, 'family-strip-pixel-1x', 32, 310, wallW, 46, C.boardWell, 10);
+// Single-row 16px (1x) Pixel strip right underneath for 1:1 volume check
+const stripPixel = frame(darkBoard, 'family-strip-pixel-1x', 32, stripY + 58, wallW, 46, C.boardWell, 10);
 mono(stripPixel, 'PIXEL  1×', 16, 17, 10, C.cream, true);
 orderedNames.forEach((name, i) => {
   const ix = Math.round(104 + i * step1x + (step1x - 16) / 2);

@@ -18,25 +18,38 @@ export type PixelIconName =
   | "coins"
   | "date-format"
   | "email"
+  | "eye"
   | "globe"
+  | "hash"
   | "heart"
   | "hours-24"
+  | "layers"
   | "license"
   | "lightbulb"
   | "location"
   | "monitor"
   | "moon"
   | "mountain"
+  | "music"
+  | "pause"
   | "paw"
   | "percent"
+  | "play"
   | "refresh"
   | "ruler"
   | "scene"
   | "screensaver"
   | "search"
   | "settings"
+  | "shuffle"
+  | "sparkle"
+  | "star"
   | "sun"
-  | "swap";
+  | "swap"
+  | "trophy"
+  | "undo"
+  | "vibrate"
+  | "volume";
 
 export interface SmoothIconData {
   readonly strokeWidth: number;
@@ -77,25 +90,38 @@ export declare const close: PixelIconDefinition;
 export declare const coins: PixelIconDefinition;
 export declare const dateFormat: PixelIconDefinition;
 export declare const email: PixelIconDefinition;
+export declare const eye: PixelIconDefinition;
 export declare const globe: PixelIconDefinition;
+export declare const hash: PixelIconDefinition;
 export declare const heart: PixelIconDefinition;
 export declare const hours24: PixelIconDefinition;
+export declare const layers: PixelIconDefinition;
 export declare const license: PixelIconDefinition;
 export declare const lightbulb: PixelIconDefinition;
 export declare const location: PixelIconDefinition;
 export declare const monitor: PixelIconDefinition;
 export declare const moon: PixelIconDefinition;
 export declare const mountain: PixelIconDefinition;
+export declare const music: PixelIconDefinition;
+export declare const pause: PixelIconDefinition;
 export declare const paw: PixelIconDefinition;
 export declare const percent: PixelIconDefinition;
+export declare const play: PixelIconDefinition;
 export declare const refresh: PixelIconDefinition;
 export declare const ruler: PixelIconDefinition;
 export declare const scene: PixelIconDefinition;
 export declare const screensaver: PixelIconDefinition;
 export declare const search: PixelIconDefinition;
 export declare const settings: PixelIconDefinition;
+export declare const shuffle: PixelIconDefinition;
+export declare const sparkle: PixelIconDefinition;
+export declare const star: PixelIconDefinition;
 export declare const sun: PixelIconDefinition;
 export declare const swap: PixelIconDefinition;
+export declare const trophy: PixelIconDefinition;
+export declare const undo: PixelIconDefinition;
+export declare const vibrate: PixelIconDefinition;
+export declare const volume: PixelIconDefinition;
 
 export declare const icons: Readonly<Record<PixelIconName, PixelIconDefinition>>;
 export declare const iconNames: readonly PixelIconName[];
