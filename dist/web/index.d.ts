@@ -28,6 +28,7 @@ export type PixelIconName =
   | "license"
   | "lightbulb"
   | "location"
+  | "lock"
   | "monitor"
   | "moon"
   | "mountain"
@@ -101,6 +102,7 @@ export declare const layers: PixelIconDefinition;
 export declare const license: PixelIconDefinition;
 export declare const lightbulb: PixelIconDefinition;
 export declare const location: PixelIconDefinition;
+export declare const lock: PixelIconDefinition;
 export declare const monitor: PixelIconDefinition;
 export declare const moon: PixelIconDefinition;
 export declare const mountain: PixelIconDefinition;

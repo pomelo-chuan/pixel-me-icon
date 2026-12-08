@@ -4,7 +4,7 @@ import SwiftUI
 
 final class PixelIconTests: XCTestCase {
     func testAllGlyphsCountAndRawValues() {
-        XCTAssertEqual(PixelIconGlyph.allCases.count, 49)
+        XCTAssertEqual(PixelIconGlyph.allCases.count, 50)
         XCTAssertEqual(PixelIconGlyph(rawValue: "swap"), .swap)
         XCTAssertEqual(PixelIconGlyph(rawValue: "chart-line"), .chartLine)
         XCTAssertEqual(PixelIconGlyph(rawValue: "coins"), .coins)
