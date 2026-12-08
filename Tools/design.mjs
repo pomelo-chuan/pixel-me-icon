@@ -44,8 +44,8 @@ const orderedNames = [
   'play', 'pause', 'undo', 'eye', 'layers',
   // Row 9: Achievements & Audio (5)
   'star', 'trophy', 'shuffle', 'music', 'volume',
-  // Row 10: Tactile & Decor (3)
-  'vibrate', 'hash', 'sparkle',
+  // Row 10: Tactile & Decor (4)
+  'vibrate', 'hash', 'sparkle', 'help',
 ];
 
 const iconMap = new Map(

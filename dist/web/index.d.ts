@@ -22,6 +22,7 @@ export type PixelIconName =
   | "globe"
   | "hash"
   | "heart"
+  | "help"
   | "hours-24"
   | "layers"
   | "license"
@@ -94,6 +95,7 @@ export declare const eye: PixelIconDefinition;
 export declare const globe: PixelIconDefinition;
 export declare const hash: PixelIconDefinition;
 export declare const heart: PixelIconDefinition;
+export declare const help: PixelIconDefinition;
 export declare const hours24: PixelIconDefinition;
 export declare const layers: PixelIconDefinition;
 export declare const license: PixelIconDefinition;

@@ -1,12 +1,12 @@
 # Pixel Icon
 
-统一 `16×16` 纯单色跨端图标库（**像素锐利版 Pixel** × **现代圆润矢量版 Smooth** 一一对应），面向 **iOS（SwiftUI / UIKit）** 与 **Web（零构建静态站 / 现代前端）** 同源输出，完整收录 **48 枚** 界面图标。
+统一 `16×16` 纯单色跨端图标库（**像素锐利版 Pixel** × **现代圆润矢量版 Smooth** 一一对应），面向 **iOS（SwiftUI / UIKit）** 与 **Web（零构建静态站 / 现代前端）** 同源输出，完整收录 **49 枚** 界面图标。
 
 ![Pixel Icon 设计稿](Design/Pixel-Icons.png)
 
 ## 项目概况
 
-- **双风格 1:1 对应**：全部 48 枚图标同时提供：
+- **双风格 1:1 对应**：全部 49 枚图标同时提供：
   - **Pixel（默认）**：`16×16` 整数像素网格、`14×14` 安全区，经正交轮廓追踪消除内部接缝，整数物理像素对齐、零模糊。
   - **Smooth（平滑版）**：同源 `16×16` 坐标系与 `14×14` 安全区、`1.5px` 圆头圆角描边 + 局部微点实心填充，双风格切换零体积跳动。
 - **单一数据源（SSOT）**：所有图标定义在 `icons/*.json`（同文件维护 `pixels` 与 `smooth`），由零依赖 Node.js 编译器一次构建同步产出各端产物。
@@ -34,14 +34,14 @@ pixel-icon/
 └── preview/                            # 基于 dist/web/ 自动生成的极简双风格展示页
 ```
 
-### 已收录图标（48 枚 · Pixel × Smooth 一一对应）
+### 已收录图标（49 枚 · Pixel × Smooth 一一对应）
 
 | 分类 | 图标名（`kebab-case` / Swift 枚举） |
 | :--- | :--- |
 | **导航与控件（11）** | `close` (`.close`)、`check` (`.check`)、`chevron-left` (`.chevronLeft`)、`chevron-right` (`.chevronRight`)、`chevron-down` (`.chevronDown`)、`chevron-up` (`.chevronUp`)、`arrow-up-right` (`.arrowUpRight`)、`refresh` (`.refresh`)、`swap` (`.swap`)、`search` (`.search`)、`undo` (`.undo`) |
 | **主题与系统（5）** | `sun` (`.sun`)、`moon` (`.moon`)、`monitor` (`.monitor`)、`screensaver` (`.screensaver`)、`settings` (`.settings`) |
 | **场景与时间（6）** | `scene` (`.scene`)、`paw` (`.paw`)、`location` (`.location`)、`clock` (`.clock`)、`hours-24` (`.hours24`)、`calendar` (`.calendar`) |
-| **格式与通用（10）** | `date-format` (`.dateFormat`)、`globe` (`.globe`)、`lightbulb` (`.lightbulb`)、`app-grid` (`.appGrid`)、`license` (`.license`)、`heart` (`.heart`)、`email` (`.email`)、`eye` (`.eye`)、`hash` (`.hash`)、`sparkle` (`.sparkle`) |
+| **格式与通用（11）** | `date-format` (`.dateFormat`)、`globe` (`.globe`)、`lightbulb` (`.lightbulb`)、`app-grid` (`.appGrid`)、`license` (`.license`)、`heart` (`.heart`)、`email` (`.email`)、`eye` (`.eye`)、`hash` (`.hash`)、`sparkle` (`.sparkle`)、`help` (`.help`) |
 | **海拔与金融（7）** | `mountain` (`.mountain`)、`barometer` (`.barometer`)、`ruler` (`.ruler`)、`altitude` (`.altitude`)、`chart-line` (`.chartLine`)、`coins` (`.coins`)、`percent` (`.percent`) |
 | **游戏与音频（9）** | `play` (`.play`)、`pause` (`.pause`)、`layers` (`.layers`)、`star` (`.star`)、`trophy` (`.trophy`)、`shuffle` (`.shuffle`)、`music` (`.music`)、`volume` (`.volume`)、`vibrate` (`.vibrate`) |
 
