@@ -46,6 +46,9 @@ const orderedNames = [
   'star', 'trophy', 'shuffle', 'music', 'volume',
   // Row 10: Tactile & Decor (4)
   'vibrate', 'hash', 'sparkle', 'help', 'lock',
+  // Calculator and rate change indicators
+  'backspace', 'caret-up', 'caret-down',
+  'eraser', 'plus', 'minus', 'divide', 'equals', 'ellipsis', 'trending-up', 'loading-ring',
 ];
 
 const iconMap = new Map(

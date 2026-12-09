@@ -40,9 +40,9 @@ function sampleLoops(loops, px, py) {
   };
 }
 
-test('all 50 icons validate (pixel + smooth) and respect 14x14 safe area', () => {
+test('all icons validate (pixel + smooth) and respect 14x14 safe area', () => {
   const icons = loadAndValidateIcons();
-  assert.equal(icons.length, 50);
+  assert.equal(icons.length, 61);
 });
 
 test('orthogonal contour tracing matches original 16x16 pixels 100% under both even-odd and non-zero rules', () => {

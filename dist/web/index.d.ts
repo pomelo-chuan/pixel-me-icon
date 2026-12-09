@@ -5,8 +5,11 @@ export type PixelIconName =
   | "altitude"
   | "app-grid"
   | "arrow-up-right"
+  | "backspace"
   | "barometer"
   | "calendar"
+  | "caret-down"
+  | "caret-up"
   | "chart-line"
   | "check"
   | "chevron-down"
@@ -17,7 +20,11 @@ export type PixelIconName =
   | "close"
   | "coins"
   | "date-format"
+  | "divide"
+  | "ellipsis"
   | "email"
+  | "equals"
+  | "eraser"
   | "eye"
   | "globe"
   | "hash"
@@ -27,8 +34,10 @@ export type PixelIconName =
   | "layers"
   | "license"
   | "lightbulb"
+  | "loading-ring"
   | "location"
   | "lock"
+  | "minus"
   | "monitor"
   | "moon"
   | "mountain"
@@ -37,6 +46,7 @@ export type PixelIconName =
   | "paw"
   | "percent"
   | "play"
+  | "plus"
   | "refresh"
   | "ruler"
   | "scene"
@@ -48,6 +58,7 @@ export type PixelIconName =
   | "star"
   | "sun"
   | "swap"
+  | "trending-up"
   | "trophy"
   | "undo"
   | "vibrate"
@@ -79,8 +90,11 @@ export interface RenderSvgOptions {
 export declare const altitude: PixelIconDefinition;
 export declare const appGrid: PixelIconDefinition;
 export declare const arrowUpRight: PixelIconDefinition;
+export declare const backspace: PixelIconDefinition;
 export declare const barometer: PixelIconDefinition;
 export declare const calendar: PixelIconDefinition;
+export declare const caretDown: PixelIconDefinition;
+export declare const caretUp: PixelIconDefinition;
 export declare const chartLine: PixelIconDefinition;
 export declare const check: PixelIconDefinition;
 export declare const chevronDown: PixelIconDefinition;
@@ -91,7 +105,11 @@ export declare const clock: PixelIconDefinition;
 export declare const close: PixelIconDefinition;
 export declare const coins: PixelIconDefinition;
 export declare const dateFormat: PixelIconDefinition;
+export declare const divide: PixelIconDefinition;
+export declare const ellipsis: PixelIconDefinition;
 export declare const email: PixelIconDefinition;
+export declare const equals: PixelIconDefinition;
+export declare const eraser: PixelIconDefinition;
 export declare const eye: PixelIconDefinition;
 export declare const globe: PixelIconDefinition;
 export declare const hash: PixelIconDefinition;
@@ -101,8 +119,10 @@ export declare const hours24: PixelIconDefinition;
 export declare const layers: PixelIconDefinition;
 export declare const license: PixelIconDefinition;
 export declare const lightbulb: PixelIconDefinition;
+export declare const loadingRing: PixelIconDefinition;
 export declare const location: PixelIconDefinition;
 export declare const lock: PixelIconDefinition;
+export declare const minus: PixelIconDefinition;
 export declare const monitor: PixelIconDefinition;
 export declare const moon: PixelIconDefinition;
 export declare const mountain: PixelIconDefinition;
@@ -111,6 +131,7 @@ export declare const pause: PixelIconDefinition;
 export declare const paw: PixelIconDefinition;
 export declare const percent: PixelIconDefinition;
 export declare const play: PixelIconDefinition;
+export declare const plus: PixelIconDefinition;
 export declare const refresh: PixelIconDefinition;
 export declare const ruler: PixelIconDefinition;
 export declare const scene: PixelIconDefinition;
@@ -122,6 +143,7 @@ export declare const sparkle: PixelIconDefinition;
 export declare const star: PixelIconDefinition;
 export declare const sun: PixelIconDefinition;
 export declare const swap: PixelIconDefinition;
+export declare const trendingUp: PixelIconDefinition;
 export declare const trophy: PixelIconDefinition;
 export declare const undo: PixelIconDefinition;
 export declare const vibrate: PixelIconDefinition;
