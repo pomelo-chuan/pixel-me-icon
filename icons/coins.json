@@ -1,7 +1,7 @@
 {
   "name": "coins",
-  "label": "币种汇率",
-  "group": "settings",
+  "label": "硬币",
+  "group": "finance",
   "source": "新增",
   "grid": [
     16,

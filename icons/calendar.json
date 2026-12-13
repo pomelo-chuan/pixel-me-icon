@@ -1,7 +1,7 @@
 {
   "name": "calendar",
-  "label": "显示日期",
-  "group": "settings",
+  "label": "日历",
+  "group": "time",
   "source": "iOS",
   "grid": [
     16,

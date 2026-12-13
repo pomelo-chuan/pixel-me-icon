@@ -1,7 +1,7 @@
 {
   "name": "scene",
-  "label": "场景风景",
-  "group": "settings",
+  "label": "风景",
+  "group": "appearance",
   "source": "iOS",
   "grid": [
     16,

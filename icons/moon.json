@@ -1,7 +1,7 @@
 {
   "name": "moon",
-  "label": "暗黑模式",
-  "group": "theme",
+  "label": "月亮",
+  "group": "appearance",
   "source": "Web",
   "grid": [
     16,

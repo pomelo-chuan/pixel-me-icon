@@ -1,7 +1,7 @@
 {
   "name": "percent",
-  "label": "费率加成",
-  "group": "settings",
+  "label": "百分号",
+  "group": "finance",
   "source": "新增",
   "grid": [
     16,

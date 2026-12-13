@@ -1,7 +1,7 @@
 {
   "name": "play",
-  "label": "开始播放",
-  "group": "game",
+  "label": "播放",
+  "group": "media",
   "source": "新增",
   "grid": [
     16,

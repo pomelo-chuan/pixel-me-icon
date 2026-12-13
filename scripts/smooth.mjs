@@ -3,7 +3,7 @@
  *
  * Converts high-level 16×16 smooth shapes (`circle`, `ellipse`, `rect`, `line`, `path`)
  * into:
- *   1. Compact SVG path strings (`strokePath`, `fillPath`) for Web / SVG / Sprite
+ *   1. Compact SVG path strings (`strokePath`, `fillPath`) for Iconify and Android
  *   2. Compact integer-encoded command streams (`Int16` at 1/100 unit precision) for SwiftUI / UIKit
  *   3. Exact geometric bounding-box validation within the 14×14 safe area
  */

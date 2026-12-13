@@ -1,7 +1,7 @@
 {
   "name": "chart-line",
-  "label": "历史走势",
-  "group": "settings",
+  "label": "折线图",
+  "group": "data",
   "source": "新增",
   "grid": [
     16,

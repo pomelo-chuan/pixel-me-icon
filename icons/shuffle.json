@@ -1,7 +1,7 @@
 {
   "name": "shuffle",
-  "label": "重新发牌",
-  "group": "game",
+  "label": "随机播放",
+  "group": "media",
   "source": "新增",
   "grid": [
     16,

@@ -1,7 +1,7 @@
 {
   "name": "monitor",
-  "label": "跟随系统",
-  "group": "theme",
+  "label": "显示器",
+  "group": "system",
   "source": "Web",
   "grid": [
     16,

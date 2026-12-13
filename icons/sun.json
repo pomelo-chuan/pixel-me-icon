@@ -1,7 +1,7 @@
 {
   "name": "sun",
-  "label": "浅色 / 日照",
-  "group": "theme",
+  "label": "太阳",
+  "group": "appearance",
   "source": "共用",
   "grid": [
     16,

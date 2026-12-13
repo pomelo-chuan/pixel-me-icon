@@ -1,6 +1,6 @@
 {
   "name": "check",
-  "label": "勾选",
+  "label": "确认",
   "group": "navigation",
   "source": "共用",
   "grid": [

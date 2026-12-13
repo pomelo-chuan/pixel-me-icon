@@ -1,7 +1,7 @@
 {
   "name": "lock",
-  "label": "锁定付费",
-  "group": "general",
+  "label": "锁定",
+  "group": "system",
   "source": "新增",
   "grid": [
     16,

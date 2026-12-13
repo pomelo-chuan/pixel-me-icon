@@ -1,7 +1,7 @@
 {
   "name": "app-grid",
-  "label": "桌面图标",
-  "group": "general",
+  "label": "应用网格",
+  "group": "navigation",
   "source": "iOS",
   "grid": [
     16,

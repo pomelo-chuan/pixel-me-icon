@@ -1,7 +1,7 @@
 {
   "name": "license",
-  "label": "字体许可",
-  "group": "general",
+  "label": "许可证",
+  "group": "files",
   "source": "iOS",
   "grid": [
     16,

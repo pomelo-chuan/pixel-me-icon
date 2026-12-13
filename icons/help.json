@@ -1,7 +1,7 @@
 {
   "name": "help",
-  "label": "玩法说明",
-  "group": "general",
+  "label": "帮助",
+  "group": "status",
   "source": "新增",
   "grid": [
     16,

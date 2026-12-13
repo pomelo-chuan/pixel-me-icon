@@ -1,7 +1,7 @@
 {
   "name": "ellipsis",
-  "label": "更多操作",
-  "group": "utility",
+  "label": "更多",
+  "group": "navigation",
   "source": "新增",
   "grid": [16, 16],
   "safeArea": [1, 1, 14, 14],

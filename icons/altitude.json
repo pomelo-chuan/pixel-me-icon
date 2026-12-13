@@ -1,7 +1,7 @@
 {
   "name": "altitude",
-  "label": "海拔标尺",
-  "group": "settings",
+  "label": "海拔",
+  "group": "nature",
   "source": "新增",
   "grid": [
     16,

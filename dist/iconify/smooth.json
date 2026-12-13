@@ -1,0 +1,716 @@
+{
+  "prefix": "pixel-icon-smooth",
+  "info": {
+    "name": "Pixel Icon Smooth",
+    "author": {
+      "name": "Pixel Icon contributors"
+    },
+    "license": {
+      "title": "MIT",
+      "spdx": "MIT"
+    },
+    "total": 166,
+    "height": 16,
+    "palette": false
+  },
+  "width": 16,
+  "height": 16,
+  "icons": {
+    "activity": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 8H4.5L6.5 2.5L9.5 13.5L11.5 8H14\"/>"
+    },
+    "alarm-clock": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.85 8.5a5.15 5.15 0 1 0 10.3 0a5.15 5.15 0 1 0 -10.3 0ZM2 4L4.2 2M11.8 2L14 4M4.5 12.5L3 14M11.5 12.5L13 14M8 5.75V8.5L10 9.5\"/>"
+    },
+    "alert-triangle": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 3Q8 1.3 9 3L14 12Q14.6 13.5 13 13.5H3Q1.4 13.5 2 12ZM8 6V8.5\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M7.2 11a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0Z\"/>"
+    },
+    "altitude": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 2.25L8 10.25M4.5 5.75L8 2.25L11.5 5.75M2.25 13.75L13.75 13.75M2.75 11.4L4.75 11.4M11.25 11.4L13.25 11.4\"/>"
+    },
+    "app-grid": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3.5 2.25h2a1.25 1.25 0 0 1 1.25 1.25v2a1.25 1.25 0 0 1 -1.25 1.25h-2a1.25 1.25 0 0 1 -1.25 -1.25v-2a1.25 1.25 0 0 1 1.25 -1.25ZM10.5 2.25h2a1.25 1.25 0 0 1 1.25 1.25v2a1.25 1.25 0 0 1 -1.25 1.25h-2a1.25 1.25 0 0 1 -1.25 -1.25v-2a1.25 1.25 0 0 1 1.25 -1.25ZM3.5 9.25h2a1.25 1.25 0 0 1 1.25 1.25v2a1.25 1.25 0 0 1 -1.25 1.25h-2a1.25 1.25 0 0 1 -1.25 -1.25v-2a1.25 1.25 0 0 1 1.25 -1.25ZM10.5 9.25h2a1.25 1.25 0 0 1 1.25 1.25v2a1.25 1.25 0 0 1 -1.25 1.25h-2a1.25 1.25 0 0 1 -1.25 -1.25v-2a1.25 1.25 0 0 1 1.25 -1.25Z\"/>"
+    },
+    "archive": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.6 2.5h10.8a0.6 0.6 0 0 1 0.6 0.6v1.8a0.6 0.6 0 0 1 -0.6 0.6h-10.8a0.6 0.6 0 0 1 -0.6 -0.6v-1.8a0.6 0.6 0 0 1 0.6 -0.6ZM3 5.5V12Q3 13.5 4.5 13.5H11.5Q13 13.5 13 12V5.5M6.5 8.5H9.5\"/>"
+    },
+    "arrow-down": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 3V13M3 8L8 13L13 8\"/>"
+    },
+    "arrow-left": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13 8H3M8 3L3 8L8 13\"/>"
+    },
+    "arrow-right": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 8H13M8 3L13 8L8 13\"/>"
+    },
+    "arrow-up-right": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5.25 4H12V10.75M4 12L12 4\"/>"
+    },
+    "arrow-up": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 13V3M3 8L8 3L13 8\"/>"
+    },
+    "attachment": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13.8 7L8 12.8A3.55 3.55 0 0 1 3 7.8L8 2.8A2.48 2.48 0 0 1 11.5 6.3L6.8 11A1.12 1.12 0 0 1 5.2 9.4L9.3 5.3\"/>"
+    },
+    "backspace": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 3.5H13Q14.25 3.5 14.25 4.75V11.25Q14.25 12.5 13 12.5H6L1.75 8ZM7.5 6L11.5 10M11.5 6L7.5 10\"/>"
+    },
+    "banknote": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.75 3.5h10.5a0.75 0.75 0 0 1 0.75 0.75v7.5a0.75 0.75 0 0 1 -0.75 0.75h-10.5a0.75 0.75 0 0 1 -0.75 -0.75v-7.5a0.75 0.75 0 0 1 0.75 -0.75ZM5.75 8a2.25 2.25 0 1 0 4.5 0a2.25 2.25 0 1 0 -4.5 0Z\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M3.3 8a0.7 0.7 0 1 0 1.4 0a0.7 0.7 0 1 0 -1.4 0ZM11.3 8a0.7 0.7 0 1 0 1.4 0a0.7 0.7 0 1 0 -1.4 0Z\"/>"
+    },
+    "barometer": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M1.75 8a6.25 6.25 0 1 0 12.5 0a6.25 6.25 0 1 0 -12.5 0ZM8 8L10.85 5.15\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M7 8a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM7.35 4.1a0.65 0.65 0 1 0 1.3 0a0.65 0.65 0 1 0 -1.3 0ZM3.45 8a0.65 0.65 0 1 0 1.3 0a0.65 0.65 0 1 0 -1.3 0ZM11.25 8a0.65 0.65 0 1 0 1.3 0a0.65 0.65 0 1 0 -1.3 0Z\"/>"
+    },
+    "battery": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3.25 4.5h7.5a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1 -1.5 1.5h-7.5a1.5 1.5 0 0 1 -1.5 -1.5v-4a1.5 1.5 0 0 1 1.5 -1.5ZM14.25 7V9\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M4.2 6.5h3.6a0.45 0.45 0 0 1 0.45 0.45v2.1a0.45 0.45 0 0 1 -0.45 0.45h-3.6a0.45 0.45 0 0 1 -0.45 -0.45v-2.1a0.45 0.45 0 0 1 0.45 -0.45Z\"/>"
+    },
+    "bell-off": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 2V3M5.8 3.6C9 2 12.3 4 12.3 7.5Q12.3 9 12.8 10M4.1 5.2Q3.7 6 3.7 7.5Q3.7 10 2.5 11.5H11.5M6.7 13.6Q8 14.8 9.3 13.6M2 2L14 14\"/>"
+    },
+    "bell": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 2V3M2.5 11.5Q3.7 10 3.7 7.5C3.7 1.5 12.3 1.5 12.3 7.5Q12.3 10 13.5 11.5ZM6.7 13.6Q8 14.8 9.3 13.6\"/>"
+    },
+    "bluetooth": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 4L12 12L8 14V2L12 5L4 12\"/>"
+    },
+    "bookmark": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3.5 14V3.5Q3.5 2 5 2H11Q12.5 2 12.5 3.5V14L8 11Z\"/>"
+    },
+    "brush": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 9L11.5 2.5Q14 1 13.5 4L7 10.5ZM5 9Q2.5 9 2.5 12L2 14Q8 14 7 10.5\"/>"
+    },
+    "calculator": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4.5 1.8h7a1.5 1.5 0 0 1 1.5 1.5v9.4a1.5 1.5 0 0 1 -1.5 1.5h-7a1.5 1.5 0 0 1 -1.5 -1.5v-9.4a1.5 1.5 0 0 1 1.5 -1.5ZM5.5 5H10.5M10.5 8.5V11.5\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M4.7 8.5a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM7.2 8.5a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM4.7 11.5a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM7.2 11.5a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0Z\"/>"
+    },
+    "calendar": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3.75 3.25h8.5a1.75 1.75 0 0 1 1.75 1.75v7.25a1.75 1.75 0 0 1 -1.75 1.75h-8.5a1.75 1.75 0 0 1 -1.75 -1.75v-7.25a1.75 1.75 0 0 1 1.75 -1.75ZM5.25 1.75L5.25 4.25M10.75 1.75L10.75 4.25M2 6.5L14 6.5\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M4.35 9a0.75 0.75 0 1 0 1.5 0a0.75 0.75 0 1 0 -1.5 0ZM7.25 9a0.75 0.75 0 1 0 1.5 0a0.75 0.75 0 1 0 -1.5 0ZM10.15 9a0.75 0.75 0 1 0 1.5 0a0.75 0.75 0 1 0 -1.5 0ZM4.35 11.4a0.75 0.75 0 1 0 1.5 0a0.75 0.75 0 1 0 -1.5 0ZM7.25 11.4a0.75 0.75 0 1 0 1.5 0a0.75 0.75 0 1 0 -1.5 0Z\"/>"
+    },
+    "camera": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 6Q2 4.5 3.5 4.5H5L6.5 2.5H9.5L11 4.5H12.5Q14 4.5 14 6V12Q14 13.5 12.5 13.5H3.5Q2 13.5 2 12ZM5.4 8.75a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0Z\"/>"
+    },
+    "caret-down": {
+      "body": "<path fill=\"currentColor\" stroke=\"none\" d=\"M8 12L14 4H2Z\"/>"
+    },
+    "caret-left": {
+      "body": "<path fill=\"currentColor\" stroke=\"none\" d=\"M4 8L12 14V2Z\"/>"
+    },
+    "caret-right": {
+      "body": "<path fill=\"currentColor\" stroke=\"none\" d=\"M12 8L4 14V2Z\"/>"
+    },
+    "caret-up": {
+      "body": "<path fill=\"currentColor\" stroke=\"none\" d=\"M8 4L14 12H2Z\"/>"
+    },
+    "chart-bar": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 2V14H14M5 11V8M9 11V3.5M13 11V6\"/>"
+    },
+    "chart-line": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.25 2.25V13.75H13.75M4.75 10.25L7.5 7.25L9.75 9.25L13.25 4.75M10.75 4.75H13.25V7.25\"/>"
+    },
+    "chart-pie": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6.5 2.2A6 6 0 1 0 13.8 9.5H6.5ZM9.5 2.2A5.5 5.5 0 0 1 13.8 6.5H9.5Z\"/>"
+    },
+    "check-circle": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M1.75 8a6.25 6.25 0 1 0 12.5 0a6.25 6.25 0 1 0 -12.5 0ZM4.8 8L7 10.2L11.3 5.9\"/>"
+    },
+    "check-square": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2ZM4.8 8L7 10.2L11.3 5.9\"/>"
+    },
+    "check": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 8.5L6.25 11.75L13 4.5\"/>"
+    },
+    "chevron-down": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3.75 6L8 10.25L12.25 6\"/>"
+    },
+    "chevron-left": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 3.75L5.75 8L10 12.25\"/>"
+    },
+    "chevron-right": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 3.75L10.25 8L6 12.25\"/>"
+    },
+    "chevron-up": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3.75 10L8 5.75L12.25 10\"/>"
+    },
+    "circle": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M1.75 8a6.25 6.25 0 1 0 12.5 0a6.25 6.25 0 1 0 -12.5 0Z\"/>"
+    },
+    "clock": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M1.75 8a6.25 6.25 0 1 0 12.5 0a6.25 6.25 0 1 0 -12.5 0ZM8 4.5V8H11\"/>"
+    },
+    "close-circle": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M1.75 8a6.25 6.25 0 1 0 12.5 0a6.25 6.25 0 1 0 -12.5 0ZM5.8 5.8L10.2 10.2M10.2 5.8L5.8 10.2\"/>"
+    },
+    "close": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 4L12 12M12 4L4 12\"/>"
+    },
+    "cloud-rain": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4.5 10A2.5 2.5 0 0 1 4.5 5C5 1 11 1 11.5 5A2.5 2.5 0 0 1 11.5 10ZM5.5 12L4.5 14M8.5 12L7.5 14M11.5 12L10.5 14\"/>"
+    },
+    "cloud": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 12.5A3 3 0 0 1 4.5 6.55C5 2 11.5 2.5 11.5 7A2.76 2.76 0 0 1 11.25 12.5Z\"/>"
+    },
+    "coins": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 4.15a4.75 2.1 0 1 0 9.5 0a4.75 2.1 0 1 0 -9.5 0ZM2 4.15V6.95A4.75 2.1 0 0 0 11.5 6.95V4.15M4.5 8.8V11.75A4.75 2.1 0 0 0 14 11.75V8.95A4.75 2.1 0 0 0 11.5 7.1M14 8.95A4.75 2.1 0 0 1 9.25 11.05\"/>"
+    },
+    "contrast": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M1.75 8a6.25 6.25 0 1 0 12.5 0a6.25 6.25 0 1 0 -12.5 0Z\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M8 2A6 6 0 0 0 8 14Z\"/>"
+    },
+    "copy": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7 5.5h5.5a1.5 1.5 0 0 1 1.5 1.5v5.5a1.5 1.5 0 0 1 -1.5 1.5h-5.5a1.5 1.5 0 0 1 -1.5 -1.5v-5.5a1.5 1.5 0 0 1 1.5 -1.5ZM3 10Q2 10 2 8.5V3.5Q2 2 3.5 2H8.5Q10 2 10 3\"/>"
+    },
+    "credit-card": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3.5 3.5h9a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1 -1.5 1.5h-9a1.5 1.5 0 0 1 -1.5 -1.5v-6a1.5 1.5 0 0 1 1.5 -1.5ZM2 6.5H14M4.5 10H7\"/>"
+    },
+    "crop": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4.5 2V11.5H14M2 4.5H11.5V14\"/>"
+    },
+    "crown": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 4.5L5.5 8L8 2.5L10.5 8L14 4.5L12.5 13H3.5ZM3.5 10.5H12.5\"/>"
+    },
+    "date-format": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3.75 2.75h8.5a2 2 0 0 1 2 2v6.5a2 2 0 0 1 -2 2h-8.5a2 2 0 0 1 -2 -2v-6.5a2 2 0 0 1 2 -2ZM4.25 5.75L5.75 5.75M8 5.75L11.75 5.75M4.25 8.25L7.25 8.25M9.5 8.25L11.75 8.25M4.25 10.75L6.25 10.75M8.5 10.75L11.75 10.75\"/>"
+    },
+    "dice": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4.5 2h7a2.5 2.5 0 0 1 2.5 2.5v7a2.5 2.5 0 0 1 -2.5 2.5h-7a2.5 2.5 0 0 1 -2.5 -2.5v-7a2.5 2.5 0 0 1 2.5 -2.5Z\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M4.1 5a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0ZM10.1 5a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0ZM7.1 8a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0ZM4.1 11a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0ZM10.1 11a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z\"/>"
+    },
+    "divide": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 8L13 8\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M7 4a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM7 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z\"/>"
+    },
+    "download": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.5 10.5V12.5Q2.5 14 4 14H12Q13.5 14 13.5 12.5V10.5M8 2V10.5M4.5 7L8 10.5L11.5 7\"/>"
+    },
+    "droplet": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 2C6.5 4 3 7 3 9A5 5 0 0 0 13 9C13 7 9.5 4 8 2ZM5.8 9Q5.8 10.5 7.2 11.2\"/>"
+    },
+    "edit": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 14L2.8 10.4L10.8 2.4Q11.6 1.6 12.4 2.4L13.6 3.6Q14.4 4.4 13.6 5.2L5.6 13.2ZM9 4.2L11.8 7\"/>"
+    },
+    "ellipsis": {
+      "body": "<path fill=\"currentColor\" stroke=\"none\" d=\"M2 8a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM7 8a1 1 0 1 0 2 0a1 1 0 1 0 -2 0ZM12 8a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z\"/>"
+    },
+    "email": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3.5 3h9a1.75 1.75 0 0 1 1.75 1.75v6.5a1.75 1.75 0 0 1 -1.75 1.75h-9a1.75 1.75 0 0 1 -1.75 -1.75v-6.5a1.75 1.75 0 0 1 1.75 -1.75ZM2.25 4.25L8 8.6L13.75 4.25\"/>"
+    },
+    "equals": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 5.75H13M3 10.25H13\"/>"
+    },
+    "eraser": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 10L9.5 2.5Q10 2 10.5 2.5L14 6Q14.5 6.5 14 7L7.5 13.5H5.5ZM5.5 6.5L10.5 11.5M7.5 13.5H14\"/>"
+    },
+    "eye-off": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5.8 4.1Q11 2.6 14 8Q13.5 9.2 12.2 10.3M10 12Q5 13.3 2 8Q2.6 6.6 3.8 5.7M6.2 7.2A2 2 0 0 0 8.8 9.8M2 2L14 14\"/>"
+    },
+    "eye": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 8C3.55 4.95 5.65 3.75 8 3.75C10.35 3.75 12.45 4.95 14 8C12.45 11.05 10.35 12.25 8 12.25C5.65 12.25 3.55 11.05 2 8ZM6.15 8a1.85 1.85 0 1 0 3.7 0a1.85 1.85 0 1 0 -3.7 0Z\"/>"
+    },
+    "file": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 3Q3 2 4 2H9L13 6V13Q13 14 12 14H4Q3 14 3 13ZM9 2V6H13\"/>"
+    },
+    "filter": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 2.5H14L9.5 8V12L6.5 14V8Z\"/>"
+    },
+    "fingerprint": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 8C2 0 14 0 14 8V10M2.5 12Q4.75 10 4.75 7.75C4.75 3.5 11.25 3.5 11.25 7.75Q11.25 11 12.5 13M5 14Q8 12 8 7.75M8.25 11.5L9 14\"/>"
+    },
+    "flag": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.5 14V2H7.5L9 4H14V10.5H9L7.5 8.5H2.5\"/>"
+    },
+    "folder-open": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 12V4Q2 2.5 3.5 2.5H6L8 4.5H12Q13 4.5 13 5M2 12L4 7.5H14L12 13.5H3.5Q2 13.5 2 12\"/>"
+    },
+    "folder": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 4Q2 2.5 3.5 2.5H6L8 4.5H12.5Q14 4.5 14 6V12Q14 13.5 12.5 13.5H3.5Q2 13.5 2 12Z\"/>"
+    },
+    "gamepad": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 11L3 5.5Q3.5 3.5 5.5 3.5H10.5Q12.5 3.5 13 5.5L14 11Q14 14.5 11.5 12.5L9.5 10.5H6.5L4.5 12.5Q2 14.5 2 11ZM4.5 7H7M5.75 5.75V8.25\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M8.7 8a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM10.45 6a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0Z\"/>"
+    },
+    "gift": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.5 5.5h11a0.5 0.5 0 0 1 0.5 0.5v2a0.5 0.5 0 0 1 -0.5 0.5h-11a0.5 0.5 0 0 1 -0.5 -0.5v-2a0.5 0.5 0 0 1 0.5 -0.5ZM3 8.5V14H13V8.5M8 5.5V14M8 5.5C3 6 3 2 5 2Q7 2 8 5.5C13 6 13 2 11 2Q9 2 8 5.5\"/>"
+    },
+    "globe": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M1.75 8a6.25 6.25 0 1 0 12.5 0a6.25 6.25 0 1 0 -12.5 0ZM5.15 8a2.85 6.25 0 1 0 5.7 0a2.85 6.25 0 1 0 -5.7 0ZM2.15 5.8L13.85 5.8M2.15 10.2L13.85 10.2\"/>"
+    },
+    "hash": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6.2 2.6L5 13.4M11 2.6L9.8 13.4M2.6 5.8L13.4 5.8M2.2 10.2L13 10.2\"/>"
+    },
+    "heart": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 13.75C8 13.75 2 10.1 2 6.1C2 4.1 3.5 2.6 5.35 2.6C6.55 2.6 7.5 3.25 8 4.2C8.5 3.25 9.45 2.6 10.65 2.6C12.5 2.6 14 4.1 14 6.1C14 10.1 8 13.75 8 13.75Z\"/>"
+    },
+    "help": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M1.75 8a6.25 6.25 0 1 0 12.5 0a6.25 6.25 0 1 0 -12.5 0ZM6.1 6.1C6.1 4.95 6.95 4.25 8 4.25C9.1 4.25 9.95 4.95 9.95 6.0C9.95 6.95 9.25 7.45 8.55 7.9C8.15 8.15 8 8.45 8 9.0\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M7.15 11.45a0.85 0.85 0 1 0 1.7 0a0.85 0.85 0 1 0 -1.7 0Z\"/>"
+    },
+    "history": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 6.25A5.85 5.85 0 1 1 2.6 10.8M2 2.5V6.25H5.5M8 5V8L10.5 9.5\"/>"
+    },
+    "home": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 7L8 2L14 7M3 6.5V13Q3 14 4 14H6.5V9H9.5V14H12Q13 14 13 13V6.5\"/>"
+    },
+    "hourglass": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 2H13M3 14H13M4.5 2V4Q4.5 5 5.5 6L7.5 8L5.5 10Q4.5 11 4.5 12V14M11.5 2V4Q11.5 5 10.5 6L8.5 8L10.5 10Q11.5 11 11.5 12V14M6.5 11.8H9.5\"/>"
+    },
+    "hours-24": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.35 6.35C2.35 5.2 3.25 4.5 4.45 4.5C5.65 4.5 6.6 5.2 6.6 6.3C6.6 7.35 5.75 8.1 4.25 9.35L2.35 11.5H6.75M9.6 4.5V8.5H13.65M12.85 4.5L12.85 11.5\"/>"
+    },
+    "info": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M1.75 8a6.25 6.25 0 1 0 12.5 0a6.25 6.25 0 1 0 -12.5 0ZM6.8 7.6H8V11M6.5 11H9.5\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M7.1 5a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z\"/>"
+    },
+    "key": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 11L6.5 6.5A3.8 3.8 0 1 1 9.5 9.5L8 11H6V13H4V14H2Z\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M10.1 5a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z\"/>"
+    },
+    "layers": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 2.4L13.5 5.35L8 8.3L2.5 5.35ZM2.6 8.45L8 11.35L13.4 8.45M2.6 11.15L8 14.0L13.4 11.15\"/>"
+    },
+    "license": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9.25 1.75H4.25C3.42 1.75 2.75 2.42 2.75 3.25V12.75C2.75 13.58 3.42 14.25 4.25 14.25H11.75C12.58 14.25 13.25 13.58 13.25 12.75V5.75L9.25 1.75ZM9.25 1.75V5.75H13.25M5.5 8.75L10.5 8.75M5.5 11.25L8.75 11.25\"/>"
+    },
+    "lightbulb": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5.75 11.4H10.25V10.45C10.25 9.6 10.75 9.05 11.25 8.5A4 4 0 1 0 4.75 8.5C5.25 9.05 5.75 9.6 5.75 10.45ZM6.5 13.85L9.5 13.85\"/>"
+    },
+    "link": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6.25 5L8.25 3A3.36 3.36 0 0 1 13 7.75L11 9.75Q10 10.75 8.5 10.25M9.75 11L7.75 13A3.36 3.36 0 0 1 3 8.25L5 6.25Q6 5.25 7.5 5.75M5.75 10.25L10.25 5.75\"/>"
+    },
+    "list": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5.5 4H14M5.5 8H14M5.5 12H14\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M1.35 4a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0ZM1.35 8a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0ZM1.35 12a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z\"/>"
+    },
+    "loading-ring": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M14 7A6 6 0 1 1 9 2.1\"/>"
+    },
+    "location": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 14.25C8 14.25 12.85 10.15 12.85 6.65A4.85 4.85 0 0 0 3.15 6.65C3.15 10.15 8 14.25 8 14.25ZM6.3 6.65a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0 -3.4 0Z\"/>"
+    },
+    "lock": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5.1 7.25h5.8a1.85 1.85 0 0 1 1.85 1.85v3.05a1.85 1.85 0 0 1 -1.85 1.85h-5.8a1.85 1.85 0 0 1 -1.85 -1.85v-3.05a1.85 1.85 0 0 1 1.85 -1.85ZM5.5 7.25V5.0C5.5 3.62 6.62 2.5 8 2.5C9.38 2.5 10.5 3.62 10.5 5.0V7.25\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M7.05 10.6a0.95 0.95 0 1 0 1.9 0a0.95 0.95 0 1 0 -1.9 0Z\"/>"
+    },
+    "maximize": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.5 6V2.5H6M10 2.5H13.5V6M2.5 10V13.5H6M10 13.5H13.5V10\"/>"
+    },
+    "medal": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4.35 10.5a3.65 3.65 0 1 0 7.3 0a3.65 3.65 0 1 0 -7.3 0ZM6.5 7L3.5 2H6.5L8 4.5M8 4.5L9.5 2H12.5L9.5 7\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M6.75 10.5a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0 -2.5 0Z\"/>"
+    },
+    "menu": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.5 4H13.5M2.5 8H13.5M2.5 12H13.5\"/>"
+    },
+    "message": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 2.5H12Q14 2.5 14 4.5V9Q14 11 12 11H7L3.5 14V11Q2 11 2 9V4.5Q2 2.5 4 2.5ZM5 5.5H11M5 8H9\"/>"
+    },
+    "minimize": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.5 6H6V2.5M10 2.5V6H13.5M2.5 10H6V13.5M10 13.5V10H13.5\"/>"
+    },
+    "minus": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 8L13 8\"/>"
+    },
+    "monitor": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3.5 2.5h9a1.75 1.75 0 0 1 1.75 1.75v5a1.75 1.75 0 0 1 -1.75 1.75h-9a1.75 1.75 0 0 1 -1.75 -1.75v-5a1.75 1.75 0 0 1 1.75 -1.75ZM8 11L8 13.75M5 13.75L11 13.75\"/>"
+    },
+    "moon": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13.5 9.95A5.75 5.75 0 1 1 6.05 2.5A4.85 4.85 0 0 0 13.5 9.95Z\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M12.25 2L12.72 3.28L14 3.75L12.72 4.22L12.25 5.5L11.78 4.22L10.5 3.75L11.78 3.28Z\"/>"
+    },
+    "mountain": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M1.75 12.75L5.25 7.25L7.5 10.5L10.35 3.75L14.25 12.75H1.75Z\"/>"
+    },
+    "multiply": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 5L11 11M11 5L5 11\"/>"
+    },
+    "music-off": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6.1 11.4V6.1M6.1 4.25L13.1 2.75V10.1M2.85 11.6a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0 -3.3 0ZM10 10A1.65 1.65 0 0 0 11.6 11.9M2 2L14 14\"/>"
+    },
+    "music": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6.1 11.4V4.25L13.1 2.75V10.1M2.85 11.6a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0 -3.3 0ZM9.85 10.25a1.65 1.65 0 1 0 3.3 0a1.65 1.65 0 1 0 -3.3 0Z\"/>"
+    },
+    "palette": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 14A6 6 0 1 1 14 8Q14 10.25 11.5 10.25H10Q8 10.25 8.5 12Q9.5 14 8 14Z\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M4.4 5.7a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0ZM7.6 4.6a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0ZM10.6 7a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0ZM3.7 9a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z\"/>"
+    },
+    "paste": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6.5 2h3a1 1 0 0 1 1 1v1a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-1a1 1 0 0 1 1 -1ZM5 3.5H4Q2.5 3.5 2.5 5V12.5Q2.5 14 4 14H12Q13.5 14 13.5 12.5V5Q13.5 3.5 12 3.5H11M5.5 8H10.5M5.5 11H8.5\"/>"
+    },
+    "pause": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4.4 2.75h1.2a0.9 0.9 0 0 1 0.9 0.9v8.7a0.9 0.9 0 0 1 -0.9 0.9h-1.2a0.9 0.9 0 0 1 -0.9 -0.9v-8.7a0.9 0.9 0 0 1 0.9 -0.9ZM10.4 2.75h1.2a0.9 0.9 0 0 1 0.9 0.9v8.7a0.9 0.9 0 0 1 -0.9 0.9h-1.2a0.9 0.9 0 0 1 -0.9 -0.9v-8.7a0.9 0.9 0 0 1 0.9 -0.9Z\"/>"
+    },
+    "paw": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 7.5C6.45 7.5 5.6 8.8 4.8 9.95C4.05 11.0 3.75 11.75 4.2 12.6C4.65 13.45 5.85 13.45 6.95 12.85C7.4 12.6 7.7 12.45 8 12.45C8.3 12.45 8.6 12.6 9.05 12.85C10.15 13.45 11.35 13.45 11.8 12.6C12.25 11.75 11.95 11.0 11.2 9.95C10.4 8.8 9.55 7.5 8 7.5Z\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M2.05 6.75a1.05 1.35 0 1 0 2.1 0a1.05 1.35 0 1 0 -2.1 0ZM5 4.05a1.05 1.4 0 1 0 2.1 0a1.05 1.4 0 1 0 -2.1 0ZM8.9 4.05a1.05 1.4 0 1 0 2.1 0a1.05 1.4 0 1 0 -2.1 0ZM11.85 6.75a1.05 1.35 0 1 0 2.1 0a1.05 1.35 0 1 0 -2.1 0Z\"/>"
+    },
+    "percent": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12.75 3.25L3.25 12.75M2.65 4.5a1.85 1.85 0 1 0 3.7 0a1.85 1.85 0 1 0 -3.7 0ZM9.65 11.5a1.85 1.85 0 1 0 3.7 0a1.85 1.85 0 1 0 -3.7 0Z\"/>"
+    },
+    "phone": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 4Q2 2 4 2H5L7 5.5L5.5 7Q6.5 9 9 10.5L10.5 9L14 11V12Q14 14 12 14C6.5 14 2 9.5 2 4Z\"/>"
+    },
+    "pin": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4.5 2H11.5M5.5 2V7L3 10H13L10.5 7V2M8 10V14\"/>"
+    },
+    "play": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4.5 3.1L12.75 8L4.5 12.9Z\"/>"
+    },
+    "plus": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 8H13M8 3V13\"/>"
+    },
+    "power": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4.5 3.5A5.8 5.8 0 1 0 11.5 3.5M8 2V8\"/>"
+    },
+    "radio-checked": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M1.75 8a6.25 6.25 0 1 0 12.5 0a6.25 6.25 0 1 0 -12.5 0Z\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M5 8a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z\"/>"
+    },
+    "receipt": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 14V2H13V14L10.5 12L8 14L5.5 12ZM5.5 5H10.5M5.5 7.5H10.5M5.5 10H8\"/>"
+    },
+    "redo": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10.25 3.25L13.5 6.25L10.25 9.25M13 6.25H6.4A3.25 3.25 0 1 0 6.4 12.75H9.75\"/>"
+    },
+    "refresh": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13.2 10.6A5.8 5.8 0 1 1 12.1 3.9L14 5.8M14 2.3V5.8H10.5\"/>"
+    },
+    "repeat-all": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 8V6Q2 4 4 4H13M11 2L13 4L11 6M14 8V10Q14 12 12 12H3M5 10L3 12L5 14\"/>"
+    },
+    "repeat-one": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 8V6Q2 4 4 4H13M11 2L13 4L11 6M14 8V10Q14 12 12 12H3M5 10L3 12L5 14M7 7L8.25 6V10\"/>"
+    },
+    "restart": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 6.25A5.85 5.85 0 1 1 2.5 10.5M2 2.5V6.25H5.5\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M7 5.75L10.5 8L7 10.25Z\"/>"
+    },
+    "ruler": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 1.75h4a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 1 -1.5 1.5h-4a1.5 1.5 0 0 1 -1.5 -1.5v-9.5a1.5 1.5 0 0 1 1.5 -1.5ZM8.5 5L11.5 5M9.5 8L11.5 8M8.5 11L11.5 11\"/>"
+    },
+    "save": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 3Q2 2 3 2H11L14 5V13Q14 14 13 14H3Q2 14 2 13ZM5.5 2V5.5H10V2M5 14V9H11V14\"/>"
+    },
+    "scan": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.5 5V2.5H5M11 2.5H13.5V5M2.5 11V13.5H5M11 13.5H13.5V11M2 8H14\"/>"
+    },
+    "scene": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3.75 2.25h8.5a2 2 0 0 1 2 2v7.5a2 2 0 0 1 -2 2h-8.5a2 2 0 0 1 -2 -2v-7.5a2 2 0 0 1 2 -2ZM2.25 12.25L5.75 7.75L8.5 10.5L10.75 8.25L13.75 11.75\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M9.75 5.25a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z\"/>"
+    },
+    "screensaver": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3.5 2.5h9a1.75 1.75 0 0 1 1.75 1.75v5a1.75 1.75 0 0 1 -1.75 1.75h-9a1.75 1.75 0 0 1 -1.75 -1.75v-5a1.75 1.75 0 0 1 1.75 -1.75ZM8 11L8 13.75M5 13.75L11 13.75\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M7.25 4.65L7.9 6.1L9.35 6.75L7.9 7.4L7.25 8.85L6.6 7.4L5.15 6.75L6.6 6.1ZM10.45 5.15a0.7 0.7 0 1 0 1.4 0a0.7 0.7 0 1 0 -1.4 0Z\"/>"
+    },
+    "search": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.25 7a4.75 4.75 0 1 0 9.5 0a4.75 4.75 0 1 0 -9.5 0ZM10.5 10.5L13.75 13.75\"/>"
+    },
+    "send": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 7L14 2L9 14L6.75 9.25ZM6.75 9.25L14 2\"/>"
+    },
+    "settings": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7.1 2.33Q7.22 1.85 7.66 1.85L8.34 1.85Q8.78 1.85 8.9 2.33L9.09 3.08Q9.21 3.56 9.51 3.68L9.98 3.88Q10.28 4 10.71 3.75L11.37 3.35Q11.8 3.1 12.11 3.41L12.59 3.89Q12.9 4.2 12.65 4.63L12.25 5.29Q12 5.72 12.12 6.02L12.32 6.49Q12.44 6.79 12.92 6.91L13.67 7.1Q14.15 7.22 14.15 7.66L14.15 8.34Q14.15 8.78 13.67 8.9L12.92 9.09Q12.44 9.21 12.32 9.51L12.12 9.98Q12 10.28 12.25 10.71L12.65 11.37Q12.9 11.8 12.59 12.11L12.11 12.59Q11.8 12.9 11.37 12.65L10.71 12.25Q10.28 12 9.98 12.12L9.51 12.32Q9.21 12.44 9.09 12.92L8.9 13.67Q8.78 14.15 8.34 14.15L7.66 14.15Q7.22 14.15 7.1 13.67L6.91 12.92Q6.79 12.44 6.49 12.32L6.02 12.12Q5.72 12 5.29 12.25L4.63 12.65Q4.2 12.9 3.89 12.59L3.41 12.11Q3.1 11.8 3.35 11.37L3.75 10.71Q4 10.28 3.88 9.98L3.68 9.51Q3.56 9.21 3.08 9.09L2.33 8.9Q1.85 8.78 1.85 8.34L1.85 7.66Q1.85 7.22 2.33 7.1L3.08 6.91Q3.56 6.79 3.68 6.49L3.88 6.02Q4 5.72 3.75 5.29L3.35 4.63Q3.1 4.2 3.41 3.89L3.89 3.41Q4.2 3.1 4.63 3.35L5.29 3.75Q5.72 4 6.02 3.88L6.49 3.68Q6.79 3.56 6.91 3.08ZM6 8a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z\"/>"
+    },
+    "share": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 4a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM10 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM2 8a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM5.8 7.1L10.2 4.9M5.8 8.9L10.2 11.1\"/>"
+    },
+    "shield": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 2L13.5 4V7Q13.5 11.5 8 14Q2.5 11.5 2.5 7V4Z\"/>"
+    },
+    "shuffle": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.25 4.25H4.5L10.75 11.75H13.5M2.25 11.75H4.5L10.75 4.25H13.5M11.6 2.5L13.5 4.25L11.6 6.0M11.6 10.0L13.5 11.75L11.6 13.5\"/>"
+    },
+    "skip-back": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13 3.5L6 8L13 12.5ZM3 3.5V12.5\"/>"
+    },
+    "skip-forward": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 3.5L10 8L3 12.5ZM13 3.5V12.5\"/>"
+    },
+    "sliders": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 3.5H3.5M7 3.5H14M2 8H9M12.5 8H14M2 12.5H3.5M7 12.5H14M3.65 3.5a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0ZM9.15 8a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0ZM3.65 12.5a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0Z\"/>"
+    },
+    "smartphone": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5.25 2h5.5a1.75 1.75 0 0 1 1.75 1.75v8.5a1.75 1.75 0 0 1 -1.75 1.75h-5.5a1.75 1.75 0 0 1 -1.75 -1.75v-8.5a1.75 1.75 0 0 1 1.75 -1.75ZM6.5 2.5H9.5M7.25 11.8H8.75\"/>"
+    },
+    "snowflake": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 2V14M6.5 2.5L8 4L9.5 2.5M6.5 13.5L8 12L9.5 13.5M2.5 5L13.5 11M2.5 11L13.5 5M4.5 3.8V6L2.25 6.5M4.5 12.2V10L2.25 9.5M11.5 3.8V6L13.75 6.5M11.5 12.2V10L13.75 9.5\"/>"
+    },
+    "sort": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 3H10M2 7H7.5M2 11H5M11.5 6V13M9 10.5L11.5 13L14 10.5\"/>"
+    },
+    "sparkle": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7.25 2.3Q7.55 7.35 12.6 7.65Q7.55 7.95 7.25 13.0Q6.95 7.95 1.9 7.65Q6.95 7.35 7.25 2.3Z\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M11.7 3.3a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0Z\"/>"
+    },
+    "square": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2Z\"/>"
+    },
+    "star": {
+      "body": "<path fill=\"currentColor\" stroke=\"none\" d=\"M7.62 2.87 Q8 2 8.38 2.87 L9.39 5.17 Q9.73 5.96 10.6 6.05 L13.09 6.29 Q14.04 6.39 13.33 7.02 L11.45 8.69 Q10.81 9.26 10.99 10.11 L11.53 12.56 Q11.73 13.49 10.91 13.01 L8.75 11.74 Q8 11.3 7.25 11.74 L5.09 13.01 Q4.27 13.49 4.47 12.56 L5.01 10.11 Q5.19 9.26 4.55 8.69 L2.67 7.02 Q1.96 6.39 2.91 6.29 L5.4 6.05 Q6.27 5.96 6.61 5.17 Z\"/>"
+    },
+    "stop": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4.5 3.25h7a1.25 1.25 0 0 1 1.25 1.25v7a1.25 1.25 0 0 1 -1.25 1.25h-7a1.25 1.25 0 0 1 -1.25 -1.25v-7a1.25 1.25 0 0 1 1.25 -1.25Z\"/>"
+    },
+    "stopwatch": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.85 9a5.15 5.15 0 1 0 10.3 0a5.15 5.15 0 1 0 -10.3 0ZM6 1.8H10M8 2V3.75M12 5L13.75 3.25M8 9L10.25 6.75\"/>"
+    },
+    "sun": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5.15 8a2.85 2.85 0 1 0 5.7 0a2.85 2.85 0 1 0 -5.7 0ZM8 1.75L8 2.75M8 13.25L8 14.25M1.75 8L2.75 8M13.25 8L14.25 8M3.58 3.58L4.29 4.29M12.42 3.58L11.71 4.29M3.58 12.42L4.29 11.71M12.42 12.42L11.71 11.71\"/>"
+    },
+    "sunrise": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 12H14M4.5 12A3.5 3.5 0 0 1 11.5 12M2 7L3 8M14 7L13 8M5 14H11M8 2V6M5.5 4.5L8 2L10.5 4.5\"/>"
+    },
+    "sunset": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 12H14M4.5 12A3.5 3.5 0 0 1 11.5 12M2 7L3 8M14 7L13 8M5 14H11M8 2V6M5.5 3.5L8 6L10.5 3.5\"/>"
+    },
+    "swap": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.75 5L13.25 5M10.75 2.75L13.25 5L10.75 7.25M13.25 11L2.75 11M5.25 8.75L2.75 11L5.25 13.25\"/>"
+    },
+    "tag": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 2H8L14 8L8 14L2 8Z\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M4.25 5.25a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z\"/>"
+    },
+    "target": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M1.75 8a6.25 6.25 0 1 0 12.5 0a6.25 6.25 0 1 0 -12.5 0ZM4.55 8a3.45 3.45 0 1 0 6.9 0a3.45 3.45 0 1 0 -6.9 0Z\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M7 8a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z\"/>"
+    },
+    "thermometer": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 8.5V4A2 2 0 0 1 10 4V8.5A3.15 3.15 0 1 1 6 8.5ZM8 6V11\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M6.8 11a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0Z\"/>"
+    },
+    "timer": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M1.75 8a6.25 6.25 0 1 0 12.5 0a6.25 6.25 0 1 0 -12.5 0Z\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M8 3.75A4.25 4.25 0 0 1 12.25 8H8Z\"/>"
+    },
+    "trash": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 4H14M6 4V2H10V4M3.5 4L4 12.5Q4 14 5.5 14H10.5Q12 14 12 12.5L12.5 4M6.5 7V11M9.5 7V11\"/>"
+    },
+    "trending-down": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 4.5L5.25 8L8 6L13.75 12.75M9.75 12.75H13.75V8.75\"/>"
+    },
+    "trending-up": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 11.5L5.25 8L8 10L13.75 3.25M9.75 3.25H13.75V7.25\"/>"
+    },
+    "trophy": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 2.5H11V6.5A3 3 0 0 1 5 6.5ZM5 3.7H3.35A1.35 1.35 0 0 0 3.35 6.4H5.1M11 3.7H12.65A1.35 1.35 0 0 1 12.65 6.4H10.9M8 9.5L8 13.1M5.25 13.4L10.75 13.4\"/>"
+    },
+    "undo": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5.75 3.25L2.5 6.25L5.75 9.25M3 6.25H9.6A3.25 3.25 0 1 1 9.6 12.75H6.25\"/>"
+    },
+    "unlock": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5.1 7.25h5.8a1.85 1.85 0 0 1 1.85 1.85v3.05a1.85 1.85 0 0 1 -1.85 1.85h-5.8a1.85 1.85 0 0 1 -1.85 -1.85v-3.05a1.85 1.85 0 0 1 1.85 -1.85ZM5.5 7.25V5C5.5 1.6 10.5 1.6 10.5 5\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M7.05 10.6a0.95 0.95 0 1 0 1.9 0a0.95 0.95 0 1 0 -1.9 0Z\"/>"
+    },
+    "upload": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.5 10.5V12.5Q2.5 14 4 14H12Q13.5 14 13.5 12.5V10.5M8 10.5V2M4.5 5.5L8 2L11.5 5.5\"/>"
+    },
+    "user": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 5a3 3 0 1 0 6 0a3 3 0 1 0 -6 0ZM2.5 14C2.5 8.5 13.5 8.5 13.5 14\"/>"
+    },
+    "users": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.7 5.25a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0ZM2 13.5C2 8.7 9.5 8.7 9.5 13.5M10.5 2.75C14 3 14 7.5 10.5 7.75M11.5 10Q14 10.5 14 13.5\"/>"
+    },
+    "vibrate-off": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5.25 5.25V12Q5.25 13.5 6.75 13.5H9.25Q10.75 13.5 10.75 12V10.75M5.8 2.7Q6 2.5 7 2.5H9.25Q10.75 2.5 10.75 4V8M2.5 5.2L2.5 10.8M13.5 5.2L13.5 10.8M7.25 11.3L8.75 11.3M2 2L14 14\"/>"
+    },
+    "vibrate": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6.5 2.5h3a1.25 1.25 0 0 1 1.25 1.25v8.5a1.25 1.25 0 0 1 -1.25 1.25h-3a1.25 1.25 0 0 1 -1.25 -1.25v-8.5a1.25 1.25 0 0 1 1.25 -1.25ZM2.5 5.2L2.5 10.8M13.5 5.2L13.5 10.8M7.25 11.3L8.75 11.3\"/>"
+    },
+    "volume-off": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.3 6.1H4.8L8.1 3.2V5.3M8.1 8.1V12.8L4.8 9.9H2.3V6.1M11.7 4.5Q14 6.6 13.1 10M2 2L14 14\"/>"
+    },
+    "volume": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.3 6.1H4.8L8.1 3.2V12.8L4.8 9.9H2.3ZM10.45 5.85A2.85 2.85 0 0 1 10.45 10.15M12.25 4.05A5.25 5.25 0 0 1 12.25 11.95\"/>"
+    },
+    "wallet": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 5L3 4L11.5 2V5.5M2 5.5H12.5Q14 5.5 14 7V12.5Q14 14 12.5 14H3.5Q2 14 2 12.5V5M14 8H11.5A1.75 1.75 0 0 0 11.5 11.5H14\"/>"
+    },
+    "wifi-off": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 5L3 4.4M6 3.25Q10 2.5 14 5M4 7.75L5.5 6.9M9 6.3Q10.5 6.5 12 7.75M6 10.25Q7 9.5 8 9.5M2 2L14 14\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M7 12.75a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z\"/>"
+    },
+    "wifi": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 5Q8 1 14 5M4 7.75Q8 4.75 12 7.75M6 10.25Q8 8.5 10 10.25\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M7 12.75a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z\"/>"
+    },
+    "wind": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.5 5.5H7.5A1.75 1.75 0 1 0 5.75 3.75M2 8.5H12A2 2 0 1 0 10 6.5M4 11.5H8.5A1.25 1.25 0 1 1 7.25 12.75\"/>"
+    },
+    "zoom-in": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.25 7a4.75 4.75 0 1 0 9.5 0a4.75 4.75 0 1 0 -9.5 0ZM10.5 10.5L13.75 13.75M5 7H9M7 5V9\"/>"
+    },
+    "zoom-out": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.25 7a4.75 4.75 0 1 0 9.5 0a4.75 4.75 0 1 0 -9.5 0ZM10.5 10.5L13.75 13.75M5 7H9\"/>"
+    }
+  },
+  "categories": {
+    "data": [
+      "activity",
+      "chart-bar",
+      "chart-line",
+      "chart-pie",
+      "trending-down",
+      "trending-up"
+    ],
+    "time": [
+      "alarm-clock",
+      "calendar",
+      "clock",
+      "date-format",
+      "history",
+      "hourglass",
+      "hours-24",
+      "stopwatch",
+      "timer"
+    ],
+    "status": [
+      "alert-triangle",
+      "check-circle",
+      "check-square",
+      "circle",
+      "close-circle",
+      "help",
+      "info",
+      "loading-ring",
+      "radio-checked",
+      "square"
+    ],
+    "nature": [
+      "altitude",
+      "barometer",
+      "cloud-rain",
+      "cloud",
+      "droplet",
+      "location",
+      "mountain",
+      "ruler",
+      "snowflake",
+      "sunrise",
+      "sunset",
+      "thermometer",
+      "wind"
+    ],
+    "navigation": [
+      "app-grid",
+      "arrow-down",
+      "arrow-left",
+      "arrow-right",
+      "arrow-up-right",
+      "arrow-up",
+      "caret-down",
+      "caret-left",
+      "caret-right",
+      "caret-up",
+      "check",
+      "chevron-down",
+      "chevron-left",
+      "chevron-right",
+      "chevron-up",
+      "close",
+      "ellipsis",
+      "home",
+      "list",
+      "menu"
+    ],
+    "files": [
+      "archive",
+      "attachment",
+      "download",
+      "file",
+      "folder-open",
+      "folder",
+      "license",
+      "link",
+      "share",
+      "upload"
+    ],
+    "editing": [
+      "backspace",
+      "copy",
+      "crop",
+      "edit",
+      "eraser",
+      "layers",
+      "paste",
+      "redo",
+      "save",
+      "trash",
+      "undo"
+    ],
+    "finance": [
+      "banknote",
+      "calculator",
+      "coins",
+      "credit-card",
+      "divide",
+      "equals",
+      "hash",
+      "minus",
+      "multiply",
+      "percent",
+      "plus",
+      "receipt",
+      "wallet"
+    ],
+    "system": [
+      "battery",
+      "bluetooth",
+      "fingerprint",
+      "globe",
+      "key",
+      "lightbulb",
+      "lock",
+      "monitor",
+      "power",
+      "scan",
+      "screensaver",
+      "settings",
+      "shield",
+      "smartphone",
+      "unlock",
+      "wifi-off",
+      "wifi"
+    ],
+    "communication": [
+      "bell-off",
+      "bell",
+      "email",
+      "message",
+      "phone",
+      "send",
+      "user",
+      "users"
+    ],
+    "marks": [
+      "bookmark",
+      "flag",
+      "heart",
+      "pin",
+      "sparkle",
+      "star",
+      "tag"
+    ],
+    "appearance": [
+      "brush",
+      "camera",
+      "contrast",
+      "moon",
+      "palette",
+      "scene",
+      "sun"
+    ],
+    "game": [
+      "crown",
+      "dice",
+      "gamepad",
+      "gift",
+      "medal",
+      "paw",
+      "restart",
+      "target",
+      "trophy"
+    ],
+    "view": [
+      "eye-off",
+      "eye",
+      "filter",
+      "maximize",
+      "minimize",
+      "refresh",
+      "search",
+      "sliders",
+      "sort",
+      "swap",
+      "zoom-in",
+      "zoom-out"
+    ],
+    "media": [
+      "music-off",
+      "music",
+      "pause",
+      "play",
+      "repeat-all",
+      "repeat-one",
+      "shuffle",
+      "skip-back",
+      "skip-forward",
+      "stop",
+      "vibrate-off",
+      "vibrate",
+      "volume-off",
+      "volume"
+    ]
+  }
+}

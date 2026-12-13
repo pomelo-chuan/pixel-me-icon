@@ -1,7 +1,7 @@
 {
   "name": "lightbulb",
-  "label": "屏幕常亮",
-  "group": "general",
+  "label": "灯泡",
+  "group": "system",
   "source": "iOS",
   "grid": [
     16,

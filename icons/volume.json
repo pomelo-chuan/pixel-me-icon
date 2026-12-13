@@ -1,7 +1,7 @@
 {
   "name": "volume",
-  "label": "游戏音效",
-  "group": "audio",
+  "label": "音量",
+  "group": "media",
   "source": "新增",
   "grid": [
     16,

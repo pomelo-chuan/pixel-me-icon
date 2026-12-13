@@ -1,7 +1,7 @@
 {
   "name": "mountain",
-  "label": "海拔 / 垂直带",
-  "group": "settings",
+  "label": "山峰",
+  "group": "nature",
   "source": "新增",
   "grid": [
     16,

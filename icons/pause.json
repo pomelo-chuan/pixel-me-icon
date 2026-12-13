@@ -1,7 +1,7 @@
 {
   "name": "pause",
-  "label": "暂停对局",
-  "group": "game",
+  "label": "暂停",
+  "group": "media",
   "source": "新增",
   "grid": [
     16,

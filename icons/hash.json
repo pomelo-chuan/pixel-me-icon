@@ -1,7 +1,7 @@
 {
   "name": "hash",
-  "label": "数字角标",
-  "group": "general",
+  "label": "井号",
+  "group": "finance",
   "source": "新增",
   "grid": [
     16,

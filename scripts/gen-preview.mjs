@@ -1,31 +1,28 @@
-import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 
-/**
- * Builds the minimal icon preview site strictly from the compiled Web bundle
- * (`dist/web/index.mjs` + `dist/web/pixel-icon.min.js`).
- */
-export async function generatePreviewSite(outputDir = 'preview') {
+// Embed only the two built Iconify collections so the catalog also works offline.
+export function generatePreviewSite(outputDir = 'preview') {
   const outDir = resolve(outputDir);
   mkdirSync(outDir, { recursive: true });
-
-  // Read icon list directly from the built Web ESM bundle (cache-busted for repeat runs)
-  const webEntryUrl = `${pathToFileURL(resolve('dist/web/index.mjs')).href}?t=${Date.now()}`;
-  const { icons, iconNames } = await import(webEntryUrl);
-
-  // Copy the built Web Component bundle alongside index.html so preview/ is self-contained
-  copyFileSync(resolve('dist/web/pixel-icon.min.js'), resolve(outDir, 'pixel-icon.min.js'));
-
-  const labels = Object.fromEntries(iconNames.map(name => [name, icons[name].label]));
+  rmSync(resolve(outDir, 'pixel-icon.min.js'), { force: true });
+  const load = style => JSON.parse(readFileSync(`dist/iconify/${style}.json`, 'utf8'));
+  const pixel = load('pixel');
+  const smooth = load('smooth');
+  const groups = {};
+  for (const [group, names] of Object.entries(pixel.categories)) {
+    for (const name of names) groups[name] = group;
+  }
+  const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" color="#fff1d3"><rect width="16" height="16" rx="3" fill="#253c35"/>${pixel.icons.settings.body}</svg>`;
 
   const html = `<!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pixel Icon</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect width="16" height="16" rx="3" fill="#253c35"/><path fill="#fff1d3" fill-rule="evenodd" d="${(icons.settings || icons[iconNames[0]]).path}"/></svg>`)}">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,${encodeURIComponent(favicon)}">
   <style>
     :root {
       --bg: #f7f5ed;
@@ -36,7 +33,7 @@ export async function generatePreviewSite(outputDir = 'preview') {
       --line: #dce0d5;
       --accent: #365e4a;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      --sans: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     }
     [data-theme="dark"] {
       --bg: #16231e;
@@ -132,6 +129,8 @@ export async function generatePreviewSite(outputDir = 'preview') {
       grid-template-columns: repeat(auto-fill, minmax(192px, 1fr));
     }
     .card {
+      font: inherit;
+      color: inherit;
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 12px;
@@ -168,7 +167,7 @@ export async function generatePreviewSite(outputDir = 'preview') {
     .pair .stage.smooth {
       color: var(--accent);
     }
-    pixel-icon {
+    .stage svg {
       display: inline-flex;
       flex-shrink: 0;
     }
@@ -209,11 +208,11 @@ export async function generatePreviewSite(outputDir = 'preview') {
         <span class="count" id="count"></span>
       </div>
       <div class="controls">
-        <input id="search" type="search" placeholder="搜索图标..." autocomplete="off">
+        <input id="search" type="search" placeholder="Search icons or groups" aria-label="Search icons or groups" autocomplete="off">
         <div class="seg" id="variants">
           <button type="button" data-variant="pixel">Pixel</button>
           <button type="button" data-variant="smooth">Smooth</button>
-          <button type="button" data-variant="compare" class="active">对比</button>
+          <button type="button" data-variant="compare" class="active">Compare</button>
         </div>
         <div class="seg" id="sizes">
           <button type="button" data-size="16">16</button>
@@ -222,19 +221,24 @@ export async function generatePreviewSite(outputDir = 'preview') {
           <button type="button" data-size="48">48</button>
         </div>
         <div class="seg" id="themes">
-          <button type="button" data-theme="light" class="active" aria-label="浅色"><pixel-icon name="sun" size="14"></pixel-icon></button>
-          <button type="button" data-theme="dark" aria-label="暗黑"><pixel-icon name="moon" size="14"></pixel-icon></button>
+          <button type="button" data-theme="light" class="active" aria-label="Light theme" data-icon="sun"></button>
+          <button type="button" data-theme="dark" aria-label="Dark theme" data-icon="moon"></button>
         </div>
       </div>
     </header>
     <main class="grid compare" id="grid"></main>
   </div>
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status"></div>
 
-  <script src="./pixel-icon.min.js"></script>
   <script>
-    const LABELS = ${JSON.stringify(labels)};
-    const NAMES = (window.PixelIcon && window.PixelIcon.names) || Object.keys(LABELS);
+    const GROUPS = ${JSON.stringify(groups)};
+    const ICONS = ${JSON.stringify({ pixel: pixel.icons, smooth: smooth.icons }).replaceAll('<', '\\u003c')};
+    const NAMES = Object.keys(ICONS.pixel);
+
+    function icon(name, style, side) {
+      return '<svg aria-hidden="true" viewBox="0 0 16 16" width="' + side + '" height="' + side + '">' +
+        ICONS[style][name].body + '</svg>';
+    }
 
     let size = 32;
     let variant = 'compare';
@@ -242,23 +246,24 @@ export async function generatePreviewSite(outputDir = 'preview') {
 
     function render() {
       const q = query.trim().toLowerCase();
-      const list = NAMES.filter(name => !q || name.includes(q) || (LABELS[name] || '').includes(q));
+      const list = NAMES.filter(name => !q || name.includes(q) || GROUPS[name].includes(q));
       const grid = document.getElementById('grid');
       grid.classList.toggle('compare', variant === 'compare');
       document.getElementById('count').textContent = list.length + ' / ' + NAMES.length;
+      document.querySelectorAll('#themes button').forEach(button => {
+        button.innerHTML = icon(button.dataset.icon, variant === 'smooth' ? 'smooth' : 'pixel', 14);
+      });
       grid.innerHTML = list.map(name => {
+        const stage = style => '<span class="stage ' + style + '" title="' + style + '">' + icon(name, style, size) + '</span>';
         const visual = variant === 'compare'
-          ? '<div class="pair">' +
-              '<div class="stage" title="pixel"><pixel-icon name="' + name + '" variant="pixel" size="' + size + '"></pixel-icon></div>' +
-              '<div class="stage smooth" title="smooth"><pixel-icon name="' + name + '" variant="smooth" size="' + size + '"></pixel-icon></div>' +
-            '</div>'
-          : '<div class="stage"><pixel-icon name="' + name + '" variant="' + variant + '" size="' + size + '"></pixel-icon></div>';
+          ? '<span class="pair">' + stage('pixel') + stage('smooth') + '</span>'
+          : stage(variant);
         return (
-          '<div class="card" data-name="' + name + '" title="点击复制图标名">' +
+          '<button type="button" class="card" data-name="' + name + '" title="Copy icon name">' +
             visual +
-            '<div class="name">' + name + '</div>' +
-            '<div class="label">' + (LABELS[name] || '') + '</div>' +
-          '</div>'
+            '<span class="name">' + name + '</span>' +
+            '<span class="label">' + GROUPS[name] + '</span>' +
+          '</button>'
         );
       }).join('');
     }
@@ -278,8 +283,6 @@ export async function generatePreviewSite(outputDir = 'preview') {
       if (!btn) return;
       variant = btn.dataset.variant;
       document.querySelectorAll('#variants button').forEach(b => b.classList.toggle('active', b === btn));
-      const themeVariant = variant === 'smooth' ? 'smooth' : 'pixel';
-      document.querySelectorAll('#themes pixel-icon').forEach(el => el.setAttribute('variant', themeVariant));
       render();
     };
 
@@ -299,11 +302,15 @@ export async function generatePreviewSite(outputDir = 'preview') {
       document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('active', b === btn));
     };
 
-    document.getElementById('grid').onclick = e => {
+    document.getElementById('grid').onclick = async e => {
       const card = e.target.closest('.card');
       if (!card) return;
-      navigator.clipboard?.writeText(card.dataset.name);
-      toast('已复制: ' + card.dataset.name);
+      try {
+        await navigator.clipboard.writeText(card.dataset.name);
+        toast('Copied ' + card.dataset.name);
+      } catch {
+        toast('Copy unavailable');
+      }
     };
 
     render();
@@ -316,6 +323,6 @@ export async function generatePreviewSite(outputDir = 'preview') {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  await generatePreviewSite();
-  console.log('✓ Built preview/ from dist/web/ bundle.');
+  generatePreviewSite();
+  console.log('✓ Built preview/ from dist/iconify/.');
 }

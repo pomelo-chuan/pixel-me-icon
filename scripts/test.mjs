@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { loadAndValidateIcons } from './validate.mjs';
 import { encodeLoopsToBytes, loopsToSvgPath, pixelsToLoops } from './contour.mjs';
 import { compileSmoothIcon } from './smooth.mjs';
@@ -42,7 +43,7 @@ function sampleLoops(loops, px, py) {
 
 test('all icons validate (pixel + smooth) and respect 14x14 safe area', () => {
   const icons = loadAndValidateIcons();
-  assert.equal(icons.length, 61);
+  assert.equal(icons.length, 166);
 });
 
 test('orthogonal contour tracing matches original 16x16 pixels 100% under both even-odd and non-zero rules', () => {
@@ -68,7 +69,7 @@ test('orthogonal contour tracing matches original 16x16 pixels 100% under both e
   }
 });
 
-test('all 35 smooth icons compile into valid SVG paths and Int16 op streams within 14x14 safe area', () => {
+test('all smooth icons compile into valid SVG paths and Int16 op streams within 14x14 safe area', () => {
   const icons = loadAndValidateIcons();
   for (const icon of icons) {
     const sc = compileSmoothIcon(icon.smooth);
@@ -79,44 +80,92 @@ test('all 35 smooth icons compile into valid SVG paths and Int16 op streams with
   }
 });
 
-test('built Web, SVG, Sprite, Meta and Swift artifacts exist and stay in sync for both pixel and smooth', async () => {
+test('Iconify package exports match both source variants and the source categories', () => {
+  const require = createRequire(import.meta.url);
+  const pixel = require('pixel-icon/iconify/pixel.json');
+  const smooth = require('pixel-icon/iconify/smooth.json');
   const icons = loadAndValidateIcons();
-  const webMod = await import('../dist/web/index.mjs');
-  assert.equal(webMod.iconNames.length, icons.length);
-  assert.deepEqual([...webMod.iconVariants], ['pixel', 'smooth']);
+  const names = icons.map(icon => icon.name).sort();
 
-  const meta = JSON.parse(readFileSync('dist/meta/icons.json', 'utf8'));
-  assert.equal(meta.count, icons.length);
-  assert.deepEqual(meta.variants, ['pixel', 'smooth']);
-
-  for (const icon of icons) {
-    const svgPath = `dist/svg/${icon.name}.svg`;
-    assert.ok(existsSync(svgPath), `Missing ${svgPath}`);
-    const svg = readFileSync(svgPath, 'utf8');
-    assert.ok(svg.includes('shape-rendering="crispEdges"'));
-    assert.ok(svg.includes('fill="currentColor"'));
-
-    const smoothSvgPath = `dist/svg-smooth/${icon.name}.svg`;
-    assert.ok(existsSync(smoothSvgPath), `Missing ${smoothSvgPath}`);
-    const smoothSvg = readFileSync(smoothSvgPath, 'utf8');
-    assert.ok(smoothSvg.includes('viewBox="0 0 16 16"'));
-    assert.ok(smoothSvg.includes('stroke-linecap="round"') || smoothSvg.includes('fill="currentColor"'));
-
-    const renderedPixel = webMod.renderSvg(icon.name, { size: 32, label: icon.label });
-    assert.ok(renderedPixel.includes('width="32"'));
-    assert.ok(renderedPixel.includes('shape-rendering="crispEdges"'));
-    assert.ok(renderedPixel.includes(`aria-label="${icon.label}"`));
-
-    const renderedSmooth = webMod.renderSvg(icon.name, { size: 24, label: icon.label, variant: 'smooth' });
-    assert.ok(renderedSmooth.includes('width="24"'));
-    assert.ok(!renderedSmooth.includes('crispEdges'));
-    assert.ok(renderedSmooth.includes(`aria-label="${icon.label}"`));
+  assert.equal(pixel.prefix, 'pixel-icon');
+  assert.equal(smooth.prefix, 'pixel-icon-smooth');
+  for (const collection of [pixel, smooth]) {
+    assert.equal(collection.info.palette, false);
+    assert.equal(collection.info.total, icons.length);
+    assert.equal(collection.width, 16);
+    assert.equal(collection.height, 16);
+    assert.deepEqual(Object.keys(collection.icons).sort(), names);
+    assert.deepEqual(Object.values(collection.categories).flat().sort(), names);
+    for (const { name, group } of icons) {
+      assert.ok(collection.categories[group].includes(name), `${name}: incorrect Iconify category`);
+    }
   }
 
-  assert.ok(existsSync('dist/sprite/pixel-icons.svg'));
-  assert.ok(existsSync('dist/sprite/smooth-icons.svg'));
-  assert.ok(existsSync('dist/web/pixel-icon.min.js'));
-  assert.ok(existsSync('dist/web/index.d.ts'));
-  assert.ok(existsSync('Sources/PixelIcon/Generated/PixelIconGlyph.swift'));
-  assert.ok(existsSync('preview/index.html'));
+  for (const { name, pixels, smooth: shapes } of icons) {
+    const path = loopsToSvgPath(pixelsToLoops(pixels));
+    assert.equal(pixel.icons[name].body,
+      `<path fill="currentColor" fill-rule="evenodd" shape-rendering="crispEdges" d="${path}"/>`, name);
+    const { strokePath, strokeWidth, fillPath } = compileSmoothIcon(shapes);
+    const body = smooth.icons[name].body;
+    assert.deepEqual([...body.matchAll(/ d="([^"]+)"/g)].map(m => m[1]), [strokePath, fillPath].filter(Boolean), name);
+    if (strokePath) {
+      assert.ok(body.includes(`stroke="currentColor" stroke-width="${strokeWidth}"`), name);
+      assert.ok(body.includes('stroke-linecap="round" stroke-linejoin="round"'), name);
+    }
+    if (fillPath) assert.ok(body.includes('fill="currentColor"'), name);
+  }
+});
+
+test('Android drawables preserve pixel contours, smooth strokes and filled accents', () => {
+  const icons = loadAndValidateIcons();
+  const dir = 'dist/android/res/drawable';
+  const files = readdirSync(dir);
+  assert.equal(files.length, 2 * icons.length);
+  for (const file of files) assert.match(file, /^pi_(pixel|smooth)_[a-z0-9_]+\.xml$/);
+  for (const icon of icons) {
+    const id = icon.name.replaceAll('-', '_');
+    const { strokePath, strokeWidth, fillPath } = compileSmoothIcon(icon.smooth);
+    const pixelPath = loopsToSvgPath(pixelsToLoops(icon.pixels));
+    for (const style of ['pixel', 'smooth']) {
+      const xml = readFileSync(`${dir}/pi_${style}_${id}.xml`, 'utf8');
+      assert.match(xml, /<vector xmlns:android="http:\/\/schemas.android.com\/apk\/res\/android"/);
+      assert.ok(xml.includes('android:width="16dp" android:height="16dp"'));
+      assert.ok(xml.includes('android:viewportWidth="16" android:viewportHeight="16"'));
+      const paths = [...xml.matchAll(/android:pathData="([^"]+)"/g)].map(m => m[1]);
+      assert.deepEqual(paths, style === 'pixel' ? [pixelPath] : [strokePath, fillPath].filter(Boolean), id);
+      if (style === 'pixel' || fillPath) assert.ok(xml.includes('android:fillColor="#FF000000"'), id);
+      if (style === 'smooth' && strokePath) {
+        assert.ok(xml.includes(`android:strokeColor="#FF000000" android:strokeWidth="${strokeWidth}"`), id);
+        assert.ok(xml.includes('android:strokeLineCap="round" android:strokeLineJoin="round"'), id);
+      }
+    }
+  }
+});
+
+test('the Web package exposes only Iconify collections and their Tailwind plugin', () => {
+  const require = createRequire(import.meta.url);
+  const pkg = require('../package.json');
+  assert.deepEqual(Object.keys(pkg.exports).sort(), ['./iconify/pixel.json', './iconify/smooth.json', './tailwind']);
+  assert.ok(require.resolve('pixel-icon/tailwind').endsWith('tailwind.cjs'));
+  assert.throws(() => require.resolve('pixel-icon'), { code: 'ERR_PACKAGE_PATH_NOT_EXPORTED' });
+  for (const path of ['dist/web', 'dist/svg', 'dist/svg-smooth', 'dist/sprite', 'preview/pixel-icon.min.js']) {
+    assert.ok(!existsSync(path), `Obsolete output ${path}`);
+  }
+});
+
+test('preview, design metadata and Swift glyphs match the catalog', () => {
+  const icons = loadAndValidateIcons();
+  const meta = JSON.parse(readFileSync('dist/meta/icons.json', 'utf8'));
+  const swift = readFileSync('Sources/PixelIcon/Generated/PixelIconGlyph.swift', 'utf8');
+  const preview = readFileSync('preview/index.html', 'utf8');
+  assert.equal(meta.count, icons.length);
+  assert.deepEqual(meta.variants, ['pixel', 'smooth']);
+  assert.ok(preview.includes('<html lang="en">'));
+  assert.doesNotMatch(preview, /<pixel-icon|window\.PixelIcon|<script src=|\p{Script=Han}/u);
+  for (const { name, camelName, pixels, smooth } of icons) {
+    assert.equal(meta.icons[name].path, loopsToSvgPath(pixelsToLoops(pixels)));
+    assert.equal(meta.icons[name].smooth.strokePath, compileSmoothIcon(smooth).strokePath);
+    assert.ok(swift.includes(`case ${camelName} = "${name}"`), name);
+    assert.ok(preview.includes(`"${name}":{"body":`), name);
+  }
 });

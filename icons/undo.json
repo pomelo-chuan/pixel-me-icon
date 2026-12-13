@@ -1,7 +1,7 @@
 {
   "name": "undo",
-  "label": "悔棋撤销",
-  "group": "navigation",
+  "label": "撤销",
+  "group": "editing",
   "source": "新增",
   "grid": [
     16,

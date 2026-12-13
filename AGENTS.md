@@ -1,54 +1,49 @@
-# Pixel Icon 协作指南
+# Pixel Icon contributor guide
 
-使用简体中文与贡献者交流。本项目（`pixel-icon`）是面向 **iOS（SwiftUI / UIKit）** 与 **Web（零构建静态站 / 现代前端）** 的统一 `16×16` 纯单色像素图标库，目前收录并统一了 `../pixel-timer` 与 `../pixel-me-website` 的全部界面图标。
+Communicate with contributors in Simplified Chinese. Write project documentation, preview text and design annotations in English. Keep existing localized metadata compatible with downstream consumers.
 
-## 核心设计规范
+Pixel Icon provides monochrome 16×16 icons for Web through Iconify, iOS through SwiftUI and UIKit, and Android through VectorDrawable. Tailwind CSS uses the same Iconify collections. The catalog includes the interface icons from `pixel-timer` and `pixel-me-website`.
 
-- **统一网格与安全区**：全部图标严格绘制在 `16×16` 整数网格内，所有像素必须落在内缩 1px 的 `14×14` 安全区（第 `0`/`15` 行与第 `0`/`15` 列留白）。
-- **纯单色体系**：只保留纯单色图标（源数据仅允许 `#` 与 `.`），不引入双色或多色；Web 端通过 `currentColor` 着色，iOS 端通过 `.foregroundStyle(...)` 着色。
-- **像素画法纪律**：
-  - 严禁混用像素密度（No Mixels），所有点位对齐整数网格。
-  - 封闭线框类图标统一 1px 笔触，开放导航符号（`close`、`check`、`chevron-*`、`arrow-up-right`）统一纯净 2px 阶梯笔触，避免 3px 粗块粘连。
-  - 保持同源轮廓一致：`clock` 与 `globe` 共用同源 14×14 圆环；`monitor` 与 `screensaver` 共用同源显示器外框；四向 `chevron-*` 为严格 90° 旋转同构。
-- **命名规范**：图标文件名与 `name` 字段统一使用 `kebab-case`（如 `chevron-down`、`hours-24`），Swift 枚举与 JS 导出自动转换为 `camelCase`（如 `.chevronDown`、`.hours24`）。
+## Design rules
 
-## 设计先行工作流（OpenPencil 强制前置）
+- Every icon has a Pixel and a Smooth drawing on a 16×16 canvas. Keep all ink in the 14×14 safe area. Leave rows and columns 0 and 15 empty in Pixel. Account for the full stroke width in Smooth.
+- Keep icons monochrome. Use only `#` and `.` in pixel rows. Use `currentColor` on Web, `.foregroundStyle(...)` in SwiftUI and tint on Android.
+- Use a single integer grid for Pixel. Keep closed outlines one pixel wide. Use clean two-pixel steps for `close`, `check`, `chevron-*` and `arrow-up-right`. Avoid fused three-pixel blocks. Smooth uses rounded strokes and filled details.
+- Preserve shared geometry. `clock` and `globe` share the same 14×14 ring. `monitor` and `screensaver` share the monitor frame. The four chevrons are exact 90-degree rotations.
+- Match each `name` to its filename in kebab-case. Iconify keeps the name, Swift uses lower camel case and Android uses snake case after `pi_pixel_` or `pi_smooth_`.
 
-**所有图标变更必须先使用 OpenPencil 出设计稿并审阅确认，再动手开发与编译。**
+## Design approval comes first
 
-1. **先改设计，再开发**：新增、修改或删除任意图标（或调整尺寸、笔触等视觉规范）时，先更新图标网格源并运行 `npm run design`，通过 OpenPencil 生成主设计稿 `Design/Pixel-Icons.fig` 与高清预览图 `Design/Pixel-Icons.png`。
-2. **自检预览图**：每次导图后必须直接打开 `Design/Pixel-Icons.png` 逐项核对像素造型、安全区留白、多倍率清晰度以及文字排版无重叠裁切，再将预览交付需求方审阅。
-3. **确认后落地**：收到需求方明确确认后，再执行跨端编译（`npm run build`）、自动化测试与下游集成。若开发中发现需要调整造型，必须先回到 OpenPencil 改稿并重出预览确认。
-4. **单一设计稿约束**：默认只维护 `Design/Pixel-Icons.fig` 与 `Design/Pixel-Icons.png` 一份主稿与预览，不按单个图标或迭代轮次另存多余 `.fig` / 预览文件。设计稿由 `Tools/design.mjs` 生成，若需加载系统字体子集依赖 `Tools/local-fonts.mjs`（需 Node.js 20+、OpenPencil CLI 0.16、`fc-match` 与 `hb-subset`）。
+Use OpenPencil for every icon addition, modification, removal or visual rule change, including size and stroke changes.
 
-## 单一数据源（SSOT）与项目结构
+1. Update the relevant icon sources and `orderedNames` in `Tools/design.mjs`. Run `npm run design` to generate `Design/Pixel-Icons.fig` and `Design/Pixel-Icons.png`.
+2. Open the exported PNG after every export. Check each drawing, safe margins, clarity at multiple sizes, and text for overlaps or clipping. Share the preview for review.
+3. Wait for explicit approval before compiling icon changes, running automated tests or integrating them downstream. If a drawing needs another change, update the design and repeat the review.
+4. Maintain one master file and one preview. Do not create per-icon or per-iteration copies. The design generator uses `Tools/local-fonts.mjs` for font subsets and requires Node.js 20+, OpenPencil CLI 0.16, `fc-match` and `hb-subset`.
 
-- `icons/*.json`：**唯一数据源**。修改图标只改这里（或配合 `Tools/seed-icons.mjs` 维护）。
-- `scripts/`：零外部依赖编译与测试工具链：
-  - `validate.mjs` — 校验 `16×16` 网格、`14×14` 安全区、纯单色字符与命名唯一性。
-  - `contour.mjs` — 正交边界轮廓追踪算法，抵消相邻像素内部共享边，输出零白缝闭合路径与紧凑 `UInt8` 编码。
-  - `build.mjs` — 总编译入口，一次性产出 Swift 代码、独立 SVG、SVG Sprite、Web Component、ESM + TS、元数据 JSON 并触发预览页构建。
-  - `gen-preview.mjs` — **严格基于 `dist/web/` 打包产物**构建极简预览网页 `preview/`，不直接读取 `icons/*.json`。
-  - `serve-preview.mjs` — 零依赖本地静态预览服务（默认 `http://127.0.0.1:4390/`）。
-  - `test.mjs` — 自动化测试，对全部图标的每个像素点做 even-odd 与 non-zero 双规则光栅化回测，保证 100% 逐像素一致。
-- `Sources/PixelIcon/`：iOS / macOS Swift Package 源码。`Generated/PixelIconGlyph.swift` 为自动生成文件，**禁止手改**。
-- `Tests/PixelIconTests/`：Swift Package 单元测试。
-- `dist/`：编译输出的 Web（`dist/web/`）、独立 SVG（`dist/svg/`）、Sprite（`dist/sprite/`）与设计元数据（`dist/meta/icons.json`），**禁止手改**。
-- `preview/`：极简纯图标展示页（`index.html` + `pixel-icon.min.js`），由 `dist/web/` 自动生成，**禁止手改**，保持只展示图标本身，不堆砌多余说明模块。
-- `Design/` 与 `Tools/`：OpenPencil 设计主稿、导出预览图与生成脚本。
+## Sources and generated files
 
-## 构建、预览与验证
+- `icons/*.json` is the only source of icon geometry. Each file defines `pixels` and `smooth`. For additions, removals or renames, update `orderedNames`, `docs/catalog.md`, counts and migration notes as needed. **Never run `Tools/seed-icons.mjs` in this checkout.** It clears the current icons and writes an older set.
+- `scripts/validate.mjs` checks names, uniqueness, monochrome grids and safe areas. `scripts/contour.mjs` traces orthogonal boundaries, cancels shared edges and encodes compact Swift contours. `scripts/smooth.mjs` compiles rounded vector paths.
+- `scripts/build.mjs` rebuilds `dist/`, generates the Swift glyph enum and invokes the preview generator. The core build and Node tests require no third-party packages.
+- `dist/iconify/{pixel,smooth}.json` are the only Web collections. `tailwind.cjs` registers both with `@iconify/tailwind`. Keep framework-specific adapters out of the public exports.
+- `dist/android/res/drawable/` contains native Android resources. `dist/meta/icons.json` is for downstream design tools. Never edit any file under `dist/` manually.
+- `Sources/PixelIcon/` contains the Swift Package. Never hand-edit `Generated/PixelIconGlyph.swift`. Swift tests live in `Tests/PixelIconTests/`.
+- `scripts/gen-preview.mjs` builds `preview/index.html` exclusively from the two compiled Iconify collections. Keep the preview focused on browsing icons. Never hand-edit `preview/` or read raw icon sources from the preview generator.
+- `scripts/test.mjs` checks every pixel under even-odd and non-zero fill rules and verifies generated platform outputs.
 
-任何代码或图标改动后，从仓库根目录运行以下验证：
+## Verification
 
-- `npm run design`：通过 OpenPencil 重新生成 `Design/Pixel-Icons.fig` 与 `Design/Pixel-Icons.png`。
-- `npm run verify`：依次执行 `validate` → `build` → `node --test` → `swift test`，全部通过方可交付。
-- `xcodebuild -scheme PixelIcon -destination 'generic/platform=iOS Simulator' build`：涉及 `Sources/PixelIcon/`（尤其是 `UIKit` 扩展）变更时，补充验证 iOS 15+ 模拟器编译通过。
-- `npm run preview`：启动本地预览服务查看 `preview/index.html`，修改预览脚本后需在浏览器确认渲染正常且无控制台报错。
+Run checks from the repository root after code or icon changes. Follow the design approval sequence above for icon changes.
 
-## 下游关联项目
+- `npm run design` regenerates the OpenPencil master and preview. Inspect the exported PNG.
+- `npm run verify` runs validation, the full build, Node tests and Swift tests. All stages must pass before delivery.
+- For changes under `Sources/PixelIcon/`, especially UIKit, also run `xcodebuild -scheme PixelIcon -destination 'generic/platform=iOS Simulator' build` to verify compilation for the iOS 15+ simulator target.
+- `npm run preview` runs `scripts/serve-preview.mjs` at `http://127.0.0.1:4390/`. After changing preview scripts, check rendering and the browser console.
 
-本图标库服务以下两个关联仓库（默认不在未明确确认前直接修改下游仓库）：
+## Downstream projects
 
-1. **`../pixel-timer`**（iOS 15+ SwiftUI App + Widget）：通过 `project.yml`（XcodeGen）引入本仓库 Swift Package，设计稿脚本（`Tools/native-settings.mjs`、`Tools/design.mjs`）消费 `dist/meta/icons.json`。
-2. **`../pixel-me-website`**（零构建纯静态官网，部署于 Cloudflare Pages）：同步 `dist/web/pixel-icon.min.js` 并以 `<pixel-icon name="...">` 替代手写内联 SVG。
+Do not modify downstream repositories without explicit confirmation.
+
+- `../pixel-timer` is an iOS 15+ SwiftUI app and widget. Its XcodeGen `project.yml` references this package. Its `Tools/native-settings.mjs` and `Tools/design.mjs` consume `dist/meta/icons.json`.
+- `../pixel-me-website` is a static site deployed on Cloudflare Pages. It previously copied `dist/web/pixel-icon.min.js` and used `<pixel-icon>`. Migrate it separately using `docs/iconify.md` before replacing that asset.

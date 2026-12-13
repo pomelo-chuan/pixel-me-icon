@@ -1,7 +1,7 @@
 {
   "name": "globe",
-  "label": "语言 / 全球",
-  "group": "general",
+  "label": "地球",
+  "group": "system",
   "source": "共用",
   "grid": [
     16,

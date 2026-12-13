@@ -1,7 +1,7 @@
 {
   "name": "star",
-  "label": "星级评定",
-  "group": "game",
+  "label": "星形",
+  "group": "marks",
   "source": "新增",
   "grid": [
     16,

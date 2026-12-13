@@ -1,7 +1,7 @@
 {
   "name": "layers",
-  "label": "立体层级",
-  "group": "game",
+  "label": "图层",
+  "group": "editing",
   "source": "新增",
   "grid": [
     16,

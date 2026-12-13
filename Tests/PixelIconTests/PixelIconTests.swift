@@ -4,7 +4,10 @@ import SwiftUI
 
 final class PixelIconTests: XCTestCase {
     func testAllGlyphsCountAndRawValues() {
-        XCTAssertEqual(PixelIconGlyph.allCases.count, 61)
+        XCTAssertEqual(PixelIconGlyph.allCases.count, 166)
+        XCTAssertEqual(PixelIconGlyph(rawValue: "close-circle"), .closeCircle)
+        XCTAssertEqual(PixelIconGlyph(rawValue: "repeat-all"), .repeatAll)
+        XCTAssertEqual(PixelIconGlyph(rawValue: "radio-checked"), .radioChecked)
         XCTAssertEqual(PixelIconGlyph(rawValue: "trending-up"), .trendingUp)
         XCTAssertEqual(PixelIconGlyph(rawValue: "backspace"), .backspace)
         XCTAssertEqual(PixelIconGlyph(rawValue: "caret-up"), .caretUp)

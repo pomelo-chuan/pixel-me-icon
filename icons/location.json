@@ -1,7 +1,7 @@
 {
   "name": "location",
-  "label": "当地日照",
-  "group": "settings",
+  "label": "位置",
+  "group": "nature",
   "source": "iOS",
   "grid": [
     16,

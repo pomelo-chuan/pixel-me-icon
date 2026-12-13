@@ -1,7 +1,7 @@
 {
   "name": "barometer",
   "label": "气压计",
-  "group": "settings",
+  "group": "nature",
   "source": "新增",
   "grid": [
     16,

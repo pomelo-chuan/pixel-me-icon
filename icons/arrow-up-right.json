@@ -1,7 +1,7 @@
 {
   "name": "arrow-up-right",
-  "label": "外部链接",
-  "group": "theme",
+  "label": "右上箭头",
+  "group": "navigation",
   "source": "iOS",
   "grid": [
     16,

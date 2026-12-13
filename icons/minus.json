@@ -1,7 +1,7 @@
 {
   "name": "minus",
   "label": "减号",
-  "group": "utility",
+  "group": "finance",
   "source": "新增",
   "grid": [16, 16],
   "safeArea": [1, 1, 14, 14],

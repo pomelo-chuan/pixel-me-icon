@@ -1,7 +1,7 @@
 {
   "name": "settings",
-  "label": "设置齿轮",
-  "group": "theme",
+  "label": "设置",
+  "group": "system",
   "source": "iOS",
   "grid": [
     16,

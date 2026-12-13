@@ -1,7 +1,7 @@
 {
   "name": "email",
   "label": "邮件",
-  "group": "general",
+  "group": "communication",
   "source": "iOS",
   "grid": [
     16,

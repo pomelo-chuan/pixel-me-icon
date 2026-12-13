@@ -1,29 +1,18 @@
 {
   "name": "pixel-icon",
   "version": "1.1.0",
-  "description": "Unified 16x16 monochrome icon library (pixel & smooth variants) for iOS (SwiftUI) and Web.",
+  "description": "Monochrome 16×16 icons for Iconify, Tailwind CSS, iOS and Android in Pixel and Smooth styles.",
   "type": "module",
-  "main": "./dist/web/index.mjs",
-  "module": "./dist/web/index.mjs",
-  "types": "./dist/web/index.d.ts",
   "exports": {
-    ".": {
-      "types": "./dist/web/index.d.ts",
-      "import": "./dist/web/index.mjs"
-    },
-    "./web-component": "./dist/web/pixel-icon.min.js",
-    "./sprite": "./dist/sprite/pixel-icons.svg",
-    "./sprite-smooth": "./dist/sprite/smooth-icons.svg",
-    "./meta": "./dist/meta/icons.json",
-    "./svg/*": "./dist/svg/*.svg",
-    "./svg-smooth/*": "./dist/svg-smooth/*.svg"
+    "./iconify/pixel.json": "./dist/iconify/pixel.json",
+    "./iconify/smooth.json": "./dist/iconify/smooth.json",
+    "./tailwind": "./tailwind.cjs"
   },
   "files": [
-    "dist",
-    "icons",
-    "Sources",
-    "Package.swift",
-    "README.md"
+    "dist/iconify",
+    "tailwind.cjs",
+    "README.md",
+    "docs"
   ],
   "scripts": {
     "validate": "node scripts/validate.mjs",
@@ -39,13 +28,26 @@
   },
   "keywords": [
     "pixel",
-    "icon",
     "icons",
-    "svg",
+    "iconify",
+    "tailwindcss",
     "swiftui",
     "ios",
-    "web-components",
+    "android",
+    "vectordrawable",
     "16x16"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "peerDependencies": {
+    "@iconify/tailwind": "^1.2.0",
+    "tailwindcss": "^3.4.0 || ^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@iconify/tailwind": {
+      "optional": true
+    },
+    "tailwindcss": {
+      "optional": true
+    }
+  }
 }

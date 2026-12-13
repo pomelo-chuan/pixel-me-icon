@@ -1,7 +1,7 @@
 {
   "name": "paw",
-  "label": "宠物伙伴",
-  "group": "settings",
+  "label": "爪印",
+  "group": "game",
   "source": "iOS",
   "grid": [
     16,

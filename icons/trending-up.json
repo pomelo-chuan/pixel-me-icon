@@ -1,7 +1,7 @@
 {
   "name": "trending-up",
-  "label": "上涨趋势",
-  "group": "settings",
+  "label": "上升趋势",
+  "group": "data",
   "source": "新增",
   "grid": [16, 16],
   "safeArea": [1, 1, 14, 14],

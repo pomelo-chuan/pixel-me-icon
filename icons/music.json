@@ -1,7 +1,7 @@
 {
   "name": "music",
-  "label": "背景音乐",
-  "group": "audio",
+  "label": "音乐",
+  "group": "media",
   "source": "新增",
   "grid": [
     16,

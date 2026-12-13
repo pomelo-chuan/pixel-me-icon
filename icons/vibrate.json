@@ -1,7 +1,7 @@
 {
   "name": "vibrate",
-  "label": "触觉震动",
-  "group": "audio",
+  "label": "振动",
+  "group": "media",
   "source": "新增",
   "grid": [
     16,
