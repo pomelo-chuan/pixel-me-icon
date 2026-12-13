@@ -1,0 +1,37 @@
+import groovy.json.JsonSlurper
+
+plugins {
+    id 'com.android.library' version '8.8.2'
+    id 'maven-publish'
+}
+
+group = 'io.github.pomelochuan'
+version = new JsonSlurper().parse(file('../package.json')).version
+
+android {
+    namespace 'io.github.pomelochuan.pixelicon'
+    compileSdk 35
+    defaultConfig {
+        minSdk 21
+    }
+    sourceSets.main.res.srcDirs = ['../dist/android/res']
+    publishing {
+        singleVariant('release')
+    }
+}
+
+publishing {
+    repositories {
+        maven {
+            name = 'localBuild'
+            url = layout.buildDirectory.dir('repository')
+        }
+    }
+    publications {
+        release(MavenPublication) {
+            afterEvaluate {
+                from components.release
+            }
+        }
+    }
+}

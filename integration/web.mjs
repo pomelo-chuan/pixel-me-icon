@@ -1,0 +1,51 @@
+// Exercise the actual npm tarball in an isolated consumer (no workspace resolution).
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const npm = (...args) => execFileSync(process.execPath, [process.env.npm_execpath, ...args], { encoding: 'utf8' });
+const dir = mkdtempSync(join(tmpdir(), 'pixel-icon-web-'));
+const write = (file, body) => writeFileSync(join(dir, file), body);
+try {
+  const [pack] = JSON.parse(npm('pack', '--ignore-scripts', '--json', '--pack-destination', dir));
+  assert.ok(pack.files.every(({ path }) => /^(dist\/iconify\/|docs\/|README.md$|tailwind.cjs$|package.json$)/.test(path)));
+  write('package.json', JSON.stringify({ private: true }));
+  write('index.html', '<span class="text-red-500 icon-[pixel-icon--home] icon-[pixel-icon-smooth--chevron-down]"></span>');
+  write('check.mjs', `
+    import assert from 'node:assert/strict';
+    import { createRequire } from 'node:module';
+    import { addCollection, getIcon } from 'iconify-icon';
+    const require = createRequire(import.meta.url);
+    for (const style of ['pixel', 'smooth']) {
+      const set = require('pixel-icon/iconify/' + style + '.json');
+      addCollection(set);
+      for (const [name, { body }] of Object.entries(set.icons)) {
+        assert.equal(getIcon(set.prefix + ':' + name)?.body, body);
+      }
+    }
+  `);
+  for (const version of [3, 4]) {
+    const packages = version === 3 ? ['tailwindcss@3.4.19'] : ['tailwindcss@4.3.5', '@tailwindcss/cli@4.3.5'];
+    npm('install', '--prefix', dir, '--no-fund', '--no-audit', '--no-save', '--ignore-scripts',
+      join(dir, pack.filename), 'iconify-icon@3.0.5', '@iconify/tailwind@1.2.0', ...packages);
+    execFileSync(process.execPath, ['check.mjs'], { cwd: dir, stdio: 'inherit' });
+    if (version === 3) {
+      write('tailwind.config.cjs', "module.exports = { content: ['./index.html'], plugins: [require('pixel-icon/tailwind')] };");
+      write('input.css', '@tailwind components; @tailwind utilities;');
+    } else {
+      rmSync(join(dir, 'tailwind.config.cjs'));
+      write('input.css', '@import "tailwindcss" source(none); @source "./index.html"; @plugin "pixel-icon/tailwind";');
+    }
+    execFileSync(join(dir, 'node_modules/.bin/tailwindcss'), ['-i', 'input.css', '-o', 'output.css'], { cwd: dir, stdio: 'inherit' });
+    const css = readFileSync(join(dir, 'output.css'), 'utf8');
+    assert.match(css, /pixel-icon--home/);
+    assert.match(css, /pixel-icon-smooth--chevron-down/);
+    assert.doesNotMatch(css, /pixel-icon--settings/);
+    assert.equal(css.match(/data:image\/svg\+xml/g)?.length, 2);
+    console.log(`✓ Packed Iconify collections and Tailwind ${version} masks`);
+  }
+} finally {
+  rmSync(dir, { recursive: true, force: true });
+}

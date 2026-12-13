@@ -4,9 +4,38 @@ The repository ships 332 tintable XML drawables in `dist/android/res/drawable/`.
 
 ## Add resources to the app
 
-Use a repository checkout. If the generated directory is missing, run `npm run build` in the checkout with Node.js 20 or later. The Android distribution consists of resource files. No Maven dependency or AAR is required.
+Use a repository checkout. If the generated directory is missing, run `npm ci` followed by `npm run build` in the checkout with Node.js 20 or later. The Android distribution consists of resource files. No Maven dependency or AAR is required.
 
 Choose **one** of these approaches. The examples assume the Pixel Icon checkout and your Android project are siblings.
+
+### Build an Android library
+
+The optional Gradle project uses the generated resources directly. Use JDK 17, Gradle 8.10.2, Android SDK Platform 35 and Build Tools 35.0.0. Set `ANDROID_HOME` to the SDK root and run these commands from the Pixel Icon checkout.
+
+```sh
+npm ci
+npm run build
+npm run test:android
+gradle -p android publishReleasePublicationToLocalBuildRepository
+```
+
+The resource test compiles and links every drawable with AAPT2 and checks the resulting resource table. To use standalone tools, set `AAPT2` and `ANDROID_JAR` to their file paths.
+
+Gradle builds the release AAR under `android/build/outputs/aar/` and writes the Maven repository to `android/build/repository/`. This task only writes local files. To use that repository, add it inside the consuming project's `dependencyResolutionManagement.repositories` block in `settings.gradle.kts`.
+
+```kotlin
+maven { url = uri("../pixel-icon/android/build/repository") }
+```
+
+Add the dependency in the app module and match the checkout's `package.json` version.
+
+```kotlin
+dependencies {
+    implementation("io.github.pomelochuan:pixel-icon:1.1.0")
+}
+```
+
+The library namespace is `io.github.pomelochuan.pixelicon`. Use `import io.github.pomelochuan.pixelicon.R as PixelIconR` and `PixelIconR.drawable.pi_pixel_home` in Kotlin when using non-transitive resource classes. Layout XML still uses `@drawable/pi_pixel_home`.
 
 ### Copy selected drawables
 

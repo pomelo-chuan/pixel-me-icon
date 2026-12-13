@@ -1,29 +1,22 @@
+import { mergeRects } from '../scripts/contour.mjs';
+import { parsePathToCommands } from '../scripts/smooth.mjs';
 import { loadAndValidateIcons } from '../scripts/validate.mjs';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 function runOpenPencil(args, { withFonts = false } = {}) {
-  const candidates = [
-    process.env.OPENPENCIL_CLI,
-    './node_modules/@open-pencil/cli/bin/openpencil.js',
-  ].filter(Boolean);
-
+  const local = resolve('Tools/node_modules/.bin/openpencil');
+  const cli = realpathSync(process.env.OPENPENCIL_CLI ||
+    (existsSync(local) ? local : execFileSync('which', ['openpencil'], { encoding: 'utf8' }).trim()));
   const fontLoader = pathToFileURL(resolve('Tools/local-fonts.mjs')).href;
   const nodeFlags = withFonts ? ['--import', fontLoader] : [];
-
-  for (const script of candidates) {
-    if (existsSync(script)) {
-      execFileSync(process.execPath, [...nodeFlags, script, ...args], {
-        stdio: 'inherit',
-        env: { ...process.env, OPENPENCIL_CLI: script },
-      });
-      return;
-    }
-  }
-  execFileSync('openpencil', args, { stdio: 'inherit' });
+  execFileSync(process.execPath, [...nodeFlags, cli, ...args], {
+    stdio: 'inherit',
+    env: { ...process.env, OPENPENCIL_CLI: cli },
+  });
 }
 
 const orderedNames = [
@@ -142,34 +135,6 @@ const mono = (parent, value, x, y, size = 11, color = C.muted, bold = false) =>
 // =========================================================================
 // PIXEL ICON RENDERER
 // =========================================================================
-function mergeRects(pixels) {
-  const rows = pixels.length;
-  const cols = pixels[0].length;
-  const rects = [];
-  let prev = new Map();
-
-  for (let y = 0; y < rows; y++) {
-    const curr = new Map();
-    const row = pixels[y];
-    for (let x = 0; x < cols;) {
-      if (row[x] !== '#') { x++; continue; }
-      let end = x + 1;
-      while (end < cols && row[end] === '#') end++;
-      const key = `${x}:${end}`;
-      let rect = prev.get(key);
-      if (rect) rect[3]++;
-      else {
-        rect = [x, y, end - x, 1];
-        rects.push(rect);
-      }
-      curr.set(key, rect);
-      x = end;
-    }
-    prev = curr;
-  }
-  return rects;
-}
-
 function drawPixelIcon(parent, icon, x, y, unit, color = C.green) {
   const g = frame(parent, `pixel:${icon.name}`, x, y, 16 * unit, 16 * unit);
   const rects = mergeRects(icon.pixels);
@@ -190,147 +155,20 @@ function drawPixelIcon(parent, icon, x, y, unit, color = C.green) {
 // =========================================================================
 // SMOOTH VECTOR ICON RENDERER (Exact SVG Path -> OpenPencil VectorNetwork)
 // =========================================================================
-function arcToCubics(x1, y1, rxIn, ryIn, phiDeg, largeArcFlag, sweepFlag, x2, y2) {
-  let rx = Math.abs(rxIn);
-  let ry = Math.abs(ryIn);
-  if (rx === 0 || ry === 0 || (Math.abs(x1 - x2) < 1e-9 && Math.abs(y1 - y2) < 1e-9)) {
-    return [[x1, y1, x2, y2, x2, y2]];
-  }
-  const phi = (phiDeg * Math.PI) / 180;
-  const cosP = Math.cos(phi);
-  const sinP = Math.sin(phi);
-  const dx2 = (x1 - x2) / 2;
-  const dy2 = (y1 - y2) / 2;
-  const x1p = cosP * dx2 + sinP * dy2;
-  const y1p = -sinP * dx2 + cosP * dy2;
-
-  let rxSq = rx * rx;
-  let rySq = ry * ry;
-  const x1pSq = x1p * x1p;
-  const y1pSq = y1p * y1p;
-  const lambda = x1pSq / rxSq + y1pSq / rySq;
-  if (lambda > 1) {
-    const s = Math.sqrt(lambda);
-    rx *= s;
-    ry *= s;
-    rxSq = rx * rx;
-    rySq = ry * ry;
-  }
-
-  const num = Math.max(0, rxSq * rySq - rxSq * y1pSq - rySq * x1pSq);
-  const den = rxSq * y1pSq + rySq * x1pSq;
-  const coef = (largeArcFlag === sweepFlag ? -1 : 1) * Math.sqrt(num / den);
-  const cxp = coef * ((rx * y1p) / ry);
-  const cyp = coef * (-(ry * x1p) / rx);
-
-  const vecAngle = (ux, uy, vx, vy) => {
-    const dot = ux * vx + uy * vy;
-    const len = Math.hypot(ux, uy) * Math.hypot(vx, vy);
-    const ratio = Math.max(-1, Math.min(1, dot / len));
-    const sign = ux * vy - uy * vx < 0 ? -1 : 1;
-    return sign * Math.acos(ratio);
-  };
-
-  const theta1 = vecAngle(1, 0, (x1p - cxp) / rx, (y1p - cyp) / ry);
-  let dTheta = vecAngle((x1p - cxp) / rx, (y1p - cyp) / ry, (-x1p - cxp) / rx, (-y1p - cyp) / ry);
-  if (!sweepFlag && dTheta > 0) dTheta -= Math.PI * 2;
-  if (sweepFlag && dTheta < 0) dTheta += Math.PI * 2;
-
-  const segs = Math.max(1, Math.ceil(Math.abs(dTheta) / (Math.PI / 2)));
-  const delta = dTheta / segs;
-  const alpha = (4 / 3) * Math.tan(delta / 4);
-
-  const mapPt = (px, py) => [
-    cosP * px - sinP * py + (x1 + x2) / 2,
-    sinP * px + cosP * py + (y1 + y2) / 2,
-  ];
-
-  const out = [];
-  for (let i = 0; i < segs; i++) {
-    const t1 = theta1 + i * delta;
-    const t2 = t1 + delta;
-    const c1 = Math.cos(t1), s1 = Math.sin(t1);
-    const c2 = Math.cos(t2), s2 = Math.sin(t2);
-    const p1x = cxp + rx * (c1 - alpha * s1);
-    const p1y = cyp + ry * (s1 + alpha * c1);
-    const p2x = cxp + rx * (c2 + alpha * s2);
-    const p2y = cyp + ry * (s2 - alpha * c2);
-    const ex = cxp + rx * c2;
-    const ey = cyp + ry * s2;
-    const [cp1x, cp1y] = mapPt(p1x, p1y);
-    const [cp2x, cp2y] = mapPt(p2x, p2y);
-    const [endx, endy] = mapPt(ex, ey);
-    out.push([cp1x, cp1y, cp2x, cp2y, endx, endy]);
-  }
-  return out;
-}
-
 function normalizeAndScalePath(d, unit) {
-  const tokens = d.match(/[A-Za-z]|[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/gi) || [];
-  let i = 0;
-  let cmd = '';
-  let cx = 0, cy = 0, sx = 0, sy = 0;
-  const parts = [];
-  const vertices = [];
-  const fmt = v => Number((v * unit).toFixed(4));
-  const record = (x, y) => vertices.push([x * unit, y * unit]);
-
-  while (i < tokens.length) {
-    if (/^[A-Za-z]$/.test(tokens[i])) {
-      cmd = tokens[i++];
-      if (cmd === 'Z' || cmd === 'z') {
-        parts.push('Z');
-        cx = sx;
-        cy = sy;
-        continue;
-      }
-    }
-    const num = () => parseFloat(tokens[i++]);
-    if (cmd === 'M') {
-      cx = num(); cy = num(); sx = cx; sy = cy;
-      parts.push(`M${fmt(cx)} ${fmt(cy)}`);
-      record(cx, cy);
-      cmd = 'L';
-    } else if (cmd === 'L') {
-      cx = num(); cy = num();
-      parts.push(`L${fmt(cx)} ${fmt(cy)}`);
-      record(cx, cy);
-    } else if (cmd === 'H') {
-      cx = num();
-      parts.push(`L${fmt(cx)} ${fmt(cy)}`);
-      record(cx, cy);
-    } else if (cmd === 'V') {
-      cy = num();
-      parts.push(`L${fmt(cx)} ${fmt(cy)}`);
-      record(cx, cy);
-    } else if (cmd === 'C') {
-      const x1 = num(), y1 = num(), x2 = num(), y2 = num(), x = num(), y = num();
-      parts.push(`C${fmt(x1)} ${fmt(y1)} ${fmt(x2)} ${fmt(y2)} ${fmt(x)} ${fmt(y)}`);
-      cx = x; cy = y;
-      record(cx, cy);
-    } else if (cmd === 'Q') {
-      const qx = num(), qy = num(), x = num(), y = num();
-      parts.push(`Q${fmt(qx)} ${fmt(qy)} ${fmt(x)} ${fmt(y)}`);
-      cx = x; cy = y;
-      record(cx, cy);
-    } else if (cmd === 'A') {
-      const rx = num(), ry = num(), rot = num(), laf = num(), sf = num(), x = num(), y = num();
-      const cubics = arcToCubics(cx, cy, rx, ry, rot, laf, sf, x, y);
-      for (const [x1, y1, x2, y2, ex, ey] of cubics) {
-        parts.push(`C${fmt(x1)} ${fmt(y1)} ${fmt(x2)} ${fmt(y2)} ${fmt(ex)} ${fmt(ey)}`);
-        record(ex, ey);
-      }
-      cx = x; cy = y;
-    } else {
-      throw new Error(`Unsupported path command in design.mjs: ${cmd}`);
-    }
-  }
-
-  const xs = vertices.map(v => v[0]);
-  const ys = vertices.map(v => v[1]);
-  const vnW = xs.length ? Math.max(...xs) - Math.min(...xs) : 0;
-  const vnH = ys.length ? Math.max(...ys) - Math.min(...ys) : 0;
-  return { geometry: parts.join(' '), width: vnW, height: vnH };
+  const xs = [], ys = [];
+  const parts = parsePathToCommands(d).map(([op, ...points]) => {
+    if (op === 'Z') return op;
+    // OpenPencil sizes vector networks using endpoints, excluding handles.
+    xs.push(points.at(-2) * unit);
+    ys.push(points.at(-1) * unit);
+    return op + points.map(v => Number((v * unit).toFixed(4))).join(' ');
+  });
+  return {
+    geometry: parts.join(' '),
+    width: Math.max(...xs) - Math.min(...xs),
+    height: Math.max(...ys) - Math.min(...ys),
+  };
 }
 
 function drawSmoothIcon(parent, icon, x, y, unit, color = C.green) {
@@ -341,13 +179,12 @@ function drawSmoothIcon(parent, icon, x, y, unit, color = C.green) {
 
   spec.shapes.forEach((sh, idx) => {
     const isFill = Boolean(sh.fill);
-    const sw = (sh.strokeWidth ?? spec.strokeWidth ?? 1.5) * unit;
     const styleProps = isFill
       ? { fill: color }
       : {
           stroke: {
             fill: color,
-            thickness: sw || baseW,
+            thickness: baseW,
             cap: 'round',
             join: 'round',
             align: 'center',
@@ -851,12 +688,16 @@ sheet.height = y;
 
 mkdirSync('Design', { recursive: true });
 const work = mkdtempSync(join(tmpdir(), 'pixel-icon-'));
-const penFile = join(work, 'Pixel-Icons.pen');
-writeFileSync(penFile, JSON.stringify(doc));
+try {
+  const penFile = join(work, 'Pixel-Icons.pen');
+  writeFileSync(penFile, JSON.stringify(doc));
 
-runOpenPencil(['convert', penFile, '-o', 'Design/Pixel-Icons.fig']);
-// Keep the 16px comparison rows at native resolution on large sheets.
-const scale = W * sheet.height * 4 > 28_000_000 ? '1' : '2';
-runOpenPencil(['export', 'Design/Pixel-Icons.fig', '-s', scale, '-o', 'Design/Pixel-Icons.png'], { withFonts: true });
+  runOpenPencil(['convert', penFile, '-o', 'Design/Pixel-Icons.fig']);
+  // Keep the 16px comparison rows at native resolution on large sheets.
+  const scale = W * sheet.height * 4 > 28_000_000 ? '1' : '2';
+  runOpenPencil(['export', 'Design/Pixel-Icons.fig', '-s', scale, '-o', 'Design/Pixel-Icons.png'], { withFonts: true });
+} finally {
+  rmSync(work, { recursive: true, force: true });
+}
 
 console.log(`Done! Exported Design/Pixel-Icons.fig and Design/Pixel-Icons.png (${W}x${sheet.height}).`);

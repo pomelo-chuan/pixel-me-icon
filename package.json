@@ -19,9 +19,14 @@
     "build": "node scripts/build.mjs",
     "build:preview": "node scripts/gen-preview.mjs",
     "preview": "node scripts/serve-preview.mjs",
+    "subset": "node scripts/subset.mjs",
+    "design:setup": "npm install --prefix Tools --ignore-scripts --no-save --no-package-lock --no-fund --no-audit @open-pencil/cli@0.16.0",
     "design": "node Tools/design.mjs",
     "test": "node --test scripts/test.mjs",
-    "verify": "npm run validate && npm run build && npm test && swift test"
+    "test:web": "node integration/web.mjs",
+    "test:ios": "xcodebuild -scheme PixelIcon -destination \"generic/platform=iOS Simulator\" build",
+    "test:android": "node integration/android.mjs",
+    "verify": "npm run build && npm test && swift test"
   },
   "engines": {
     "node": ">=20.0.0"
@@ -49,5 +54,11 @@
     "tailwindcss": {
       "optional": true
     }
+  },
+  "devDependencies": {
+    "@iconify/utils": "3.1.8",
+    "ajv": "8.20.0",
+    "sirv": "3.0.2",
+    "svg-pathdata": "6.0.3"
   }
 }

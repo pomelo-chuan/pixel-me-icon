@@ -12,9 +12,6 @@
  */
 
 // Direction codes: 0=RIGHT (+1,0), 1=DOWN (0,+1), 2=LEFT (-1,0), 3=UP (0,-1)
-const DX = [1, 0, -1, 0];
-const DY = [0, 1, 0, -1];
-
 function edgeKey(x1, y1, x2, y2) {
   return `${x1},${y1}>${x2},${y2}`;
 }
@@ -189,6 +186,3 @@ export function encodeLoopsToBytes(loops) {
   }
   return bytes;
 }
-
-void DX;
-void DY;

@@ -3,3 +3,7 @@
 .swiftpm/
 node_modules/
 *.xcuserdata/
+android/.gradle/
+android/build/
+android/local.properties
+*.tgz

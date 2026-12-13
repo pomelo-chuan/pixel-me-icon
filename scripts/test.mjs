@@ -1,10 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { loadAndValidateIcons } from './validate.mjs';
 import { encodeLoopsToBytes, loopsToSvgPath, pixelsToLoops } from './contour.mjs';
-import { compileSmoothIcon } from './smooth.mjs';
+import { compileSmoothIcon, parsePathToCommands } from './smooth.mjs';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { subset } from './subset.mjs';
+import { validateIconSet } from '@iconify/utils/lib/icon-set/validate';
+
+const icons = loadAndValidateIcons();
+const require = createRequire(import.meta.url);
 
 /**
  * Evaluate both even-odd and non-zero winding numbers for orthogonal loops
@@ -41,13 +48,19 @@ function sampleLoops(loops, px, py) {
   };
 }
 
-test('all icons validate (pixel + smooth) and respect 14x14 safe area', () => {
-  const icons = loadAndValidateIcons();
-  assert.equal(icons.length, 166);
+test('validated icons match the documented catalog and group counts', () => {
+  const catalog = readFileSync('docs/catalog.md', 'utf8').split('## Catalog expansion')[0];
+  const rows = [...catalog.matchAll(/^\| `([a-z-]+)` \| (\d+) \| (.+) \|$/gm)];
+  assert.equal(rows.length, new Set(icons.map(icon => icon.group)).size);
+  for (const [, group, count, list] of rows) {
+    const names = [...list.matchAll(/`([^`]+)`/g)].map(match => match[1]);
+    assert.equal(names.length, Number(count), group);
+    assert.deepEqual(names.sort(), icons.filter(icon => icon.group === group).map(icon => icon.name).sort());
+  }
+  assert.ok(catalog.includes(`All ${icons.length} names`));
 });
 
 test('orthogonal contour tracing matches original 16x16 pixels 100% under both even-odd and non-zero rules', () => {
-  const icons = loadAndValidateIcons();
   for (const icon of icons) {
     const loops = pixelsToLoops(icon.pixels);
     assert.ok(loops.length >= 1, `${icon.name}: expected at least 1 loop`);
@@ -70,26 +83,24 @@ test('orthogonal contour tracing matches original 16x16 pixels 100% under both e
 });
 
 test('all smooth icons compile into valid SVG paths and Int16 op streams within 14x14 safe area', () => {
-  const icons = loadAndValidateIcons();
   for (const icon of icons) {
-    const sc = compileSmoothIcon(icon.smooth);
+    const sc = icon.smoothCompiled;
     assert.ok(sc.strokePath.length > 0 || sc.fillPath.length > 0, `${icon.name}: empty smooth paths`);
     assert.ok(sc.strokeOps.length > 0 || sc.fillOps.length > 0, `${icon.name}: empty smooth Swift ops`);
-    assert.ok(sc.bounds.minX >= 0.95 && sc.bounds.minY >= 0.95, `${icon.name}: smooth min bounds out of safe area`);
-    assert.ok(sc.bounds.maxX <= 15.05 && sc.bounds.maxY <= 15.05, `${icon.name}: smooth max bounds out of safe area`);
+    assert.ok(sc.bounds.minX >= 1 - 1e-7 && sc.bounds.minY >= 1 - 1e-7, `${icon.name}: smooth min bounds out of safe area`);
+    assert.ok(sc.bounds.maxX <= 15 + 1e-7 && sc.bounds.maxY <= 15 + 1e-7, `${icon.name}: smooth max bounds out of safe area`);
   }
 });
 
 test('Iconify package exports match both source variants and the source categories', () => {
-  const require = createRequire(import.meta.url);
   const pixel = require('pixel-icon/iconify/pixel.json');
   const smooth = require('pixel-icon/iconify/smooth.json');
-  const icons = loadAndValidateIcons();
   const names = icons.map(icon => icon.name).sort();
 
   assert.equal(pixel.prefix, 'pixel-icon');
   assert.equal(smooth.prefix, 'pixel-icon-smooth');
   for (const collection of [pixel, smooth]) {
+    validateIconSet(structuredClone(collection));
     assert.equal(collection.info.palette, false);
     assert.equal(collection.info.total, icons.length);
     assert.equal(collection.width, 16);
@@ -101,11 +112,11 @@ test('Iconify package exports match both source variants and the source categori
     }
   }
 
-  for (const { name, pixels, smooth: shapes } of icons) {
+  for (const { name, pixels, smoothCompiled } of icons) {
     const path = loopsToSvgPath(pixelsToLoops(pixels));
     assert.equal(pixel.icons[name].body,
       `<path fill="currentColor" fill-rule="evenodd" shape-rendering="crispEdges" d="${path}"/>`, name);
-    const { strokePath, strokeWidth, fillPath } = compileSmoothIcon(shapes);
+    const { strokePath, strokeWidth, fillPath } = smoothCompiled;
     const body = smooth.icons[name].body;
     assert.deepEqual([...body.matchAll(/ d="([^"]+)"/g)].map(m => m[1]), [strokePath, fillPath].filter(Boolean), name);
     if (strokePath) {
@@ -117,14 +128,13 @@ test('Iconify package exports match both source variants and the source categori
 });
 
 test('Android drawables preserve pixel contours, smooth strokes and filled accents', () => {
-  const icons = loadAndValidateIcons();
   const dir = 'dist/android/res/drawable';
   const files = readdirSync(dir);
   assert.equal(files.length, 2 * icons.length);
   for (const file of files) assert.match(file, /^pi_(pixel|smooth)_[a-z0-9_]+\.xml$/);
   for (const icon of icons) {
     const id = icon.name.replaceAll('-', '_');
-    const { strokePath, strokeWidth, fillPath } = compileSmoothIcon(icon.smooth);
+    const { strokePath, strokeWidth, fillPath } = icon.smoothCompiled;
     const pixelPath = loopsToSvgPath(pixelsToLoops(icon.pixels));
     for (const style of ['pixel', 'smooth']) {
       const xml = readFileSync(`${dir}/pi_${style}_${id}.xml`, 'utf8');
@@ -143,7 +153,6 @@ test('Android drawables preserve pixel contours, smooth strokes and filled accen
 });
 
 test('the Web package exposes only Iconify collections and their Tailwind plugin', () => {
-  const require = createRequire(import.meta.url);
   const pkg = require('../package.json');
   assert.deepEqual(Object.keys(pkg.exports).sort(), ['./iconify/pixel.json', './iconify/smooth.json', './tailwind']);
   assert.ok(require.resolve('pixel-icon/tailwind').endsWith('tailwind.cjs'));
@@ -154,18 +163,99 @@ test('the Web package exposes only Iconify collections and their Tailwind plugin
 });
 
 test('preview, design metadata and Swift glyphs match the catalog', () => {
-  const icons = loadAndValidateIcons();
   const meta = JSON.parse(readFileSync('dist/meta/icons.json', 'utf8'));
   const swift = readFileSync('Sources/PixelIcon/Generated/PixelIconGlyph.swift', 'utf8');
   const preview = readFileSync('preview/index.html', 'utf8');
+  assert.equal(meta.version, require('../package.json').version);
   assert.equal(meta.count, icons.length);
   assert.deepEqual(meta.variants, ['pixel', 'smooth']);
   assert.ok(preview.includes('<html lang="en">'));
   assert.doesNotMatch(preview, /<pixel-icon|window\.PixelIcon|<script src=|\p{Script=Han}/u);
-  for (const { name, camelName, pixels, smooth } of icons) {
+  for (const { name, camelName, pixels, smoothCompiled } of icons) {
     assert.equal(meta.icons[name].path, loopsToSvgPath(pixelsToLoops(pixels)));
-    assert.equal(meta.icons[name].smooth.strokePath, compileSmoothIcon(smooth).strokePath);
+    assert.equal(meta.icons[name].smooth.strokePath, smoothCompiled.strokePath);
     assert.ok(swift.includes(`case ${camelName} = "${name}"`), name);
     assert.ok(preview.includes(`"${name}":{"body":`), name);
+  }
+});
+
+test('Iconify subsets retain dimensions, style and selected bodies only', () => {
+  for (const style of ['pixel', 'smooth']) {
+    const source = require(`pixel-icon/iconify/${style}.json`);
+    const result = subset(style, ['home', 'clock', 'home']);
+    assert.deepEqual(Object.keys(result.icons), ['clock', 'home']);
+    assert.equal(result.prefix, source.prefix);
+    assert.equal(result.width, 16);
+    assert.equal(result.height, 16);
+    assert.deepEqual(result.icons.home, source.icons.home);
+    assert.equal(result.categories, undefined);
+  }
+  assert.throws(() => subset('smooth', ['home', 'missing']), /missing/);
+  assert.throws(() => subset('pixel', ['constructor']), /Unknown/);
+  assert.throws(() => subset('pixel', []), /Usage/);
+  assert.throws(() => subset('other', ['home']), /Usage/);
+});
+
+test('SVG normalization handles relative coordinates, implicit lines, shorthand curves and closure', () => {
+  assert.deepEqual(parsePathToCommands('m2 2 2 2h2v2s2 2 4 0t1 2z'), [
+    ['M', 2, 2], ['L', 4, 4], ['L', 6, 4], ['L', 6, 6],
+    ['C', 6, 6, 8, 8, 10, 6], ['Q', 10, 6, 11, 8], ['Z'],
+  ]);
+  const shapes = ['M2 2L4 4', 'm8 8 2 2'].map(d => ({ type: 'path', d }));
+  const compiled = compileSmoothIcon({ shapes });
+  assert.deepEqual(parsePathToCommands(compiled.strokePath), [
+    ['M', 2, 2], ['L', 4, 4], ['M', 8, 8], ['L', 10, 10],
+  ]);
+  const moon = icons.find(icon => icon.name === 'moon');
+  assert.equal(moon.smoothCompiled.strokeOps.length, 46, 'preserve radius-corrected arc subdivision');
+});
+
+test('curve extents include extrema between sample points and full rounded stroke', () => {
+  // Minimum at t = 2/7, between the old 1/16 samples.
+  const shape = { type: 'path', d: 'M2 2Q4 0 6 5' };
+  const filled = compileSmoothIcon({ shapes: [{ ...shape, fill: true }] });
+  const stroked = compileSmoothIcon({ strokeWidth: 1.5, shapes: [shape] });
+  assert.ok(Math.abs(filled.bounds.minY - 10 / 7) < 1e-9);
+  assert.ok(Math.abs(stroked.bounds.minY - (10 / 7 - 0.75)) < 1e-9);
+});
+
+test('invalid source data fails before writing platform files', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'pixel-icon-validation-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const home = require('../icons/home.json');
+  const reject = (changes, message) => {
+    writeFileSync(join(dir, 'home.json'), JSON.stringify({ ...home, ...changes }));
+    assert.throws(() => loadAndValidateIcons(dir), message);
+  };
+  reject({ grid: [16, 16, 1] }, /grid/);
+  reject({ safeArea: [0, 0, 16, 16] }, /safeArea/);
+  reject({ label: '' }, /label/);
+  reject({ pixels: ['#...............', ...home.pixels.slice(1)] }, /safe area/);
+  reject({ smooth: { ...home.smooth, strokeWidth: 0 } }, /strokeWidth/);
+  const shape = spec => ({ smooth: { shapes: [spec] } });
+  reject(shape({ type: 'circle', cx: 8, cy: 8, r: -1 }), /\/r /);
+  reject(shape({ type: 'path', d: 'M2 2L4 4', strokeWidth: 2 }), /additional properties/);
+  reject(shape({ type: 'path', d: 'M3 2L3' }), /Unterminated/);
+  reject(shape({ type: 'path', d: 'M2 2L3 4@' }), /Unexpected/);
+  reject(shape({ type: 'path', d: 'M3 2' }), /no drawing/);
+  reject(shape({ type: 'path', d: 'M3 2L1.73 4' }), /safe area/);
+  reject(shape({ type: 'path', d: 'M3 2L400 4' }), /Int16/);
+});
+
+test('shared rings, monitor frames and rotated Pixel chevrons stay aligned', () => {
+  const icon = name => icons.find(item => item.name === name);
+  for (const [base, other] of [['clock', 'globe'], ['monitor', 'screensaver']]) {
+    assert.deepEqual(icon(base).smooth.shapes[0], icon(other).smooth.shapes[0]);
+    for (const [y, row] of icon(base).pixels.entries()) {
+      const left = row.indexOf('#'), right = row.lastIndexOf('#');
+      if (left < 0) continue;
+      assert.equal(icon(other).pixels[y][left], '#', base);
+      assert.equal(icon(other).pixels[y][right], '#', base);
+    }
+  }
+  let pixels = icon('chevron-up').pixels;
+  for (const direction of ['right', 'down', 'left', 'up']) {
+    pixels = pixels.map((_, x) => pixels.map(row => row[x]).reverse().join(''));
+    assert.deepEqual(pixels, icon('chevron-' + direction).pixels);
   }
 });

@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const cliEntry = process.env.OPENPENCIL_CLI || './node_modules/@open-pencil/cli/bin/openpencil.js';
+const cliEntry = process.env.OPENPENCIL_CLI;
 const require = createRequire(cliEntry);
 const { fontManager } = await import(pathToFileURL(require.resolve('@open-pencil/core/text')));
 

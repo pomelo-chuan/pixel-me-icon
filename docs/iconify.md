@@ -12,6 +12,7 @@ Use a local Iconify collection when your application chooses icons by name at ru
 From the Pixel Icon checkout, build and pack the current source with Node.js 20 or later.
 
 ```sh
+npm ci
 npm run build
 npm pack
 ```
@@ -48,6 +49,33 @@ Use the full `prefix:name` in the `icon` attribute. The collections are local, s
 ```
 
 Set CSS `color` on the element or a parent to tint the icon. Both styles use `currentColor`. Give icon-only controls an accessible name and hide decorative icons from screen readers.
+
+## Extract a subset
+
+When icon names are known at build time, create a smaller Iconify collection in the checkout. Use an output location outside `dist/`. The command prints only JSON to standard output and exits with an error for unknown names.
+
+```sh
+npm run --silent subset -- pixel home clock settings > selected-pixel.json
+npm run --silent subset -- smooth home chevron-down > selected-smooth.json
+```
+
+Register the resulting files with the same `addCollection` calls. Each file keeps the original prefix and dimensions. The command removes duplicate names and leaves out unused bodies and catalog metadata. Include all names that the application can select at runtime.
+
+For a consumer with its own Node build step, install `@iconify/utils` as a development dependency and run this module during the build.
+
+```js
+import { createRequire } from 'node:module'
+import { writeFileSync } from 'node:fs'
+import { getIcons } from '@iconify/utils'
+
+const require = createRequire(import.meta.url)
+const pixel = require('pixel-icon/iconify/pixel.json')
+const selected = getIcons(pixel, ['home', 'clock', 'settings'], true)
+if (selected.not_found?.length) throw new Error(selected.not_found.join(', '))
+writeFileSync('selected-pixel.json', JSON.stringify(selected))
+```
+
+Import only the generated file in browser code. Filtering an already imported collection in the browser still downloads the full collection.
 
 ## Static sites
 

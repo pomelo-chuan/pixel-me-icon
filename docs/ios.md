@@ -32,7 +32,7 @@ struct HomeActions: View {
 }
 ```
 
-`PixelIcon` defaults to `.pixel` and snaps grid units to physical pixels. Set `size` in points, or omit it and constrain the view with `.frame(width:height:)`. Smooth uses antialiased, rounded paths. `PixelIcon` hides its drawing from accessibility, so label the enclosing control or provide adjacent text that conveys its meaning.
+`PixelIcon` defaults to `.pixel` and snaps grid units to physical pixels. Set `size` in points, or omit it and constrain the view with `.frame(width:height:)`. For example, a 20pt square on a 2× screen fits two physical pixels per grid unit. The resulting 16pt drawing stays centered in the 20pt frame. Set `pixelSnapped: false` to fill the frame like UIKit's `uiImage` when the requested size falls between grid multiples. Smooth uses antialiased, rounded paths. `PixelIcon` hides its drawing from accessibility, so label the enclosing control or provide adjacent text that conveys its meaning.
 
 For a custom fill, use the shape inside a SwiftUI view.
 

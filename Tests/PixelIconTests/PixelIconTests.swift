@@ -57,11 +57,13 @@ final class PixelIconTests: XCTestCase {
             let combined = PixelIconShape.unitPath(for: glyph, style: .smooth)
             XCTAssertFalse(combined.isEmpty, "Smooth combined path for \(glyph.rawValue) is empty")
 
-            let bounds = combined.boundingRect
-            XCTAssertGreaterThanOrEqual(bounds.minX, 0.85, "Smooth \(glyph.rawValue) violates left safe margin: \(bounds.minX)")
-            XCTAssertGreaterThanOrEqual(bounds.minY, 0.85, "Smooth \(glyph.rawValue) violates top safe margin: \(bounds.minY)")
-            XCTAssertLessThanOrEqual(bounds.maxX, 15.15, "Smooth \(glyph.rawValue) violates right safe margin: \(bounds.maxX)")
-            XCTAssertLessThanOrEqual(bounds.maxY, 15.15, "Smooth \(glyph.rawValue) violates bottom safe margin: \(bounds.maxY)")
+            // Measure the stroked outline, allowing one fixed-point unit for
+            // the Swift encoding and Core Graphics stroke expansion.
+            let bounds = combined.cgPath.boundingBoxOfPath
+            XCTAssertGreaterThanOrEqual(bounds.minX, 0.99, "Smooth \(glyph.rawValue) violates left safe margin: \(bounds.minX)")
+            XCTAssertGreaterThanOrEqual(bounds.minY, 0.99, "Smooth \(glyph.rawValue) violates top safe margin: \(bounds.minY)")
+            XCTAssertLessThanOrEqual(bounds.maxX, 15.01, "Smooth \(glyph.rawValue) violates right safe margin: \(bounds.maxX)")
+            XCTAssertLessThanOrEqual(bounds.maxY, 15.01, "Smooth \(glyph.rawValue) violates bottom safe margin: \(bounds.maxY)")
         }
     }
 

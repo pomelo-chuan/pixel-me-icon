@@ -4,7 +4,7 @@
 
 ## Install
 
-Run `npm run build` and `npm pack` in the Pixel Icon checkout. In the consuming project, install the resulting tarball and Iconify's plugin. Substitute your actual tarball path.
+Run `npm ci`, `npm run build` and `npm pack` in the Pixel Icon checkout. In the consuming project, install the resulting tarball and Iconify's plugin. Substitute your actual tarball path.
 
 ```sh
 npm install -D ../pixel-icon/pixel-icon-1.1.0.tgz @iconify/tailwind@^1.2.0
