@@ -7,3 +7,5 @@ tools/android/.gradle/
 tools/android/build/
 tools/android/local.properties
 *.tgz
+website/.astro/
+website/dist/

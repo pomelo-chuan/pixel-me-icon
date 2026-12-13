@@ -94,4 +94,4 @@ You can also serve Iconify from your own site without a bundler. Copy `node_modu
 </script>
 ```
 
-If an icon is missing, check the [catalog spelling](catalog.md), confirm the prefix matches the file, and check `getIcon('pixel-me-icon:home')` from `iconify-icon` after registration. A `null` result means the current registry has no such icon.
+If an icon is missing, check the icon name in `src/icons/`, confirm the prefix matches the file, and check `getIcon('pixel-me-icon:home')` from `iconify-icon` after registration. A `null` result means the current registry has no such icon.

@@ -1,6 +1,6 @@
 # Pixel Me Icon
 
-**166 monochrome icons in 15 categories**, each available in Pixel and Smooth styles. Both styles use a 16×16 canvas with a one-unit margin. Pick a name from the [catalog](docs/catalog.md) and use it across Web, iOS and Android.
+**166 monochrome icons in 15 categories**, each available in Pixel and Smooth styles. Both styles use a 16×16 canvas with a one-unit margin. Pick an icon name from `src/icons/` (or browse `preview/index.html`) and use it across Web, iOS and Android.
 
 | Platform | Integration guide | Pixel | Smooth |
 | --- | --- | --- | --- |
@@ -18,7 +18,7 @@ In a checkout, open `preview/index.html` directly or run `npm run preview` and v
 - **Pixel** uses an integer grid. Sizes of 16, 32 or 48 pixels keep the steps even.
 - **Smooth** uses rounded strokes and filled accents. It works well at intermediate sizes such as 20 or 24 pixels.
 
-Both styles inherit color from the consuming UI. Use the [catalog](docs/catalog.md) for names, group membership and the P0–P2 additions. See [migration](docs/migration.md) for the naming history and metadata changes.
+Both styles inherit color from the consuming UI. Each icon's `group` field in `src/icons/*.json` is the single source of truth for category membership. See [migration](docs/migration.md) for the naming history and metadata changes.
 
 ## Choose the right files
 

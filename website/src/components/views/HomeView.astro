@@ -1,0 +1,844 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../Icon.astro';
+import { getDocsList, renderCodeSnippet } from '../../lib/docs';
+import { DEFAULT_LOCALE, getUi, localePath, withBase, type Locale } from '../../lib/i18n';
+import { ICON_MAP, PROJECT_META } from '../../lib/icons';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const ui = getUi(locale);
+const docsList = getDocsList(locale);
+
+const showcaseNames = [
+  'home',
+  'clock',
+  'heart',
+  'settings',
+  'globe',
+  'sparkle',
+  'gamepad',
+  'cloud-rain',
+];
+
+const showcaseData = showcaseNames.map((name) => {
+  const item = ICON_MAP.get(name)!;
+  return {
+    name: item.name,
+    group: item.group,
+    camelName: item.camelName,
+    pixelBody: item.pixelBody,
+    smoothBody: item.smoothBody,
+  };
+});
+
+const stripNames = [
+  'home', 'search', 'settings', 'clock', 'calendar', 'bell',
+  'heart', 'star', 'sparkle', 'sun', 'moon', 'cloud-rain',
+  'play', 'music', 'volume', 'folder', 'download', 'share',
+  'lock', 'shield', 'key', 'wifi', 'battery', 'gamepad',
+];
+
+const snippets = [
+  {
+    id: 'iconify',
+    label: 'Iconify',
+    icon: 'globe',
+    docHref: localePath(locale, 'docs/iconify'),
+    codeHtml: await renderCodeSnippet(
+`import { addCollection } from 'iconify-icon'
+import pixel from 'pixel-me-icon/iconify/pixel.json'
+import smooth from 'pixel-me-icon/iconify/smooth.json'
+
+addCollection(pixel)
+addCollection(smooth)
+
+// <iconify-icon icon="pixel-me-icon:home" width="32"></iconify-icon>
+// <iconify-icon icon="pixel-me-icon-smooth:home" width="24"></iconify-icon>`,
+      'js',
+    ),
+  },
+  {
+    id: 'tailwind',
+    label: 'Tailwind CSS',
+    icon: 'sliders',
+    docHref: localePath(locale, 'docs/tailwind'),
+    codeHtml: await renderCodeSnippet(
+`/* input.css (Tailwind CSS 4) */
+@import "tailwindcss";
+@plugin "pixel-me-icon/tailwind";
+
+<!-- Use double hyphens between collection prefix and icon name -->
+<span class="icon-[pixel-me-icon--home] text-[32px]" aria-hidden="true"></span>
+<span class="icon-[pixel-me-icon-smooth--chevron-down] text-[20px]" aria-hidden="true"></span>`,
+      'html',
+    ),
+  },
+  {
+    id: 'ios',
+    label: 'SwiftUI & UIKit',
+    icon: 'smartphone',
+    docHref: localePath(locale, 'docs/ios'),
+    codeHtml: await renderCodeSnippet(
+`import SwiftUI
+import PixelMeIcon
+
+HStack(spacing: 12) {
+    PixelMeIcon(.home, size: 16)
+        .foregroundStyle(.primary)
+
+    PixelMeIcon(.home, size: 24, style: .smooth)
+        .foregroundStyle(.tint)
+}`,
+      'swift',
+    ),
+  },
+  {
+    id: 'android',
+    label: 'Android',
+    icon: 'layers',
+    docHref: localePath(locale, 'docs/android'),
+    codeHtml: await renderCodeSnippet(
+`Icon(
+    painter = painterResource(R.drawable.pixel_me_icon_home),
+    contentDescription = stringResource(R.string.home),
+    modifier = Modifier.size(16.dp),
+    tint = MaterialTheme.colorScheme.primary,
+)`,
+      'kotlin',
+    ),
+  },
+];
+
+const llmPrefix = locale === 'en' ? '' : `/${locale}`;
+const llmEndpoints = [
+  {
+    href: localePath(locale, 'llms.txt'),
+    title: `${llmPrefix}/llms.txt`,
+    desc: ui.home.llmCards.llmsDesc,
+  },
+  {
+    href: localePath(locale, 'llms-full.txt'),
+    title: `${llmPrefix}/llms-full.txt`,
+    desc: ui.home.llmCards.fullDesc(docsList.length, PROJECT_META.iconCount),
+  },
+  {
+    href: localePath(locale, 'docs/iconify.md'),
+    title: `${llmPrefix}/docs/*.md`,
+    desc: ui.home.llmCards.mdDesc,
+  },
+  {
+    href: withBase('iconify/pixel.json'),
+    title: '/iconify/{pixel,smooth}.json',
+    desc: ui.home.llmCards.jsonDesc,
+  },
+];
+---
+
+<BaseLayout title={PROJECT_META.displayName} activeNav="home" locale={locale}>
+  <section class="hero pixel-bg">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-badge">
+          <Icon name="sparkle" size={14} />
+          <span>{ui.home.badge(PROJECT_META.iconCount, PROJECT_META.categoryCount)}</span>
+        </div>
+        <h1>
+          {ui.home.h1Line1}<br />
+          {ui.home.h1Line2Prefix}<span class="accent-text">{ui.home.h1Line2Accent}</span>{ui.home.h1Line2Suffix}
+        </h1>
+        <p class="hero-lead" set:html={ui.home.leadHtml} />
+        <div class="hero-cta">
+          <a class="btn btn-primary" href={localePath(locale, 'icons')}>
+            <Icon name="app-grid" size={16} />
+            <span>{ui.home.browseIcons(PROJECT_META.iconCount)}</span>
+          </a>
+          <a class="btn" href={localePath(locale, 'docs')}>
+            <Icon name="file" size={16} />
+            <span>{ui.home.readDocs}</span>
+          </a>
+          <a class="btn mono-btn" href={localePath(locale, 'llms.txt')}>
+            <Icon name="sparkle" size={15} />
+            <span>llms.txt</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-demo" id="hero-demo">
+        <div class="demo-top">
+          <span class="demo-title">{ui.home.canvasLabel}</span>
+          <span class="demo-name" id="demo-active-name">home</span>
+        </div>
+        <div class="demo-stages">
+          <div class="demo-stage-card">
+            <div class="demo-stage grid-overlay" id="demo-pixel-stage">
+              <Icon name="home" style="pixel" size={80} />
+            </div>
+            <div class="demo-stage-meta">
+              <strong>Pixel</strong>
+              <span>16 · 32 · 48px</span>
+            </div>
+          </div>
+          <div class="demo-stage-card">
+            <div class="demo-stage grid-overlay smooth" id="demo-smooth-stage">
+              <Icon name="home" style="smooth" size={80} />
+            </div>
+            <div class="demo-stage-meta">
+              <strong>Smooth</strong>
+              <span>20 · 24px</span>
+            </div>
+          </div>
+        </div>
+        <div class="demo-picker" role="group" aria-label="Switch preview icon">
+          {showcaseData.map((item, idx) => (
+            <button
+              type="button"
+              class:list={['picker-btn', { active: idx === 0 }]}
+              data-demo-icon={item.name}
+              title={item.name}
+              aria-label={`Preview ${item.name}`}
+            >
+              <Icon name={item.name} size={18} />
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>{ui.home.quickTitle}</h2>
+          <p>{ui.home.quickSubtitle}</p>
+        </div>
+        <a class="section-link" href={localePath(locale, 'docs')}>
+          {ui.home.allGuides} <Icon name="arrow-right" size={14} />
+        </a>
+      </div>
+
+      <div class="tabs-card" id="quick-tabs">
+        <div class="tabs-bar" role="tablist" aria-label="Platform quick start">
+          {snippets.map((tab, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              class:list={['tab-btn', { active: idx === 0 }]}
+              data-tab={tab.id}
+            >
+              <Icon name={tab.icon} size={15} />
+              <span>{tab.label}</span>
+            </button>
+          ))}
+        </div>
+
+        <div class="tabs-panels">
+          {snippets.map((tab, idx) => (
+            <div class:list={['tab-panel', { active: idx === 0 }]} data-panel={tab.id}>
+              <div class="panel-code" set:html={tab.codeHtml} />
+              <div class="panel-footer">
+                <a href={tab.docHref}>
+                  {ui.home.readFullGuide(tab.label)} <Icon name="arrow-right" size={13} />
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>{ui.home.stylesTitle}</h2>
+          <p>{ui.home.stylesSubtitle}</p>
+        </div>
+        <a class="section-link" href={localePath(locale, 'icons')}>
+          {ui.home.openExplorer(PROJECT_META.iconCount)} <Icon name="arrow-right" size={14} />
+        </a>
+      </div>
+
+      <div class="strip-grid">
+        {stripNames.map((name) => (
+          <button type="button" class="mini-tile" data-copy-name={name} title={name}>
+            <span class="mini-icons">
+              <span class="mini-px"><Icon name={name} style="pixel" size={24} /></span>
+              <span class="mini-sm"><Icon name={name} style="smooth" size={24} /></span>
+            </span>
+            <span class="mini-label">{name}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="guide-grid">
+        {docsList.map((doc) => (
+          <a class="guide-card" href={localePath(locale, `docs/${doc.slug}`)}>
+            <div class="guide-icon">
+              <Icon name={doc.icon} size={20} />
+            </div>
+            <div>
+              <div class="guide-section">{ui.docs.sectionLabel[doc.section]}</div>
+              <h3>{doc.title}</h3>
+              <p>{doc.description}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="llm-panel">
+        <div class="llm-head">
+          <div class="llm-badge">
+            <Icon name="sparkle" size={14} />
+            <span>{ui.home.llmBadge}</span>
+          </div>
+          <h2>
+            {ui.home.llmTitlePrefix}<code>llms.txt</code>{ui.home.llmTitleSuffix}
+          </h2>
+          <p set:html={ui.home.llmDescHtml} />
+        </div>
+        <div class="llm-grid">
+          {llmEndpoints.map((ep) => (
+            <a class="llm-card" href={ep.href}>
+              <div class="llm-card-top">
+                <code>{ep.title}</code>
+                <Icon name="arrow-up-right" size={14} />
+              </div>
+              <p>{ep.desc}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ showcaseData }}>
+    (() => {
+      const byName = Object.fromEntries(showcaseData.map((d) => [d.name, d]));
+      const pxStage = document.getElementById('demo-pixel-stage');
+      const smStage = document.getElementById('demo-smooth-stage');
+      const nameEl = document.getElementById('demo-active-name');
+
+      document.querySelectorAll('[data-demo-icon]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const name = btn.getAttribute('data-demo-icon');
+          const item = byName[name];
+          if (!item || !pxStage || !smStage || !nameEl) return;
+          pxStage.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="80" height="80" aria-hidden="true">${item.pixelBody}</svg>`;
+          smStage.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="80" height="80" aria-hidden="true">${item.smoothBody}</svg>`;
+          nameEl.textContent = item.name;
+          document.querySelectorAll('[data-demo-icon]').forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      document.querySelectorAll('#quick-tabs .tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-tab');
+          document.querySelectorAll('#quick-tabs .tab-btn').forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          document.querySelectorAll('#quick-tabs .tab-panel').forEach((panel) => {
+            panel.classList.toggle('active', panel.getAttribute('data-panel') === id);
+          });
+        });
+      });
+
+      document.querySelectorAll('[data-copy-name]').forEach((tile) => {
+        tile.addEventListener('click', () => {
+          const name = tile.getAttribute('data-copy-name');
+          if (name) window.__pmiCopy(name, name);
+        });
+      });
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .hero {
+    border-bottom: 1px solid var(--line);
+    padding: 56px 0 60px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 44px;
+    align-items: center;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--accent);
+    font: 600 12px/1 var(--mono);
+    margin-bottom: 18px;
+  }
+
+  .hero h1 {
+    margin: 0 0 16px;
+    font-size: clamp(32px, 4.4vw, 46px);
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+    color: var(--ink-strong);
+  }
+
+  .accent-text {
+    color: var(--accent);
+  }
+
+  .hero-lead {
+    margin: 0 0 26px;
+    font-size: 16px;
+    line-height: 1.68;
+    color: var(--muted);
+    max-width: 560px;
+  }
+
+  .hero-lead :global(strong) {
+    color: var(--ink-strong);
+  }
+
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .mono-btn {
+    font-family: var(--mono);
+  }
+
+  .hero-demo {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .demo-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    font: 600 12px/1 var(--mono);
+    color: var(--muted);
+  }
+
+  .demo-name {
+    color: var(--accent);
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+  }
+
+  .demo-stages {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .demo-stage-card {
+    background: var(--well);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .demo-stage {
+    width: 112px;
+    height: 112px;
+    border-radius: 8px;
+    background-color: var(--card);
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-strong);
+    position: relative;
+  }
+
+  .demo-stage.grid-overlay {
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px);
+    background-size: 7px 7px;
+  }
+
+  .demo-stage.smooth {
+    color: var(--accent);
+  }
+
+  .demo-stage-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 12px;
+  }
+
+  .demo-stage-meta strong {
+    color: var(--ink-strong);
+  }
+
+  .demo-stage-meta span {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .demo-picker {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 6px;
+  }
+
+  .picker-btn {
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.12s, background 0.12s, color 0.12s;
+  }
+
+  .picker-btn:hover {
+    color: var(--ink-strong);
+    border-color: var(--accent);
+  }
+
+  .picker-btn.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+
+  .section {
+    padding: 52px 0 0;
+  }
+
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .section-head h2 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    letter-spacing: -0.02em;
+    color: var(--ink-strong);
+  }
+
+  .section-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+
+  .section-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  .tabs-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .tabs-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 10px 12px;
+    background: var(--well);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .tab-btn:hover {
+    color: var(--ink-strong);
+  }
+
+  .tab-btn.active {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink-strong);
+  }
+
+  .tabs-panels {
+    padding: 16px;
+  }
+
+  .tab-panel {
+    display: none;
+  }
+
+  .tab-panel.active {
+    display: block;
+  }
+
+  .panel-code :global(.code-block-wrap) {
+    margin: 0;
+  }
+
+  .panel-footer {
+    margin-top: 12px;
+    display: flex;
+    justify-content: flex-end;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .panel-footer a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .strip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .mini-tile {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 14px 10px 11px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+    transition: border-color 0.12s, transform 0.12s;
+  }
+
+  .mini-tile:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .mini-icons {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--well);
+  }
+
+  .mini-px {
+    color: var(--ink-strong);
+  }
+
+  .mini-sm {
+    color: var(--accent);
+  }
+
+  .mini-label {
+    font: 600 11.5px/1 var(--mono);
+    color: var(--muted);
+  }
+
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 14px;
+  }
+
+  .guide-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: inherit;
+    transition: border-color 0.12s, transform 0.12s;
+  }
+
+  .guide-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+
+  .guide-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    background: var(--well);
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .guide-section {
+    font: 700 10.5px/1 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .guide-card h3 {
+    margin: 0 0 5px;
+    font-size: 15.5px;
+    color: var(--ink-strong);
+  }
+
+  .guide-card p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .llm-panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+  }
+
+  .llm-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font: 600 11.5px/1 var(--mono);
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  .llm-head h2 {
+    margin: 0 0 8px;
+    font-size: 23px;
+    color: var(--ink-strong);
+  }
+
+  .llm-head h2 code,
+  .llm-head p :global(code) {
+    font-family: var(--mono);
+    font-size: 0.9em;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+  }
+
+  .llm-head p {
+    margin: 0 0 22px;
+    color: var(--muted);
+    max-width: 720px;
+  }
+
+  .llm-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 12px;
+  }
+
+  .llm-card {
+    padding: 15px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line);
+    background: var(--well);
+    color: inherit;
+    transition: border-color 0.12s;
+  }
+
+  .llm-card:hover {
+    border-color: var(--accent);
+    text-decoration: none;
+  }
+
+  .llm-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    color: var(--accent);
+  }
+
+  .llm-card-top code {
+    font: 700 13px/1 var(--mono);
+    color: var(--ink-strong);
+  }
+
+  .llm-card p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  @media (max-width: 920px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .hero {
+      padding: 36px 0 40px;
+    }
+    .demo-picker {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

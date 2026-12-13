@@ -1,0 +1,30 @@
+---
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import { getDocsList, renderDoc } from '../../../lib/docs';
+import { NON_DEFAULT_LOCALES, type Locale } from '../../../lib/i18n';
+
+export function getStaticPaths() {
+  return NON_DEFAULT_LOCALES.flatMap((locale) =>
+    getDocsList(locale).map((doc) => ({
+      params: { locale, slug: doc.slug },
+    })),
+  );
+}
+
+const locale = Astro.params.locale as Locale;
+const slug = Astro.params.slug as string;
+const rendered = await renderDoc(slug, locale);
+---
+
+<DocsLayout
+  title={rendered.meta.title}
+  description={rendered.meta.description}
+  currentSlug={rendered.meta.slug}
+  locale={locale}
+  headings={rendered.headings}
+  rawMdSubPath={`docs/${rendered.meta.slug}.md`}
+  prev={rendered.prev}
+  next={rendered.next}
+>
+  <Fragment set:html={rendered.html} />
+</DocsLayout>

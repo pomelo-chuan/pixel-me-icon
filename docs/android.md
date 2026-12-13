@@ -111,4 +111,4 @@ Use `contentDescription = null` for decorative icons. Apply tint through the vie
 
 ## Resource names
 
-Start with a [catalog name](catalog.md), replace hyphens with underscores and prepend `pixel_me_icon_` or `pixel_me_icon_smooth_`. For example, `chevron-down` becomes `R.drawable.pixel_me_icon_chevron_down` or `R.drawable.pixel_me_icon_smooth_chevron_down`. If an ID is missing, check the selected files or resource root and rebuild the app.
+Start with a kebab-case icon name from `src/icons/`, replace hyphens with underscores and prepend `pixel_me_icon_` or `pixel_me_icon_smooth_`. For example, `chevron-down` becomes `R.drawable.pixel_me_icon_chevron_down` or `R.drawable.pixel_me_icon_smooth_chevron_down`. If an ID is missing, check the selected files or resource root and rebuild the app.

@@ -56,7 +56,7 @@ After adding the HTML below, run `npx tailwindcss -i ./input.css -o ./output.css
 </button>
 ```
 
-- Separate the collection prefix and [icon name](catalog.md) with **two hyphens**. The Iconify name `pixel-me-icon:home` becomes `icon-[pixel-me-icon--home]`.
+- Separate the collection prefix and icon name with **two hyphens**. The Iconify name `pixel-me-icon:home` becomes `icon-[pixel-me-icon--home]`.
 - Each mask is `1em` square and inherits `currentColor`. Use a font-size utility for its size and a text-color utility for its tint.
 - Keep complete classes in scanned source files. For a dynamic state, choose between literal strings such as `open ? 'icon-[pixel-me-icon--chevron-up]' : 'icon-[pixel-me-icon--chevron-down]'`. Building the class from fragments can leave it out of the CSS.
 - If the icon is blank, check that the output stylesheet is loaded, the template is scanned, and your site's content security policy permits SVG data URLs for masks. For arbitrary names supplied at runtime, use [Iconify registration](iconify.md).

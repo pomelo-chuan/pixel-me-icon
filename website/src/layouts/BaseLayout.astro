@@ -1,0 +1,230 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import {
+  DEFAULT_LOCALE,
+  getUi,
+  LOCALE_META,
+  LOCALES,
+  localePath,
+  switchLocalePath,
+  withBase,
+  type Locale,
+} from '../lib/i18n';
+import { ICON_MAP, PROJECT_META } from '../lib/icons';
+
+interface Props {
+  title: string;
+  description?: string;
+  activeNav?: 'home' | 'docs' | 'icons';
+  locale?: Locale;
+}
+
+const {
+  title,
+  description,
+  activeNav = 'home',
+  locale = DEFAULT_LOCALE,
+} = Astro.props;
+
+const ui = getUi(locale);
+const localeInfo = LOCALE_META[locale];
+const pageDesc = description ?? ui.siteDescription;
+const fullTitle = title === PROJECT_META.displayName ? title : `${title} — ${PROJECT_META.displayName}`;
+const settingsBody = ICON_MAP.get('settings')?.pixelBody ?? '';
+const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" color="#fff1d3"><rect width="16" height="16" rx="3" fill="#253c35"/>${settingsBody}</svg>`;
+const faviconHref = `data:image/svg+xml,${encodeURIComponent(faviconSvg)}`;
+
+const currentPathname = Astro.url.pathname;
+const langOptions = LOCALES.map((code) => ({
+  code,
+  label: LOCALE_META[code].label,
+  htmlLang: LOCALE_META[code].htmlLang,
+  href: switchLocalePath(currentPathname, code),
+}));
+
+const toastI18n = ui.toast;
+---
+
+<!doctype html>
+<html lang={localeInfo.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={pageDesc} />
+    <link rel="icon" type="image/svg+xml" href={faviconHref} />
+    <link rel="alternate" type="text/plain" title="llms.txt" href={localePath(locale, 'llms.txt')} />
+    {langOptions.map((opt) => (
+      <link rel="alternate" hreflang={opt.htmlLang} href={opt.href} />
+    ))}
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('pmi-theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="brand" href={localePath(locale, '')}>
+          <span class="brand-mark">
+            <Icon name="app-grid" size={16} />
+          </span>
+          <span>{PROJECT_META.displayName}</span>
+          <span class="brand-version">v{PROJECT_META.version}</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <a class:list={['nav-link', { active: activeNav === 'docs' }]} href={localePath(locale, 'docs')}>
+            <Icon name="file" size={14} />
+            <span>{ui.nav.docs}</span>
+          </a>
+          <a class:list={['nav-link', { active: activeNav === 'icons' }]} href={localePath(locale, 'icons')}>
+            <Icon name="app-grid" size={14} />
+            <span>{ui.nav.icons}</span>
+          </a>
+          <a class="nav-link mono" href={localePath(locale, 'llms.txt')}>
+            <Icon name="sparkle" size={14} />
+            <span>{ui.nav.llms}</span>
+          </a>
+        </nav>
+
+        <div class="header-actions">
+          <label class="lang-switcher" title={ui.nav.langLabel}>
+            <Icon name="globe" size={14} />
+            <select id="lang-select" aria-label={ui.nav.langLabel}>
+              {langOptions.map((opt) => (
+                <option value={opt.href} selected={opt.code === locale}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+            <span class="lang-chevron"><Icon name="chevron-down" size={12} /></span>
+          </label>
+          <a
+            class="icon-btn"
+            href={PROJECT_META.repoUrl}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={ui.nav.githubLabel}
+            title={ui.nav.githubLabel}
+          >
+            <Icon name="arrow-up-right" size={16} />
+          </a>
+          <button
+            type="button"
+            class="icon-btn theme-toggle"
+            id="theme-toggle"
+            aria-label={ui.nav.themeLabel}
+            title={ui.nav.themeLabel}
+          >
+            <span class="icon-sun"><Icon name="sun" size={16} /></span>
+            <span class="icon-moon"><Icon name="moon" size={16} /></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="site-main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div>
+          <strong>{PROJECT_META.displayName}</strong> v{PROJECT_META.version} · {ui.footer.summary(PROJECT_META.iconCount)}
+        </div>
+        <div class="footer-links">
+          <a href={localePath(locale, 'docs')}>{ui.footer.docs}</a>
+          <a href={localePath(locale, 'icons')}>{ui.footer.explorer}</a>
+          <a href={localePath(locale, 'llms.txt')}>llms.txt</a>
+          <a href={localePath(locale, 'llms-full.txt')}>llms-full.txt</a>
+          <a href={withBase('iconify/pixel.json')}>pixel.json</a>
+          <a href={withBase('iconify/smooth.json')}>smooth.json</a>
+          <a href={PROJECT_META.repoUrl} target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast" id="site-toast" role="status" aria-live="polite"></div>
+
+    <script is:inline define:vars={{ toastI18n }}>
+      (() => {
+        window.__pmiToast = (message) => {
+          const el = document.getElementById('site-toast');
+          if (!el) return;
+          el.textContent = message;
+          el.classList.add('show');
+          clearTimeout(window.__pmiToastTimer);
+          window.__pmiToastTimer = setTimeout(() => el.classList.remove('show'), 1400);
+        };
+
+        window.__pmiCopy = async (text, label) => {
+          try {
+            await navigator.clipboard.writeText(text);
+            window.__pmiToast(label || toastI18n.copied);
+            return true;
+          } catch {
+            window.__pmiToast(toastI18n.copyFailed);
+            return false;
+          }
+        };
+
+        const langSelect = document.getElementById('lang-select');
+        if (langSelect) {
+          langSelect.addEventListener('change', (e) => {
+            window.location.href = e.target.value;
+          });
+        }
+
+        const toggle = document.getElementById('theme-toggle');
+        if (toggle) {
+          toggle.addEventListener('click', () => {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            const next = isDark ? 'light' : 'dark';
+            if (next === 'dark') {
+              document.documentElement.setAttribute('data-theme', 'dark');
+            } else {
+              document.documentElement.removeAttribute('data-theme');
+            }
+            try {
+              localStorage.setItem('pmi-theme', next);
+            } catch {}
+          });
+        }
+
+        document.querySelectorAll('pre.astro-code').forEach((pre) => {
+          if (pre.parentElement?.classList.contains('code-block-wrap')) return;
+          const wrap = document.createElement('div');
+          wrap.className = 'code-block-wrap';
+          pre.parentNode?.insertBefore(wrap, pre);
+          wrap.appendChild(pre);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'copy-code-btn';
+          btn.textContent = toastI18n.copyBtn;
+          btn.setAttribute('aria-label', toastI18n.copyBtn);
+          btn.addEventListener('click', async () => {
+            const text = pre.textContent ?? '';
+            const ok = await window.__pmiCopy(text.trimEnd(), toastI18n.copiedCode);
+            if (ok) {
+              btn.textContent = toastI18n.copiedBtn;
+              setTimeout(() => {
+                btn.textContent = toastI18n.copyBtn;
+              }, 1400);
+            }
+          });
+          wrap.appendChild(btn);
+        });
+      })();
+    </script>
+  </body>
+</html>

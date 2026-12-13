@@ -48,16 +48,29 @@ function sampleLoops(loops, px, py) {
   };
 }
 
-test('validated icons match the documented catalog and group counts', () => {
-  const catalog = readFileSync('docs/catalog.md', 'utf8').split('## Catalog expansion')[0];
-  const rows = [...catalog.matchAll(/^\| `([a-z-]+)` \| (\d+) \| (.+) \|$/gm)];
-  assert.equal(rows.length, new Set(icons.map(icon => icon.group)).size);
-  for (const [, group, count, list] of rows) {
-    const names = [...list.matchAll(/`([^`]+)`/g)].map(match => match[1]);
-    assert.equal(names.length, Number(count), group);
-    assert.deepEqual(names.sort(), icons.filter(icon => icon.group === group).map(icon => icon.name).sort());
+test('src/icons/*.json group fields are the single source of category membership', () => {
+  const byGroup = new Map();
+  for (const icon of icons) {
+    assert.match(icon.group, /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/, `${icon.name}: invalid group`);
+    const list = byGroup.get(icon.group) ?? [];
+    list.push(icon.name);
+    byGroup.set(icon.group, list);
   }
-  assert.ok(catalog.includes(`All ${icons.length} names`));
+  assert.ok(byGroup.size > 0, 'expected at least one group');
+
+  const meta = JSON.parse(readFileSync('dist/meta/icons.json', 'utf8'));
+  const pixel = require('pixel-me-icon/iconify/pixel.json');
+  const smooth = require('pixel-me-icon/iconify/smooth.json');
+
+  assert.equal(Object.keys(pixel.categories).length, byGroup.size);
+  assert.equal(Object.keys(smooth.categories).length, byGroup.size);
+  for (const [group, names] of byGroup) {
+    assert.deepEqual([...pixel.categories[group]].sort(), [...names].sort(), `pixel category mismatch: ${group}`);
+    assert.deepEqual([...smooth.categories[group]].sort(), [...names].sort(), `smooth category mismatch: ${group}`);
+    for (const name of names) {
+      assert.equal(meta.icons[name].group, group, `metadata group mismatch: ${name}`);
+    }
+  }
 });
 
 test('orthogonal contour tracing matches original 16x16 pixels 100% under both even-odd and non-zero rules', () => {

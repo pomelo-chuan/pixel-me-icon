@@ -1,0 +1,445 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { getDocsList, type RenderedHeading } from '../lib/docs';
+import { DEFAULT_LOCALE, getUi, localePath, type Locale } from '../lib/i18n';
+
+interface Props {
+  title: string;
+  description: string;
+  currentSlug: string;
+  locale?: Locale;
+  headings?: RenderedHeading[];
+  rawMdSubPath?: string;
+  prev?: { href: string; label: string } | null;
+  next?: { href: string; label: string } | null;
+}
+
+const {
+  title,
+  description,
+  currentSlug,
+  locale = DEFAULT_LOCALE,
+  headings = [],
+  rawMdSubPath,
+  prev = null,
+  next = null,
+} = Astro.props;
+
+const ui = getUi(locale);
+const docsList = getDocsList(locale);
+const integrations = docsList.filter((d) => d.section === 'Integrations');
+const references = docsList.filter((d) => d.section === 'Reference');
+const rawMdHref = rawMdSubPath ? localePath(locale, rawMdSubPath) : null;
+const copyMdMsg = ui.toast.copiedMd;
+const loadMdFailedMsg = ui.toast.loadMdFailed;
+---
+
+<BaseLayout title={title} description={description} activeNav="docs" locale={locale}>
+  <div class="docs-shell">
+    <aside class="docs-sidebar" aria-label="Documentation">
+      <div class="sidebar-group">
+        <div class="sidebar-label">{ui.docs.sidebarGettingStarted}</div>
+        <a
+          class:list={['sidebar-link', { active: currentSlug === 'overview' }]}
+          href={localePath(locale, 'docs')}
+        >
+          <Icon name="home" size={14} />
+          <span>{ui.docs.overviewNav}</span>
+        </a>
+        <a class="sidebar-link" href={localePath(locale, 'icons')}>
+          <Icon name="app-grid" size={14} />
+          <span>{ui.docs.iconExplorer}</span>
+        </a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">{ui.docs.sidebarPlatforms}</div>
+        {integrations.map((doc) => (
+          <a
+            class:list={['sidebar-link', { active: currentSlug === doc.slug }]}
+            href={localePath(locale, `docs/${doc.slug}`)}
+          >
+            <Icon name={doc.icon} size={14} />
+            <span>{doc.shortTitle}</span>
+          </a>
+        ))}
+      </div>
+
+      {references.length > 0 && (
+        <div class="sidebar-group">
+          <div class="sidebar-label">{ui.docs.sidebarReference}</div>
+          {references.map((doc) => (
+            <a
+              class:list={['sidebar-link', { active: currentSlug === doc.slug }]}
+              href={localePath(locale, `docs/${doc.slug}`)}
+            >
+              <Icon name={doc.icon} size={14} />
+              <span>{doc.shortTitle}</span>
+            </a>
+          ))}
+        </div>
+      )}
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">{ui.docs.sidebarLlm}</div>
+        <a class="sidebar-link mono" href={localePath(locale, 'llms.txt')}>
+          <Icon name="sparkle" size={14} />
+          <span>{locale === 'en' ? '/llms.txt' : `/${locale}/llms.txt`}</span>
+        </a>
+        <a class="sidebar-link mono" href={localePath(locale, 'llms-full.txt')}>
+          <Icon name="file" size={14} />
+          <span>{locale === 'en' ? '/llms-full.txt' : `/${locale}/llms-full.txt`}</span>
+        </a>
+      </div>
+    </aside>
+
+    <article class="docs-article">
+      <div class="mobile-doc-nav">
+        <label for="mobile-doc-select">{ui.docs.jumpToGuide}</label>
+        <select id="mobile-doc-select" aria-label={ui.docs.jumpToGuide}>
+          <option value={localePath(locale, 'docs')} selected={currentSlug === 'overview'}>
+            {ui.docs.overviewNav}
+          </option>
+          {docsList.map((doc) => (
+            <option value={localePath(locale, `docs/${doc.slug}`)} selected={currentSlug === doc.slug}>
+              {doc.shortTitle}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <header class="doc-header">
+        <div class="doc-header-top">
+          <h1>{title}</h1>
+          {rawMdHref && (
+            <div class="doc-actions">
+              <a class="btn btn-sm" href={rawMdHref}>
+                <Icon name="file" size={13} />
+                <span>{ui.docs.rawMd}</span>
+              </a>
+              <button
+                type="button"
+                class="btn btn-sm"
+                id="copy-raw-md"
+                data-md-url={rawMdHref}
+              >
+                <Icon name="copy" size={13} />
+                <span>{ui.docs.copyMd}</span>
+              </button>
+            </div>
+          )}
+        </div>
+        <p class="doc-desc">{description}</p>
+      </header>
+
+      <div class="prose">
+        <slot />
+      </div>
+
+      {(prev || next) && (
+        <nav class="doc-pager" aria-label="Pagination">
+          {prev ? (
+            <a class="pager-card prev" href={prev.href}>
+              <span class="pager-dir">
+                <Icon name="arrow-left" size={13} />
+                {ui.docs.previous}
+              </span>
+              <span class="pager-title">{prev.label}</span>
+            </a>
+          ) : (
+            <div />
+          )}
+          {next ? (
+            <a class="pager-card next" href={next.href}>
+              <span class="pager-dir">
+                {ui.docs.next}
+                <Icon name="arrow-right" size={13} />
+              </span>
+              <span class="pager-title">{next.label}</span>
+            </a>
+          ) : (
+            <div />
+          )}
+        </nav>
+      )}
+    </article>
+
+    <aside class="docs-toc" aria-label={ui.docs.onThisPage}>
+      {headings.length > 0 && (
+        <div class="toc-inner">
+          <div class="toc-title">{ui.docs.onThisPage}</div>
+          <ul>
+            {headings.map((h) => (
+              <li class:list={{ sub: h.depth === 3 }}>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </aside>
+  </div>
+
+  <script is:inline define:vars={{ copyMdMsg, loadMdFailedMsg }}>
+    (() => {
+      const sel = document.getElementById('mobile-doc-select');
+      if (sel) {
+        sel.addEventListener('change', (e) => {
+          window.location.href = e.target.value;
+        });
+      }
+
+      const copyBtn = document.getElementById('copy-raw-md');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          const url = copyBtn.getAttribute('data-md-url');
+          if (!url) return;
+          try {
+            const res = await fetch(url);
+            const text = await res.text();
+            await window.__pmiCopy(text, copyMdMsg);
+          } catch {
+            window.__pmiToast(loadMdFailedMsg);
+          }
+        });
+      }
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .docs-shell {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 28px 24px 0;
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr) 210px;
+    gap: 36px;
+    align-items: start;
+  }
+
+  .docs-sidebar {
+    position: sticky;
+    top: calc(var(--nav-h) + 24px);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .sidebar-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .sidebar-label {
+    font: 700 11px/1 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    padding: 0 10px 8px;
+  }
+
+  .sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: var(--muted);
+    transition: background 0.12s, color 0.12s;
+  }
+
+  .sidebar-link.mono {
+    font-family: var(--mono);
+    font-size: 12.5px;
+  }
+
+  .sidebar-link:hover {
+    background: var(--bg-subtle);
+    color: var(--ink-strong);
+    text-decoration: none;
+  }
+
+  .sidebar-link.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .docs-article {
+    min-width: 0;
+  }
+
+  .mobile-doc-nav {
+    display: none;
+    margin-bottom: 18px;
+    padding: 10px 12px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .mobile-doc-nav select {
+    padding: 6px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink-strong);
+    font: 600 13px/1 var(--sans);
+  }
+
+  .doc-header {
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .doc-header-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .doc-header h1 {
+    margin: 0;
+    font-size: 30px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--ink-strong);
+  }
+
+  .doc-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .doc-desc {
+    margin: 10px 0 0;
+    font-size: 15.5px;
+    color: var(--muted);
+  }
+
+  .doc-pager {
+    margin-top: 44px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .pager-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 13px 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line);
+    background: var(--card);
+    transition: border-color 0.12s;
+  }
+
+  .pager-card:hover {
+    border-color: var(--accent);
+    text-decoration: none;
+  }
+
+  .pager-card.next {
+    text-align: right;
+    align-items: flex-end;
+  }
+
+  .pager-dir {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font: 600 11.5px/1 var(--mono);
+    color: var(--muted);
+  }
+
+  .pager-title {
+    font-weight: 600;
+    font-size: 14.5px;
+    color: var(--ink-strong);
+  }
+
+  .docs-toc {
+    position: sticky;
+    top: calc(var(--nav-h) + 24px);
+  }
+
+  .toc-title {
+    font: 700 11px/1 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .docs-toc ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-left: 1px solid var(--line);
+  }
+
+  .docs-toc li {
+    margin: 0;
+  }
+
+  .docs-toc a {
+    display: block;
+    padding: 5px 0 5px 12px;
+    font-size: 13px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+
+  .docs-toc li.sub a {
+    padding-left: 22px;
+    font-size: 12.5px;
+  }
+
+  .docs-toc a:hover {
+    color: var(--ink-strong);
+    text-decoration: none;
+  }
+
+  @media (max-width: 1120px) {
+    .docs-shell {
+      grid-template-columns: 220px minmax(0, 1fr);
+    }
+    .docs-toc {
+      display: none;
+    }
+  }
+
+  @media (max-width: 820px) {
+    .docs-shell {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 18px 16px 0;
+    }
+    .docs-sidebar {
+      display: none;
+    }
+    .mobile-doc-nav {
+      display: flex;
+    }
+    .doc-header h1 {
+      font-size: 25px;
+    }
+    .doc-pager {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -16,7 +16,7 @@ The npm package exports `pixel-me-icon/iconify/pixel.json`, `pixel-me-icon/iconi
 
 ## Naming decisions
 
-The 61 original icon identifiers and Swift cases are unchanged. Three proposed names were revised before the [catalog expansion](catalog.md). Only the final names are available.
+The 61 original icon identifiers and Swift cases are unchanged. Three proposed names were revised before the catalog expansion. Only the final names are available.
 
 | Proposal | Final name | Reason |
 | --- | --- | --- |

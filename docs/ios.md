@@ -62,4 +62,4 @@ button.accessibilityLabel = "Show more"
 
 ## Find a glyph
 
-[Catalog names](catalog.md) use kebab-case. Swift cases use lower camel case, so `chevron-down` maps to `.chevronDown` and `hours-24` maps to `.hours24`. Use `PixelMeIconGlyph(rawValue: "chevron-down")` for optional lookup and `PixelMeIconGlyph.allCases` to enumerate the catalog. The `displayLabel` property retains Chinese metadata for compatibility.
+Icon names in `src/icons/` use kebab-case. Swift cases use lower camel case, so `chevron-down` maps to `.chevronDown` and `hours-24` maps to `.hours24`. Use `PixelMeIconGlyph(rawValue: "chevron-down")` for optional lookup and `PixelMeIconGlyph.allCases` to enumerate the catalog. The `displayLabel` property retains Chinese metadata for compatibility.

@@ -1,0 +1,645 @@
+export type Locale = 'en' | 'zh-TW' | 'ja';
+
+export const DEFAULT_LOCALE: Locale = 'en';
+export const LOCALES: readonly Locale[] = ['en', 'zh-TW', 'ja'];
+export const NON_DEFAULT_LOCALES: readonly Exclude<Locale, 'en'>[] = ['zh-TW', 'ja'];
+
+export interface LocaleInfo {
+  code: Locale;
+  htmlLang: string;
+  label: string;
+  shortLabel: string;
+  docsDir: string;
+}
+
+export const LOCALE_META: Record<Locale, LocaleInfo> = {
+  en: {
+    code: 'en',
+    htmlLang: 'en',
+    label: 'English',
+    shortLabel: 'EN',
+    docsDir: 'docs',
+  },
+  'zh-TW': {
+    code: 'zh-TW',
+    htmlLang: 'zh-Hant-TW',
+    label: '繁體中文',
+    shortLabel: '繁中',
+    docsDir: 'docs/zh-TW',
+  },
+  ja: {
+    code: 'ja',
+    htmlLang: 'ja',
+    label: '日本語',
+    shortLabel: '日本語',
+    docsDir: 'docs/ja',
+  },
+};
+
+export function isLocale(value: string | undefined): value is Locale {
+  return value === 'en' || value === 'zh-TW' || value === 'ja';
+}
+
+export function withBase(path: string, base = import.meta.env.BASE_URL): string {
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  const cleanPath = path.replace(/^\/+/, '');
+  return cleanPath ? `${normalizedBase}${cleanPath}` : normalizedBase;
+}
+
+export function localePath(locale: Locale, subPath = '', base = import.meta.env.BASE_URL): string {
+  const clean = subPath.replace(/^\/+/, '');
+  if (locale === DEFAULT_LOCALE) {
+    return withBase(clean, base);
+  }
+  return withBase(clean ? `${locale}/${clean}` : locale, base);
+}
+
+export function stripLocaleFromPathname(pathname: string, base = import.meta.env.BASE_URL): string {
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  let rel = pathname;
+  if (normalizedBase !== '/' && rel.startsWith(normalizedBase)) {
+    rel = rel.slice(normalizedBase.length);
+  } else if (rel.startsWith('/')) {
+    rel = rel.slice(1);
+  }
+  rel = rel.replace(/\/+$/, '');
+  for (const loc of NON_DEFAULT_LOCALES) {
+    if (rel === loc) return '';
+    if (rel.startsWith(`${loc}/`)) return rel.slice(loc.length + 1);
+  }
+  return rel;
+}
+
+export function switchLocalePath(
+  currentPathname: string,
+  targetLocale: Locale,
+  base = import.meta.env.BASE_URL,
+): string {
+  const stripped = stripLocaleFromPathname(currentPathname, base);
+  return localePath(targetLocale, stripped, base);
+}
+
+const GROUP_TRANSLATIONS: Record<Exclude<Locale, 'en'>, Record<string, string>> = {
+  'zh-TW': {
+    appearance: '外觀',
+    communication: '通訊',
+    data: '數據',
+    editing: '編輯',
+    files: '檔案',
+    finance: '金融',
+    game: '遊戲',
+    marks: '標記',
+    media: '媒體',
+    nature: '自然',
+    navigation: '導覽',
+    status: '狀態',
+    system: '系統',
+    time: '時間',
+    view: '檢視',
+  },
+  ja: {
+    appearance: '外観',
+    communication: '通信',
+    data: 'データ',
+    editing: '編集',
+    files: 'ファイル',
+    finance: '金融',
+    game: 'ゲーム',
+    marks: 'マーク',
+    media: 'メディア',
+    nature: '自然',
+    navigation: 'ナビゲーション',
+    status: 'ステータス',
+    system: 'システム',
+    time: '時間',
+    view: '表示',
+  },
+};
+
+export function formatGroupLabel(group: string, locale: Locale = 'en'): string {
+  if (locale !== 'en') {
+    const localized = GROUP_TRANSLATIONS[locale][group];
+    if (localized) return localized;
+  }
+  return group
+    .split('-')
+    .map((part) => (part ? part[0].toUpperCase() + part.slice(1) : part))
+    .join(' ');
+}
+
+export interface UiText {
+  siteDescription: string;
+  nav: {
+    docs: string;
+    icons: string;
+    llms: string;
+    githubLabel: string;
+    themeLabel: string;
+    langLabel: string;
+  };
+  footer: {
+    summary: (count: number) => string;
+    docs: string;
+    explorer: string;
+  };
+  toast: {
+    copied: string;
+    copyFailed: string;
+    copiedCode: string;
+    copiedMd: string;
+    loadMdFailed: string;
+    copyBtn: string;
+    copiedBtn: string;
+  };
+  home: {
+    badge: (icons: number, categories: number) => string;
+    h1Line1: string;
+    h1Line2Prefix: string;
+    h1Line2Accent: string;
+    h1Line2Suffix: string;
+    leadHtml: string;
+    browseIcons: (count: number) => string;
+    readDocs: string;
+    canvasLabel: string;
+    quickTitle: string;
+    quickSubtitle: string;
+    allGuides: string;
+    readFullGuide: (label: string) => string;
+    stylesTitle: string;
+    stylesSubtitle: string;
+    openExplorer: (count: number) => string;
+    llmBadge: string;
+    llmTitlePrefix: string;
+    llmTitleSuffix: string;
+    llmDescHtml: string;
+    llmCards: {
+      llmsDesc: string;
+      fullDesc: (guides: number, icons: number) => string;
+      mdDesc: string;
+      jsonDesc: string;
+    };
+  };
+  docs: {
+    overviewTitle: string;
+    overviewNav: string;
+    overviewDesc: (icons: number, categories: number) => string;
+    sidebarGettingStarted: string;
+    sidebarPlatforms: string;
+    sidebarReference: string;
+    sidebarLlm: string;
+    iconExplorer: string;
+    jumpToGuide: string;
+    rawMd: string;
+    copyMd: string;
+    previous: string;
+    next: string;
+    onThisPage: string;
+    sectionLabel: Record<'Integrations' | 'Reference', string>;
+    overview: {
+      introHtml: string;
+      hPlatforms: string;
+      platformsLeadPrefix: string;
+      platformsLeadMid: string;
+      platformsLeadSuffix: string;
+      thPlatform: string;
+      thGuide: string;
+      rowWebRuntime: string;
+      rowWebCss: string;
+      rowIos: string;
+      rowAndroid: string;
+      hStyles: string;
+      pixelDescHtml: string;
+      smoothDescHtml: string;
+      hBuild: string;
+      buildLeadHtml: string;
+      hLlms: string;
+      llmsLead: string;
+      llmsBullet1: string;
+      llmsBullet2: (icons: number) => string;
+      llmsBullet3Prefix: string;
+      llmsBullet3Mid: string;
+      llmsBullet3Or: string;
+      llmsBullet3Suffix: string;
+      llmsBullet4: string;
+    };
+  };
+  icons: {
+    title: string;
+    description: (icons: number) => string;
+    subtitle: (icons: number, categories: number) => string;
+    searchPlaceholder: string;
+    compare: string;
+    all: string;
+    emptyText: string;
+    resetFilters: string;
+    closeInspector: string;
+    gridToggle: string;
+    snippets: string;
+    copySvg: string;
+    downloadSvg: string;
+    catalogNameLabel: string;
+    copyLabel: string;
+  };
+}
+
+export const UI_TEXT: Record<Locale, UiText> = {
+  en: {
+    siteDescription:
+      'Monochrome 16×16 icons for Iconify, Tailwind CSS, iOS and Android in Pixel and Smooth styles.',
+    nav: {
+      docs: 'Docs',
+      icons: 'Icons',
+      llms: 'llms.txt',
+      githubLabel: 'GitHub repository',
+      themeLabel: 'Toggle color theme',
+      langLabel: 'Switch language',
+    },
+    footer: {
+      summary: (count) => `${count} icons in Pixel & Smooth · MIT License`,
+      docs: 'Docs',
+      explorer: 'Icon Explorer',
+    },
+    toast: {
+      copied: 'Copied to clipboard',
+      copyFailed: 'Copy unavailable',
+      copiedCode: 'Copied code',
+      copiedMd: 'Copied raw Markdown',
+      loadMdFailed: 'Failed to load Markdown',
+      copyBtn: 'Copy',
+      copiedBtn: 'Copied',
+    },
+    home: {
+      badge: (icons, categories) => `${icons} icons · ${categories} categories · Pixel & Smooth`,
+      h1Line1: 'Monochrome 16×16 icons,',
+      h1Line2Prefix: 'built for ',
+      h1Line2Accent: 'every screen',
+      h1Line2Suffix: '.',
+      leadHtml:
+        'One consistent icon catalog compiled into <strong>Iconify</strong>, <strong>Tailwind CSS</strong>, <strong>SwiftUI / UIKit</strong> and <strong>Android VectorDrawable</strong> — with integer-grid <em>Pixel</em> drawings and rounded <em>Smooth</em> companions.',
+      browseIcons: (count) => `Browse ${count} Icons`,
+      readDocs: 'Read Documentation',
+      canvasLabel: '16×16 canvas · 14×14 safe area',
+      quickTitle: 'One name across every platform',
+      quickSubtitle:
+        'Pick a kebab-case name from the catalog and drop it directly into Web, iOS, or Android.',
+      allGuides: 'All platform guides',
+      readFullGuide: (label) => `Read the full ${label} guide`,
+      stylesTitle: 'Two styles, one shared geometry',
+      stylesSubtitle:
+        'Click any icon below to copy its name, or open the interactive explorer for multi-platform snippets.',
+      openExplorer: (count) => `Open Icon Explorer (${count})`,
+      llmBadge: 'AI & Agent Ready',
+      llmTitlePrefix: 'Built-in ',
+      llmTitleSuffix: ' for coding assistants',
+      llmDescHtml:
+        'Generated automatically from <code>src/icons/*.json</code> and the repository Markdown docs at build time. Give your coding agent <code>/llms-full.txt</code> so it uses exact, verified icon names across every platform.',
+      llmCards: {
+        llmsDesc:
+          'Compact llmstxt.org index with naming conventions, style rules, and all 166 icons grouped by category.',
+        fullDesc: (guides, icons) =>
+          `Single-file context bundling all ${guides} guides plus a complete ${icons}-icon cross-platform lookup table.`,
+        mdDesc:
+          'Clean raw Markdown mirrors of every guide with zero HTML boilerplate for low-token retrieval.',
+        jsonDesc:
+          'Compiled IconifyJSON collections ready for direct inspection or static browser demos.',
+      },
+    },
+    docs: {
+      overviewTitle: 'Documentation Overview',
+      overviewNav: 'Overview',
+      overviewDesc: (icons, categories) =>
+        `${icons} monochrome 16×16 icons across ${categories} categories in Pixel and Smooth styles.`,
+      sidebarGettingStarted: 'Getting Started',
+      sidebarPlatforms: 'Platform Guides',
+      sidebarReference: 'Reference',
+      sidebarLlm: 'For AI & LLMs',
+      iconExplorer: 'Icon Explorer',
+      jumpToGuide: 'Jump to guide',
+      rawMd: 'Raw .md',
+      copyMd: 'Copy MD',
+      previous: 'Previous',
+      next: 'Next',
+      onThisPage: 'On this page',
+      sectionLabel: {
+        Integrations: 'Integrations',
+        Reference: 'Reference',
+      },
+      overview: {
+        introHtml:
+          '<strong>Pixel Me Icon</strong> provides a single monochrome icon set compiled for Web, iOS, and Android. Every icon uses a 16×16 canvas with a 14×14 safe area (a one-unit margin on all four sides) and inherits its foreground color from the host interface.',
+        hPlatforms: 'Platform matrix',
+        platformsLeadPrefix: 'Pick a kebab-case name from the ',
+        platformsLeadMid: ' (derived from ',
+        platformsLeadSuffix: ') and apply the platform convention below:',
+        thPlatform: 'Platform',
+        thGuide: 'Guide',
+        rowWebRuntime: 'Web (Runtime)',
+        rowWebCss: 'Web (CSS masks)',
+        rowIos: 'iOS / Apple',
+        rowAndroid: 'Android',
+        hStyles: 'Pixel vs Smooth',
+        pixelDescHtml:
+          '<strong>Pixel</strong> sits on a strict integer grid. Sizes of <code>16</code>, <code>32</code>, or <code>48</code> pixels keep every step razor sharp.',
+        smoothDescHtml:
+          '<strong>Smooth</strong> uses rounded strokes and filled details while preserving shared geometry (such as the 14×14 ring shared by <code>clock</code> and <code>globe</code>). It renders cleanly at intermediate sizes like <code>20</code> or <code>24</code> pixels.',
+        hBuild: 'Build from source',
+        buildLeadHtml:
+          'Use Node.js 20 or later. Core build tools are development dependencies only and run offline after <code>npm ci</code>.',
+        hLlms: 'AI & LLM endpoints',
+        llmsLead:
+          'This documentation site publishes plain-text endpoints built directly from the repository sources so AI coding tools never guess icon names:',
+        llmsBullet1: 'Concise llmstxt.org index, naming rules, and full grouped icon list.',
+        llmsBullet2: (icons) =>
+          `Complete guides plus a full ${icons}-icon cross-platform table in a single file.`,
+        llmsBullet3Prefix: 'Raw Markdown for any guide (for example ',
+        llmsBullet3Mid: '',
+        llmsBullet3Or: ' or ',
+        llmsBullet3Suffix: ').',
+        llmsBullet4: 'Machine-readable Iconify JSON collections.',
+      },
+    },
+    icons: {
+      title: 'Icon Explorer',
+      description: (icons) =>
+        `Search and compare all ${icons} monochrome icons in Pixel and Smooth styles with copyable Web, iOS and Android snippets.`,
+      subtitle: (icons, categories) =>
+        `Search all ${icons} icons across ${categories} categories. Click any tile to inspect geometry and copy Iconify, Tailwind, SwiftUI, Android, or SVG code.`,
+      searchPlaceholder: 'Search by name or category (press /)',
+      compare: 'Compare',
+      all: 'All',
+      emptyText: 'No icons match your filter.',
+      resetFilters: 'Reset filters',
+      closeInspector: 'Close inspector',
+      gridToggle: '16×16 grid & safe area',
+      snippets: 'Snippets',
+      copySvg: 'Copy SVG',
+      downloadSvg: 'Download .svg',
+      catalogNameLabel: 'Icon name',
+      copyLabel: 'Copy',
+    },
+  },
+  'zh-TW': {
+    siteDescription:
+      '適用於 Iconify、Tailwind CSS、iOS 與 Android 的 16×16 單色雙風格（Pixel 與 Smooth）圖示庫。',
+    nav: {
+      docs: '文件',
+      icons: '圖示庫',
+      llms: 'llms.txt',
+      githubLabel: 'GitHub 儲存庫',
+      themeLabel: '切換深淺主題',
+      langLabel: '切換語言',
+    },
+    footer: {
+      summary: (count) => `共 ${count} 個 Pixel 與 Smooth 雙風格圖示 · MIT 授權`,
+      docs: '文件',
+      explorer: '圖示瀏覽器',
+    },
+    toast: {
+      copied: '已複製到剪貼簿',
+      copyFailed: '無法複製',
+      copiedCode: '已複製程式碼',
+      copiedMd: '已複製原始 Markdown',
+      loadMdFailed: '載入 Markdown 失敗',
+      copyBtn: '複製',
+      copiedBtn: '已複製',
+    },
+    home: {
+      badge: (icons, categories) => `${icons} 個圖示 · ${categories} 種分類 · Pixel & Smooth`,
+      h1Line1: '16×16 單色像素圖示，',
+      h1Line2Prefix: '為',
+      h1Line2Accent: '每一塊螢幕',
+      h1Line2Suffix: '而生。',
+      leadHtml:
+        '同一套一致的圖示原始碼，直接編譯為 <strong>Iconify</strong>、<strong>Tailwind CSS</strong>、<strong>SwiftUI / UIKit</strong> 與 <strong>Android VectorDrawable</strong>——同時提供整數格線的 <em>Pixel</em> 與圓角線條的 <em>Smooth</em> 兩種風格。',
+      browseIcons: (count) => `瀏覽全部 ${count} 個圖示`,
+      readDocs: '閱讀文件',
+      canvasLabel: '16×16 畫布 · 14×14 安全區域',
+      quickTitle: '跨平台共用同一個名稱',
+      quickSubtitle: '從圖示庫挑選 kebab-case 名稱，直接套用至 Web、iOS 與 Android。',
+      allGuides: '查看全部平台指南',
+      readFullGuide: (label) => `閱讀完整 ${label} 指南`,
+      stylesTitle: '兩種風格，同一套幾何規範',
+      stylesSubtitle: '點擊下方任意圖示即可複製名稱，或前往互動式圖示瀏覽器複製各平台程式碼。',
+      openExplorer: (count) => `開啟圖示瀏覽器 (${count})`,
+      llmBadge: '為 AI 與 Agent 最佳化',
+      llmTitlePrefix: '內建 ',
+      llmTitleSuffix: ' 供程式開發助手讀取',
+      llmDescHtml:
+        '在建置期直接從 <code>src/icons/*.json</code> 與專案 Markdown 文件自動生成。將 <code>/zh-TW/llms-full.txt</code> 提供給 AI 代理，即可確保跨平台產出準確且真實存在的圖示名稱。',
+      llmCards: {
+        llmsDesc: '精簡的 llmstxt.org 索引，包含命名規則、雙風格原則與依分類整理的 166 個圖示清單。',
+        fullDesc: (guides, icons) =>
+          `單一純文字檔整合全部 ${guides} 篇指南與 ${icons} 個圖示的跨平台對照表。`,
+        mdDesc: '每篇指南的純淨原始 Markdown 端點，不含 HTML 雜訊，節省 Token 消耗。',
+        jsonDesc: '已編譯的 IconifyJSON 圖示集，方便直接檢視或用於靜態瀏覽器展示。',
+      },
+    },
+    docs: {
+      overviewTitle: '文件總覽',
+      overviewNav: '總覽',
+      overviewDesc: (icons, categories) =>
+        `${icons} 個 16×16 單色圖示、${categories} 種分類，提供 Pixel 與 Smooth 雙風格。`,
+      sidebarGettingStarted: '快速開始',
+      sidebarPlatforms: '平台整合指南',
+      sidebarReference: '參考資料',
+      sidebarLlm: 'AI 與 LLM 端點',
+      iconExplorer: '圖示瀏覽器',
+      jumpToGuide: '切換章節',
+      rawMd: '原始 .md',
+      copyMd: '複製 MD',
+      previous: '上一篇',
+      next: '下一篇',
+      onThisPage: '本頁目錄',
+      sectionLabel: {
+        Integrations: '平台整合',
+        Reference: '參考資料',
+      },
+      overview: {
+        introHtml:
+          '<strong>Pixel Me Icon</strong> 提供一套專為 Web、iOS 與 Android 編譯的單色圖示集。每個圖示均採用 16×16 畫布與 14×14 安全區域（四邊各保留 1 單位邊距），並自動繼承宿主的介面文字顏色。',
+        hPlatforms: '跨平台對照表',
+        platformsLeadPrefix: '從',
+        platformsLeadMid: '挑選 kebab-case 圖示名稱（唯一來源為 ',
+        platformsLeadSuffix: '），再依下方規則套用至目標平台：',
+        thPlatform: '平台',
+        thGuide: '整合指南',
+        rowWebRuntime: 'Web（執行階段）',
+        rowWebCss: 'Web（CSS Mask）',
+        rowIos: 'iOS / Apple',
+        rowAndroid: 'Android',
+        hStyles: 'Pixel 與 Smooth 風格',
+        pixelDescHtml:
+          '<strong>Pixel</strong> 嚴格對齊整數像素格線，在 <code>16</code>、<code>32</code> 或 <code>48</code> 像素下可保持銳利邊緣。',
+        smoothDescHtml:
+          '<strong>Smooth</strong> 使用圓角描邊與實心細節並保留共用幾何（例如 <code>clock</code> 與 <code>globe</code> 共用同一組 14×14 外環），在 <code>20</code> 或 <code>24</code> 像素等中間尺寸下表現尤佳。',
+        hBuild: '從原始碼建置',
+        buildLeadHtml:
+          '需要 Node.js 20 或以上版本。核心建置工具僅為開發依賴，執行一次 <code>npm ci</code> 後即可完全離線建置。',
+        hLlms: 'AI 與 LLM 端點',
+        llmsLead:
+          '本文件站直接由專案原始碼建置純文字端點，讓 AI 寫程式時不會臆測不存在的圖示名稱：',
+        llmsBullet1: '符合 llmstxt.org 規範的精簡索引、命名規則與完整分類圖示清單。',
+        llmsBullet2: (icons) => `單一檔案彙整全部繁體中文指南與完整 ${icons} 個圖示的跨平台對照表。`,
+        llmsBullet3Prefix: '各篇指南的純淨原始 Markdown（例如 ',
+        llmsBullet3Mid: '',
+        llmsBullet3Or: ' 或 ',
+        llmsBullet3Suffix: '）。',
+        llmsBullet4: '可供程式直接讀取的 Iconify JSON 圖示集。',
+      },
+    },
+    icons: {
+      title: '圖示瀏覽器',
+      description: (icons) =>
+        `搜尋並對比全部 ${icons} 個 Pixel 與 Smooth 單色圖示，一鍵複製 Web、iOS 與 Android 程式碼。`,
+      subtitle: (icons, categories) =>
+        `搜尋全部 ${icons} 個圖示（共 ${categories} 種分類）。點擊任一圖示檢視 16×16 格線並複製 Iconify、Tailwind、SwiftUI、Android 或 SVG 程式碼。`,
+      searchPlaceholder: '依名稱或分類搜尋（按 / 聚焦）',
+      compare: '對比',
+      all: '全部',
+      emptyText: '找不到符合條件的圖示。',
+      resetFilters: '重設篩選條件',
+      closeInspector: '關閉檢視面板',
+      gridToggle: '顯示 16×16 格線與安全區',
+      snippets: '程式碼片段',
+      copySvg: '複製 SVG',
+      downloadSvg: '下載 .svg',
+      catalogNameLabel: '圖示名稱',
+      copyLabel: '複製',
+    },
+  },
+  ja: {
+    siteDescription:
+      'Iconify・Tailwind CSS・iOS・Android 向けの 16×16 モノクロアイコン集（Pixel / Smooth の 2 スタイル）。',
+    nav: {
+      docs: 'ドキュメント',
+      icons: 'アイコン一覧',
+      llms: 'llms.txt',
+      githubLabel: 'GitHub リポジトリ',
+      themeLabel: 'カラーテーマを切り替え',
+      langLabel: '言語を切り替え',
+    },
+    footer: {
+      summary: (count) => `Pixel / Smooth 両スタイル対応・全 ${count} アイコン · MIT ライセンス`,
+      docs: 'ドキュメント',
+      explorer: 'アイコン一覧',
+    },
+    toast: {
+      copied: 'クリップボードにコピーしました',
+      copyFailed: 'コピーできませんでした',
+      copiedCode: 'コードをコピーしました',
+      copiedMd: 'Markdown 原文をコピーしました',
+      loadMdFailed: 'Markdown の読み込みに失敗しました',
+      copyBtn: 'コピー',
+      copiedBtn: '完了',
+    },
+    home: {
+      badge: (icons, categories) => `${icons} アイコン · ${categories} カテゴリ · Pixel & Smooth`,
+      h1Line1: '16×16 モノクロアイコンを、',
+      h1Line2Prefix: '',
+      h1Line2Accent: 'あらゆる画面',
+      h1Line2Suffix: 'へ。',
+      leadHtml:
+        '単一のソースから <strong>Iconify</strong>・<strong>Tailwind CSS</strong>・<strong>SwiftUI / UIKit</strong>・<strong>Android VectorDrawable</strong> 向けにビルド。整数グリッドの <em>Pixel</em> と丸みある <em>Smooth</em> の 2 スタイルを同梱しています。',
+      browseIcons: (count) => `全 ${count} アイコンを見る`,
+      readDocs: 'ドキュメントを読む',
+      canvasLabel: '16×16 キャンバス · 14×14 セーフエリア',
+      quickTitle: 'すべてのプラットフォームで共通の名前',
+      quickSubtitle: 'kebab-case のアイコン名を 1 つ選べば、Web・iOS・Android にそのまま使えます。',
+      allGuides: 'すべてのプラットフォームガイド',
+      readFullGuide: (label) => `${label} ガイドの全文を読む`,
+      stylesTitle: '2 つのスタイル、共通のジオメトリ',
+      stylesSubtitle:
+        'アイコンをクリックすると名前をコピーできます。全プラットフォーム向けスニペットはアイコン一覧から確認できます。',
+      openExplorer: (count) => `アイコン一覧を開く (${count})`,
+      llmBadge: 'AI・エージェント対応',
+      llmTitlePrefix: 'コーディング支援向け ',
+      llmTitleSuffix: ' を標準生成',
+      llmDescHtml:
+        'ビルド時に <code>src/icons/*.json</code> と Markdown ドキュメントから自動生成されます。コーディングエージェントに <code>/ja/llms-full.txt</code> を渡せば、存在しないアイコン名を推測せず正確にコードを生成できます。',
+      llmCards: {
+        llmsDesc: '命名規則・スタイル方針・カテゴリ別 166 アイコン一覧を備えた llmstxt.org インデックス。',
+        fullDesc: (guides, icons) =>
+          `全 ${guides} 本のガイドと ${icons} アイコンのクロスプラットフォーム対応表を 1 ファイルに統合。`,
+        mdDesc: 'HTML タグを含まない純粋な Markdown 原文エンドポイント。少ないトークンで取得できます。',
+        jsonDesc: 'ビルド済みの IconifyJSON コレクション。検証や静的デモからそのまま参照できます。',
+      },
+    },
+    docs: {
+      overviewTitle: 'ドキュメント概要',
+      overviewNav: '概要',
+      overviewDesc: (icons, categories) =>
+        `Pixel / Smooth の 2 スタイルに対応した ${icons} 個の 16×16 モノクロアイコン（${categories} カテゴリ）。`,
+      sidebarGettingStarted: 'はじめに',
+      sidebarPlatforms: 'プラットフォームガイド',
+      sidebarReference: 'リファレンス',
+      sidebarLlm: 'AI / LLM 向け',
+      iconExplorer: 'アイコン一覧',
+      jumpToGuide: 'ガイドを切り替え',
+      rawMd: '原文 .md',
+      copyMd: 'MD をコピー',
+      previous: '前へ',
+      next: '次へ',
+      onThisPage: '目次',
+      sectionLabel: {
+        Integrations: 'プラットフォーム連携',
+        Reference: 'リファレンス',
+      },
+      overview: {
+        introHtml:
+          '<strong>Pixel Me Icon</strong> は、Web・iOS・Android 向けにコンパイルされたモノクロアイコンセットです。すべてのアイコンは 16×16 キャンバスと 14×14 セーフエリア（四辺に 1 単位の余白）で構成され、呼び出し元の UI カラーを継承します。',
+        hPlatforms: 'プラットフォーム対応表',
+        platformsLeadPrefix: '',
+        platformsLeadMid: 'から kebab-case のアイコン名を選び（単一ソース: ',
+        platformsLeadSuffix: '）、以下の命名規則に従って利用してください：',
+        thPlatform: 'プラットフォーム',
+        thGuide: 'ガイド',
+        rowWebRuntime: 'Web（ランタイム）',
+        rowWebCss: 'Web（CSS マスク）',
+        rowIos: 'iOS / Apple',
+        rowAndroid: 'Android',
+        hStyles: 'Pixel と Smooth の使い分け',
+        pixelDescHtml:
+          '<strong>Pixel</strong> は整数グリッドに厳密に配置されており、<code>16</code>・<code>32</code>・<code>48</code> px で最もくっきり表示されます。',
+        smoothDescHtml:
+          '<strong>Smooth</strong> は共通ジオメトリ（例: <code>clock</code> と <code>globe</code> の 14×14 リング）を保ちつつ丸みのあるストロークを採用しており、<code>20</code>・<code>24</code> px のような中間サイズに適しています。',
+        hBuild: 'ソースからビルドする',
+        buildLeadHtml:
+          'Node.js 20 以降が必要です。コアのビルドツールは開発依存のみで、<code>npm ci</code> 実行後はオフラインで動作します。',
+        hLlms: 'AI / LLM エンドポイント',
+        llmsLead:
+          'AI コーディングツールが正確なアイコン名と使い方だけを参照できるよう、リポジトリのソースから直接プレーンテキストを配信しています：',
+        llmsBullet1: 'llmstxt.org 準拠のインデックス、命名規則、カテゴリ別全アイコン一覧。',
+        llmsBullet2: (icons) =>
+          `日本語版ガイド全文と全 ${icons} アイコンのクロスプラットフォーム対照表を 1 ファイルに収録。`,
+        llmsBullet3Prefix: '各ガイドの純粋な Markdown 原文（例: ',
+        llmsBullet3Mid: '',
+        llmsBullet3Or: '、',
+        llmsBullet3Suffix: '）。',
+        llmsBullet4: '機械可読な Iconify JSON コレクション。',
+      },
+    },
+    icons: {
+      title: 'アイコン一覧',
+      description: (icons) =>
+        `全 ${icons} 個の Pixel / Smooth モノクロアイコンを検索・比較し、Web・iOS・Android 向けスニペットをコピーできます。`,
+      subtitle: (icons, categories) =>
+        `全 ${icons} アイコン（${categories} カテゴリ）を検索できます。タイルをクリックすると 16×16 グリッドの確認と Iconify・Tailwind・SwiftUI・Android・SVG のコピーが可能です。`,
+      searchPlaceholder: '名前やカテゴリで検索（/ でフォーカス）',
+      compare: '比較',
+      all: 'すべて',
+      emptyText: '条件に一致するアイコンがありません。',
+      resetFilters: 'フィルタをリセット',
+      closeInspector: 'インスペクターを閉じる',
+      gridToggle: '16×16 グリッドとセーフエリアを表示',
+      snippets: 'スニペット',
+      copySvg: 'SVG をコピー',
+      downloadSvg: '.svg をダウンロード',
+      catalogNameLabel: 'アイコン名',
+      copyLabel: 'コピー',
+    },
+  },
+};
+
+export function getUi(locale: Locale): UiText {
+  return UI_TEXT[locale];
+}

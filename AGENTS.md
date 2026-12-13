@@ -23,7 +23,7 @@ Use OpenPencil for every icon addition, modification, removal or visual rule cha
 
 ## Sources and generated files
 
-- `src/icons/*.json` is the only source of icon geometry. Each file defines `pixels` and `smooth`. For additions, removals or renames, update `orderedNames`, `docs/catalog.md`, counts and migration notes as needed. **Never run `tools/legacy/seed-icons.mjs` in this checkout.** It clears a working-directory-relative `icons/` folder and writes an obsolete set.
+- `src/icons/*.json` is the single source of icon geometry and `group` categories. Each file defines `group`, `pixels` and `smooth`. For additions, removals or renames, update `orderedNames`, counts and migration notes as needed. **Never run `tools/legacy/seed-icons.mjs` in this checkout.** It clears a working-directory-relative `icons/` folder and writes an obsolete set.
 - `tools/core/validate.mjs` checks names, uniqueness, monochrome grids and safe areas. `tools/core/contour.mjs` traces orthogonal boundaries, cancels shared edges and encodes compact Swift contours. `tools/core/smooth.mjs` compiles rounded vector paths.
 - `tools/build.mjs` rebuilds `dist/`, generates the Swift glyph enum and invokes the preview generator. Run `npm ci` before building or testing. The locked development tools are not runtime dependencies of consumers.
 - `dist/iconify/{pixel,smooth}.json` are the only Web collections. `tools/tailwind.cjs` registers both with `@iconify/tailwind`. Keep framework-specific adapters out of the public exports.

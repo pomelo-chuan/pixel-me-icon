@@ -1,0 +1,114 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { getDocsList, renderCodeSnippet } from '../../lib/docs';
+import { DEFAULT_LOCALE, getUi, localePath, withBase, type Locale } from '../../lib/i18n';
+import { PROJECT_META } from '../../lib/icons';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const ui = getUi(locale);
+const ov = ui.docs.overview;
+const docsList = getDocsList(locale);
+const firstDoc = docsList[0];
+
+const buildSnippet = await renderCodeSnippet(
+`npm ci                 # Install locked build tools
+npm run validate       # Check names, source data and both styles
+npm run build          # Generate collections, drawables, Swift data and preview
+npm run verify         # Validate, build and run Node + Swift tests
+npm pack               # Create a local Web package tarball`,
+  'sh',
+);
+
+const headings = [
+  { depth: 2, slug: 'platforms', text: ov.hPlatforms },
+  { depth: 2, slug: 'styles', text: ov.hStyles },
+  { depth: 2, slug: 'build', text: ov.hBuild },
+  { depth: 2, slug: 'llms', text: ov.hLlms },
+];
+
+const llmPrefix = locale === 'en' ? '' : `/${locale}`;
+---
+
+<DocsLayout
+  title={ui.docs.overviewTitle}
+  description={ui.docs.overviewDesc(PROJECT_META.iconCount, PROJECT_META.categoryCount)}
+  currentSlug="overview"
+  locale={locale}
+  headings={headings}
+  next={firstDoc ? { href: localePath(locale, `docs/${firstDoc.slug}`), label: firstDoc.shortTitle } : null}
+>
+  <p set:html={ov.introHtml} />
+
+  <h2 id="platforms">{ov.hPlatforms}</h2>
+  <p>
+    {ov.platformsLeadPrefix}<a href={localePath(locale, 'icons')}>{ui.docs.iconExplorer}</a>{ov.platformsLeadMid}<code>src/icons/*.json</code>{ov.platformsLeadSuffix}
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>{ov.thPlatform}</th>
+        <th>{ov.thGuide}</th>
+        <th>Pixel</th>
+        <th>Smooth</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>{ov.rowWebRuntime}</td>
+        <td><a href={localePath(locale, 'docs/iconify')}>Iconify</a></td>
+        <td><code>pixel-me-icon:home</code></td>
+        <td><code>pixel-me-icon-smooth:home</code></td>
+      </tr>
+      <tr>
+        <td>{ov.rowWebCss}</td>
+        <td><a href={localePath(locale, 'docs/tailwind')}>Iconify + Tailwind CSS</a></td>
+        <td><code>icon-[pixel-me-icon--home]</code></td>
+        <td><code>icon-[pixel-me-icon-smooth--home]</code></td>
+      </tr>
+      <tr>
+        <td>{ov.rowIos}</td>
+        <td><a href={localePath(locale, 'docs/ios')}>SwiftUI &amp; UIKit</a></td>
+        <td><code>PixelMeIcon(.home)</code></td>
+        <td><code>PixelMeIcon(.home, style: .smooth)</code></td>
+      </tr>
+      <tr>
+        <td>{ov.rowAndroid}</td>
+        <td><a href={localePath(locale, 'docs/android')}>VectorDrawable</a></td>
+        <td><code>R.drawable.pixel_me_icon_home</code></td>
+        <td><code>R.drawable.pixel_me_icon_smooth_home</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 id="styles">{ov.hStyles}</h2>
+  <ul>
+    <li set:html={ov.pixelDescHtml} />
+    <li set:html={ov.smoothDescHtml} />
+  </ul>
+
+  <h2 id="build">{ov.hBuild}</h2>
+  <p set:html={ov.buildLeadHtml} />
+  <Fragment set:html={buildSnippet} />
+
+  <h2 id="llms">{ov.hLlms}</h2>
+  <p>{ov.llmsLead}</p>
+  <ul>
+    <li>
+      <a href={localePath(locale, 'llms.txt')}><code>{llmPrefix}/llms.txt</code></a> — {ov.llmsBullet1}
+    </li>
+    <li>
+      <a href={localePath(locale, 'llms-full.txt')}><code>{llmPrefix}/llms-full.txt</code></a> — {ov.llmsBullet2(PROJECT_META.iconCount)}
+    </li>
+    <li>
+      <code>{llmPrefix}/docs/&lt;slug&gt;.md</code> — {ov.llmsBullet3Prefix}<a href={localePath(locale, 'docs/iconify.md')}><code>{llmPrefix}/docs/iconify.md</code></a>{ov.llmsBullet3Or}<a href={localePath(locale, 'docs/ios.md')}><code>{llmPrefix}/docs/ios.md</code></a>{ov.llmsBullet3Suffix}
+    </li>
+    <li>
+      <a href={withBase('iconify/pixel.json')}><code>/iconify/pixel.json</code></a> &amp; <a href={withBase('iconify/smooth.json')}><code>/iconify/smooth.json</code></a> — {ov.llmsBullet4}
+    </li>
+  </ul>
+</DocsLayout>
