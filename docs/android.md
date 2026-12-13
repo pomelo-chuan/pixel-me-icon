@@ -6,11 +6,11 @@ The repository ships 332 tintable XML drawables in `dist/android/res/drawable/`.
 
 Use a repository checkout. If the generated directory is missing, run `npm ci` followed by `npm run build` in the checkout with Node.js 20 or later. The Android distribution consists of resource files. No Maven dependency or AAR is required.
 
-Choose **one** of these approaches. The examples assume the Pixel Icon checkout and your Android project are siblings.
+Choose **one** of these approaches. The examples assume the Pixel Me Icon checkout and your Android project are siblings.
 
 ### Build an Android library
 
-The optional Gradle project uses the generated resources directly. Use JDK 17, Gradle 8.10.2, Android SDK Platform 35 and Build Tools 35.0.0. Set `ANDROID_HOME` to the SDK root and run these commands from the Pixel Icon checkout.
+The optional Gradle project uses the generated resources directly. Use JDK 17, Gradle 8.10.2, Android SDK Platform 35 and Build Tools 35.0.0. Set `ANDROID_HOME` to the SDK root and run these commands from the Pixel Me Icon checkout.
 
 ```sh
 npm ci
@@ -24,18 +24,18 @@ The resource test compiles and links every drawable with AAPT2 and checks the re
 Gradle builds the release AAR under `tools/android/build/outputs/aar/` and writes the Maven repository to `tools/android/build/repository/`. This task only writes local files. To use that repository, add it inside the consuming project's `dependencyResolutionManagement.repositories` block in `settings.gradle.kts`.
 
 ```kotlin
-maven { url = uri("../pixel-icon/tools/android/build/repository") }
+maven { url = uri("../pixel-me-icon/tools/android/build/repository") }
 ```
 
 Add the dependency in the app module and match the checkout's `package.json` version.
 
 ```kotlin
 dependencies {
-    implementation("io.github.pomelochuan:pixel-icon:1.1.0")
+    implementation("io.github.pomelochuan:pixel-me-icon:1.1.0")
 }
 ```
 
-The library namespace is `io.github.pomelochuan.pixelicon`. Use `import io.github.pomelochuan.pixelicon.R as PixelIconR` and `PixelIconR.drawable.pi_pixel_home` in Kotlin when using non-transitive resource classes. Layout XML still uses `@drawable/pi_pixel_home`.
+The library namespace is `io.github.pomelochuan.pixelmeicon`. Use `import io.github.pomelochuan.pixelmeicon.R as PixelMeIconR` and `PixelMeIconR.drawable.pixel_me_icon_home` in Kotlin when using non-transitive resource classes. Layout XML still uses `@drawable/pixel_me_icon_home`.
 
 ### Copy selected drawables
 
@@ -43,11 +43,11 @@ Run these commands from the Android project root to include both examples below.
 
 ```sh
 mkdir -p app/src/main/res/drawable
-cp ../pixel-icon/dist/android/res/drawable/pi_pixel_home.xml app/src/main/res/drawable/
-cp ../pixel-icon/dist/android/res/drawable/pi_smooth_home.xml app/src/main/res/drawable/
+cp ../pixel-me-icon/dist/android/res/drawable/pixel_me_icon_home.xml app/src/main/res/drawable/
+cp ../pixel-me-icon/dist/android/res/drawable/pixel_me_icon_smooth_home.xml app/src/main/res/drawable/
 ```
 
-Repeat the copy when upgrading. To include all icons, copy the `pi_*.xml` files from the same directory.
+Repeat the copy when upgrading. To include all icons, copy the `pixel_me_icon_*.xml` files from the same directory.
 
 ### Link the full resource directory
 
@@ -55,7 +55,7 @@ Add the resource root in the app module's `build.gradle.kts`, then sync Gradle. 
 
 ```kotlin
 android {
-    sourceSets["main"].res.srcDir(rootProject.file("../pixel-icon/dist/android/res"))
+    sourceSets["main"].res.srcDir(rootProject.file("../pixel-me-icon/dist/android/res"))
 }
 ```
 
@@ -75,7 +75,7 @@ Use the generated drawable directly in a layout.
 <ImageView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="32dp"
     android:layout_height="32dp"
-    android:src="@drawable/pi_pixel_home"
+    android:src="@drawable/pixel_me_icon_home"
     android:tint="?android:attr/textColorPrimary"
     android:contentDescription="@string/home" />
 ```
@@ -99,7 +99,7 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun HomeIcon() {
     Icon(
-        painter = painterResource(R.drawable.pi_smooth_home),
+        painter = painterResource(R.drawable.pixel_me_icon_smooth_home),
         contentDescription = stringResource(R.string.home),
         modifier = Modifier.size(16.dp),
         tint = MaterialTheme.colorScheme.primary,
@@ -111,4 +111,4 @@ Use `contentDescription = null` for decorative icons. Apply tint through the vie
 
 ## Resource names
 
-Start with a [catalog name](catalog.md), replace hyphens with underscores and prepend `pi_pixel_` or `pi_smooth_`. For example, `chevron-down` becomes `R.drawable.pi_pixel_chevron_down` or `R.drawable.pi_smooth_chevron_down`. If an ID is missing, check the selected files or resource root and rebuild the app.
+Start with a [catalog name](catalog.md), replace hyphens with underscores and prepend `pixel_me_icon_` or `pixel_me_icon_smooth_`. For example, `chevron-down` becomes `R.drawable.pixel_me_icon_chevron_down` or `R.drawable.pixel_me_icon_smooth_chevron_down`. If an ID is missing, check the selected files or resource root and rebuild the app.

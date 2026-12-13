@@ -1,9 +1,9 @@
 {
-  "prefix": "pixel-icon",
+  "prefix": "pixel-me-icon",
   "info": {
-    "name": "Pixel Icon",
+    "name": "Pixel Me Icon",
     "author": {
-      "name": "Pixel Icon contributors"
+      "name": "Pixel Me Icon contributors"
     },
     "license": {
       "title": "MIT",

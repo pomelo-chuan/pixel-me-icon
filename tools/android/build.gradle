@@ -9,7 +9,7 @@ group = 'io.github.pomelochuan'
 version = new JsonSlurper().parse(file('../../package.json')).version
 
 android {
-    namespace 'io.github.pomelochuan.pixelicon'
+    namespace 'io.github.pomelochuan.pixelmeicon'
     compileSdk 35
     defaultConfig {
         minSdk 21

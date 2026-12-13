@@ -4,12 +4,12 @@ Use a local Iconify collection when your application chooses icons by name at ru
 
 | Style | Package import | Iconify name |
 | --- | --- | --- |
-| Pixel | `pixel-icon/iconify/pixel.json` | `pixel-icon:chevron-down` |
-| Smooth | `pixel-icon/iconify/smooth.json` | `pixel-icon-smooth:chevron-down` |
+| Pixel | `pixel-me-icon/iconify/pixel.json` | `pixel-me-icon:chevron-down` |
+| Smooth | `pixel-me-icon/iconify/smooth.json` | `pixel-me-icon-smooth:chevron-down` |
 
 ## Install the local package
 
-From the Pixel Icon checkout, build and pack the current source with Node.js 20 or later.
+From the Pixel Me Icon checkout, build and pack the current source with Node.js 20 or later.
 
 ```sh
 npm ci
@@ -20,7 +20,7 @@ npm pack
 In your Web project, install the tarball printed by `npm pack` and Iconify's official element. Adjust the path and filename to match your checkout.
 
 ```sh
-npm install ../pixel-icon/pixel-icon-1.1.0.tgz iconify-icon@^3
+npm install ../pixel-me-icon/pixel-me-icon-1.1.0.tgz iconify-icon@^3
 ```
 
 ## Register the collections
@@ -29,8 +29,8 @@ In a browser entry point with bundler support for JSON imports, register each st
 
 ```js
 import { addCollection } from 'iconify-icon'
-import pixel from 'pixel-icon/iconify/pixel.json'
-import smooth from 'pixel-icon/iconify/smooth.json'
+import pixel from 'pixel-me-icon/iconify/pixel.json'
+import smooth from 'pixel-me-icon/iconify/smooth.json'
 
 addCollection(pixel)
 addCollection(smooth)
@@ -40,11 +40,11 @@ Use the full `prefix:name` in the `icon` attribute. The collections are local, s
 
 ```html
 <button type="button" aria-label="Home">
-  <iconify-icon icon="pixel-icon:home" width="32" aria-hidden="true"></iconify-icon>
+  <iconify-icon icon="pixel-me-icon:home" width="32" aria-hidden="true"></iconify-icon>
 </button>
 <button type="button">
   More
-  <iconify-icon icon="pixel-icon-smooth:chevron-down" width="16" aria-hidden="true"></iconify-icon>
+  <iconify-icon icon="pixel-me-icon-smooth:chevron-down" width="16" aria-hidden="true"></iconify-icon>
 </button>
 ```
 
@@ -69,7 +69,7 @@ import { writeFileSync } from 'node:fs'
 import { getIcons } from '@iconify/utils'
 
 const require = createRequire(import.meta.url)
-const pixel = require('pixel-icon/iconify/pixel.json')
+const pixel = require('pixel-me-icon/iconify/pixel.json')
 const selected = getIcons(pixel, ['home', 'clock', 'settings'], true)
 if (selected.not_found?.length) throw new Error(selected.not_found.join(', '))
 writeFileSync('selected-pixel.json', JSON.stringify(selected))
@@ -88,10 +88,10 @@ You can also serve Iconify from your own site without a bundler. Copy `node_modu
 <script type="module">
   import { addCollection } from './assets/iconify-icon.mjs'
   const response = await fetch('./assets/pixel.json')
-  if (!response.ok) throw new Error('Could not load Pixel Icon')
+  if (!response.ok) throw new Error('Could not load Pixel Me Icon')
   addCollection(await response.json())
-  document.querySelector('#home-icon').setAttribute('icon', 'pixel-icon:home')
+  document.querySelector('#home-icon').setAttribute('icon', 'pixel-me-icon:home')
 </script>
 ```
 
-If an icon is missing, check the [catalog spelling](catalog.md), confirm the prefix matches the file, and check `getIcon('pixel-icon:home')` from `iconify-icon` after registration. A `null` result means the current registry has no such icon.
+If an icon is missing, check the [catalog spelling](catalog.md), confirm the prefix matches the file, and check `getIcon('pixel-me-icon:home')` from `iconify-icon` after registration. A `null` result means the current registry has no such icon.

@@ -10,7 +10,7 @@ export function subset(style, names) {
   if (!['pixel', 'smooth'].includes(style) || !names.length) {
     throw new Error('Usage: npm run --silent subset -- <pixel|smooth> <name> [name...]');
   }
-  const collection = require(`pixel-icon/iconify/${style}.json`);
+  const collection = require(`pixel-me-icon/iconify/${style}.json`);
   const unique = [...new Set(names)].sort();
   const missing = unique.filter(name => !Object.hasOwn(collection.icons, name));
   if (missing.length) throw new Error(`Unknown icons: ${missing.join(', ')}`);

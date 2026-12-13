@@ -1,5 +1,5 @@
 {
-  "name": "pixel-icon",
+  "name": "pixel-me-icon",
   "version": "1.1.0",
   "description": "Monochrome 16×16 icons for Iconify, Tailwind CSS, iOS and Android in Pixel and Smooth styles.",
   "type": "module",
@@ -24,7 +24,7 @@
     "design": "node tools/design/generate.mjs",
     "test": "node --test tools/tests/icons.mjs",
     "test:web": "node tools/tests/web.mjs",
-    "test:ios": "xcodebuild -scheme PixelIcon -destination \"generic/platform=iOS Simulator\" build",
+    "test:ios": "xcodebuild -scheme PixelMeIcon -destination \"generic/platform=iOS Simulator\" build",
     "test:android": "node tools/tests/android.mjs",
     "verify": "npm run build && npm test && swift test"
   },

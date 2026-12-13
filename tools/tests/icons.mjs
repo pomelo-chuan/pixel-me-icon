@@ -93,12 +93,12 @@ test('all smooth icons compile into valid SVG paths and Int16 op streams within 
 });
 
 test('Iconify package exports match both source variants and the source categories', () => {
-  const pixel = require('pixel-icon/iconify/pixel.json');
-  const smooth = require('pixel-icon/iconify/smooth.json');
+  const pixel = require('pixel-me-icon/iconify/pixel.json');
+  const smooth = require('pixel-me-icon/iconify/smooth.json');
   const names = icons.map(icon => icon.name).sort();
 
-  assert.equal(pixel.prefix, 'pixel-icon');
-  assert.equal(smooth.prefix, 'pixel-icon-smooth');
+  assert.equal(pixel.prefix, 'pixel-me-icon');
+  assert.equal(smooth.prefix, 'pixel-me-icon-smooth');
   for (const collection of [pixel, smooth]) {
     validateIconSet(structuredClone(collection));
     assert.equal(collection.info.palette, false);
@@ -131,13 +131,14 @@ test('Android drawables preserve pixel contours, smooth strokes and filled accen
   const dir = 'dist/android/res/drawable';
   const files = readdirSync(dir);
   assert.equal(files.length, 2 * icons.length);
-  for (const file of files) assert.match(file, /^pi_(pixel|smooth)_[a-z0-9_]+\.xml$/);
+  for (const file of files) assert.match(file, /^pixel_me_icon_(smooth_)?[a-z0-9_]+\.xml$/);
   for (const icon of icons) {
     const id = icon.name.replaceAll('-', '_');
     const { strokePath, strokeWidth, fillPath } = icon.smoothCompiled;
     const pixelPath = loopsToSvgPath(pixelsToLoops(icon.pixels));
     for (const style of ['pixel', 'smooth']) {
-      const xml = readFileSync(`${dir}/pi_${style}_${id}.xml`, 'utf8');
+      const prefix = style === 'pixel' ? 'pixel_me_icon' : 'pixel_me_icon_smooth';
+      const xml = readFileSync(`${dir}/${prefix}_${id}.xml`, 'utf8');
       assert.match(xml, /<vector xmlns:android="http:\/\/schemas.android.com\/apk\/res\/android"/);
       assert.ok(xml.includes('android:width="16dp" android:height="16dp"'));
       assert.ok(xml.includes('android:viewportWidth="16" android:viewportHeight="16"'));
@@ -155,8 +156,8 @@ test('Android drawables preserve pixel contours, smooth strokes and filled accen
 test('the Web package exposes only Iconify collections and their Tailwind plugin', () => {
   const pkg = require('../../package.json');
   assert.deepEqual(Object.keys(pkg.exports).sort(), ['./iconify/pixel.json', './iconify/smooth.json', './tailwind']);
-  assert.ok(require.resolve('pixel-icon/tailwind').endsWith('tailwind.cjs'));
-  assert.throws(() => require.resolve('pixel-icon'), { code: 'ERR_PACKAGE_PATH_NOT_EXPORTED' });
+  assert.ok(require.resolve('pixel-me-icon/tailwind').endsWith('tailwind.cjs'));
+  assert.throws(() => require.resolve('pixel-me-icon'), { code: 'ERR_PACKAGE_PATH_NOT_EXPORTED' });
   for (const path of ['dist/web', 'dist/svg', 'dist/svg-smooth', 'dist/sprite', 'preview/pixel-icon.min.js']) {
     assert.ok(!existsSync(path), `Obsolete output ${path}`);
   }
@@ -164,13 +165,13 @@ test('the Web package exposes only Iconify collections and their Tailwind plugin
 
 test('preview, design metadata and Swift glyphs match the catalog', () => {
   const meta = JSON.parse(readFileSync('dist/meta/icons.json', 'utf8'));
-  const swift = readFileSync('src/swift/Generated/PixelIconGlyph.swift', 'utf8');
+  const swift = readFileSync('src/swift/Generated/PixelMeIconGlyph.swift', 'utf8');
   const preview = readFileSync('preview/index.html', 'utf8');
   assert.equal(meta.version, require('../../package.json').version);
   assert.equal(meta.count, icons.length);
   assert.deepEqual(meta.variants, ['pixel', 'smooth']);
   assert.ok(preview.includes('<html lang="en">'));
-  assert.doesNotMatch(preview, /<pixel-icon|window\.PixelIcon|<script src=|\p{Script=Han}/u);
+  assert.doesNotMatch(preview, /<pixel-(?:me-)?icon|window\.Pixel(?:Me)?Icon|<script src=|\p{Script=Han}/u);
   for (const { name, camelName, pixels, smoothCompiled } of icons) {
     assert.equal(meta.icons[name].path, loopsToSvgPath(pixelsToLoops(pixels)));
     assert.equal(meta.icons[name].smooth.strokePath, smoothCompiled.strokePath);
@@ -181,7 +182,7 @@ test('preview, design metadata and Swift glyphs match the catalog', () => {
 
 test('Iconify subsets retain dimensions, style and selected bodies only', () => {
   for (const style of ['pixel', 'smooth']) {
-    const source = require(`pixel-icon/iconify/${style}.json`);
+    const source = require(`pixel-me-icon/iconify/${style}.json`);
     const result = subset(style, ['home', 'clock', 'home']);
     assert.deepEqual(Object.keys(result.icons), ['clock', 'home']);
     assert.equal(result.prefix, source.prefix);
@@ -220,7 +221,7 @@ test('curve extents include extrema between sample points and full rounded strok
 });
 
 test('invalid source data fails before writing platform files', t => {
-  const dir = mkdtempSync(join(tmpdir(), 'pixel-icon-validation-'));
+  const dir = mkdtempSync(join(tmpdir(), 'pixel-me-icon-validation-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const home = require('../../src/icons/home.json');
   const reject = (changes, message) => {

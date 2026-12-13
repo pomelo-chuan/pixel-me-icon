@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Visual style variant for ``PixelIcon`` and ``PixelIconShape``.
-public enum PixelIconStyle: String, CaseIterable, Hashable, Sendable {
+/// Visual style variant for ``PixelMeIcon`` and ``PixelMeIconShape``.
+public enum PixelMeIconStyle: String, CaseIterable, Hashable, Sendable {
     /// Crisp 16×16 integer pixel art (non-antialiased, physical pixel snapped by default).
     case pixel
     /// Modern rounded vector style in the same 16×16 / 14×14 safe area (antialiased 1.5pt round stroke).
@@ -11,12 +11,12 @@ public enum PixelIconStyle: String, CaseIterable, Hashable, Sendable {
 /// A resolution-independent 16×16 monochrome icon `Shape` supporting both `.pixel` and `.smooth` styles.
 ///
 /// The icon is scaled uniformly to fit the largest centered square inside `rect`.
-/// Use directly with `.fill(...)`, `.foregroundStyle(...)`, gradients, or via the higher-level ``PixelIcon`` view.
-public struct PixelIconShape: Shape {
-    public let glyph: PixelIconGlyph
-    public let style: PixelIconStyle
+/// Use directly with `.fill(...)`, `.foregroundStyle(...)`, gradients, or via the higher-level ``PixelMeIcon`` view.
+public struct PixelMeIconShape: Shape {
+    public let glyph: PixelMeIconGlyph
+    public let style: PixelMeIconStyle
 
-    public init(_ glyph: PixelIconGlyph, style: PixelIconStyle = .pixel) {
+    public init(_ glyph: PixelMeIconGlyph, style: PixelMeIconStyle = .pixel) {
         self.glyph = glyph
         self.style = style
     }
@@ -25,7 +25,7 @@ public struct PixelIconShape: Shape {
         let side = min(rect.width, rect.height)
         guard side > 0 else { return Path() }
 
-        let unit = side / CGFloat(PixelIconGlyph.gridSize)
+        let unit = side / CGFloat(PixelMeIconGlyph.gridSize)
         let originX = rect.midX - side / 2
         let originY = rect.midY - side / 2
 
@@ -48,7 +48,7 @@ public struct PixelIconShape: Shape {
     }
 
     /// Build a raw `Path` in the native 16×16 coordinate space (unit = 1.0, origin = 0,0).
-    public static func unitPath(for glyph: PixelIconGlyph, style: PixelIconStyle = .pixel) -> Path {
+    public static func unitPath(for glyph: PixelMeIconGlyph, style: PixelMeIconStyle = .pixel) -> Path {
         switch style {
         case .pixel:
             return buildPixelPath(encoded: glyph.encodedContours, originX: 0, originY: 0, unit: 1)
@@ -58,7 +58,7 @@ public struct PixelIconShape: Shape {
     }
 
     /// Build separate stroke and fill `Path`s for the smooth variant in the native 16×16 coordinate space.
-    public static func smoothUnitPaths(for glyph: PixelIconGlyph) -> (stroke: Path, fill: Path, strokeWidth: CGFloat) {
+    public static func smoothUnitPaths(for glyph: PixelMeIconGlyph) -> (stroke: Path, fill: Path, strokeWidth: CGFloat) {
         let stroke = buildSmoothPath(encoded: glyph.encodedSmoothStrokeOps, originX: 0, originY: 0, unit: 1)
         let fill = buildSmoothPath(encoded: glyph.encodedSmoothFillOps, originX: 0, originY: 0, unit: 1)
         return (stroke, fill, glyph.smoothStrokeWidth)
@@ -154,7 +154,7 @@ public struct PixelIconShape: Shape {
     }
 
     internal static func buildCombinedSmoothPath(
-        for glyph: PixelIconGlyph,
+        for glyph: PixelMeIconGlyph,
         originX: CGFloat,
         originY: CGFloat,
         unit: CGFloat
@@ -202,10 +202,10 @@ public struct PixelIconShape: Shape {
 /// A 16×16 monochrome icon view for SwiftUI supporting both crisp `.pixel` and rounded `.smooth` styles.
 ///
 /// Automatically inherits `.foregroundStyle(...)`, `.tint(...)`, and Dynamic Light/Dark colors.
-public struct PixelIcon: View {
-    public let glyph: PixelIconGlyph
+public struct PixelMeIcon: View {
+    public let glyph: PixelMeIconGlyph
     public let size: CGFloat?
-    public let style: PixelIconStyle
+    public let style: PixelMeIconStyle
     public let pixelSnapped: Bool
 
     @Environment(\.displayScale) private var displayScale
@@ -217,9 +217,9 @@ public struct PixelIcon: View {
     ///   - style: Visual style variant: `.pixel` (default) or `.smooth`.
     ///   - pixelSnapped: Snaps unit scale to integer physical pixels in `.pixel` style (default `true`).
     public init(
-        _ glyph: PixelIconGlyph,
+        _ glyph: PixelMeIconGlyph,
         size: CGFloat? = nil,
-        style: PixelIconStyle = .pixel,
+        style: PixelMeIconStyle = .pixel,
         pixelSnapped: Bool = true
     ) {
         self.glyph = glyph
@@ -239,7 +239,7 @@ public struct PixelIcon: View {
             let available = min(canvasSize.width, canvasSize.height)
             guard available > 0 else { return }
 
-            let grid = CGFloat(PixelIconGlyph.gridSize)
+            let grid = CGFloat(PixelMeIconGlyph.gridSize)
 
             switch style {
             case .pixel:
@@ -258,7 +258,7 @@ public struct PixelIcon: View {
                 let originX = pixelSnapped ? (round(rawX * scale) / scale) : rawX
                 let originY = pixelSnapped ? (round(rawY * scale) / scale) : rawY
 
-                let path = PixelIconShape.buildPixelPath(
+                let path = PixelMeIconShape.buildPixelPath(
                     encoded: glyph.encodedContours,
                     originX: originX,
                     originY: originY,
@@ -272,7 +272,7 @@ public struct PixelIcon: View {
                 let originX = (canvasSize.width - drawSide) / 2
                 let originY = (canvasSize.height - drawSide) / 2
 
-                let strokePath = PixelIconShape.buildSmoothPath(
+                let strokePath = PixelMeIconShape.buildSmoothPath(
                     encoded: glyph.encodedSmoothStrokeOps,
                     originX: originX,
                     originY: originY,
@@ -290,7 +290,7 @@ public struct PixelIcon: View {
                     )
                 }
 
-                let fillPath = PixelIconShape.buildSmoothPath(
+                let fillPath = PixelMeIconShape.buildSmoothPath(
                     encoded: glyph.encodedSmoothFillOps,
                     originX: originX,
                     originY: originY,

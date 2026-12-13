@@ -29,7 +29,7 @@ for (const [name, xml] of androidDrawables(compiled)) {
   files.set(join('dist/android/res/drawable', name), xml);
 }
 files.set('dist/meta/icons.json', json(designMetadata(compiled, version)));
-files.set('src/swift/Generated/PixelIconGlyph.swift', swiftGlyphs(compiled));
+files.set('src/swift/Generated/PixelMeIconGlyph.swift', swiftGlyphs(compiled));
 
 // Preserve timestamps for unchanged resources and Swift incremental builds.
 let changed = 0;
@@ -48,7 +48,7 @@ for (const [file, content] of files) {
 const drawables = 'dist/android/res/drawable';
 for (const name of readdirSync(drawables)) {
   const file = join(drawables, name);
-  if (/^pi_(pixel|smooth)_.*\.xml$/.test(name) && !files.has(file)) rmSync(file);
+  if (/^(?:pi_(?:pixel|smooth)|pixel_me_icon(?:_smooth)?)_.*\.xml$/.test(name) && !files.has(file)) rmSync(file);
 }
 for (const legacy of ['web', 'svg', 'svg-smooth', 'sprite']) {
   rmSync(join('dist', legacy), { recursive: true, force: true });

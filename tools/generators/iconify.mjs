@@ -22,8 +22,8 @@ export function iconifyCollections(compiled) {
     const data = {
       prefix,
       info: {
-        name: variant === 'pixel' ? 'Pixel Icon' : 'Pixel Icon Smooth',
-        author: { name: 'Pixel Icon contributors' },
+        name: variant === 'pixel' ? 'Pixel Me Icon' : 'Pixel Me Icon Smooth',
+        author: { name: 'Pixel Me Icon contributors' },
         license: { title: 'MIT', spdx: 'MIT' },
         total: compiled.length,
         height: 16,
@@ -38,8 +38,8 @@ export function iconifyCollections(compiled) {
   }
 
   return {
-    pixel: collection('pixel', 'pixel-icon', icon =>
+    pixel: collection('pixel', 'pixel-me-icon', icon =>
       `<path fill="currentColor" fill-rule="evenodd" shape-rendering="crispEdges" d="${icon.path}"/>`),
-    smooth: collection('smooth', 'pixel-icon-smooth', icon => buildSmoothInnerMarkup(icon.smoothCompiled)),
+    smooth: collection('smooth', 'pixel-me-icon-smooth', icon => buildSmoothInnerMarkup(icon.smoothCompiled)),
   };
 }

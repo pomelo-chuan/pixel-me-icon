@@ -1,41 +1,41 @@
 import XCTest
 import SwiftUI
-@testable import PixelIcon
+@testable import PixelMeIcon
 
-final class PixelIconTests: XCTestCase {
+final class PixelMeIconTests: XCTestCase {
     func testAllGlyphsCountAndRawValues() {
-        XCTAssertEqual(PixelIconGlyph.allCases.count, 166)
-        XCTAssertEqual(PixelIconGlyph(rawValue: "close-circle"), .closeCircle)
-        XCTAssertEqual(PixelIconGlyph(rawValue: "repeat-all"), .repeatAll)
-        XCTAssertEqual(PixelIconGlyph(rawValue: "radio-checked"), .radioChecked)
-        XCTAssertEqual(PixelIconGlyph(rawValue: "trending-up"), .trendingUp)
-        XCTAssertEqual(PixelIconGlyph(rawValue: "backspace"), .backspace)
-        XCTAssertEqual(PixelIconGlyph(rawValue: "caret-up"), .caretUp)
-        XCTAssertEqual(PixelIconGlyph(rawValue: "caret-down"), .caretDown)
-        XCTAssertEqual(PixelIconGlyph(rawValue: "swap"), .swap)
-        XCTAssertEqual(PixelIconGlyph(rawValue: "chart-line"), .chartLine)
-        XCTAssertEqual(PixelIconGlyph(rawValue: "coins"), .coins)
-        XCTAssertEqual(PixelIconGlyph(rawValue: "percent"), .percent)
-        XCTAssertEqual(PixelIconGlyph(rawValue: "refresh"), .refresh)
-        XCTAssertEqual(PixelIconGlyph(rawValue: "search"), .search)
-        XCTAssertEqual(PixelIconGlyph(rawValue: "email"), .email)
-        XCTAssertEqual(PixelIconGlyph(rawValue: "mountain"), .mountain)
-        XCTAssertEqual(PixelIconGlyph(rawValue: "barometer"), .barometer)
-        XCTAssertEqual(PixelIconGlyph(rawValue: "ruler"), .ruler)
-        XCTAssertEqual(PixelIconGlyph(rawValue: "altitude"), .altitude)
-        XCTAssertEqual(PixelIconGlyph(rawValue: "arrow-up-right"), .arrowUpRight)
-        XCTAssertEqual(PixelIconGlyph(rawValue: "chevron-down"), .chevronDown)
-        XCTAssertEqual(PixelIconGlyph(rawValue: "hours-24"), .hours24)
-        XCTAssertEqual(PixelIconGlyph(rawValue: "date-format"), .dateFormat)
-        XCTAssertEqual(PixelIconGlyph(rawValue: "app-grid"), .appGrid)
-        XCTAssertEqual(PixelIconGlyph(rawValue: "settings"), .settings)
+        XCTAssertEqual(PixelMeIconGlyph.allCases.count, 166)
+        XCTAssertEqual(PixelMeIconGlyph(rawValue: "close-circle"), .closeCircle)
+        XCTAssertEqual(PixelMeIconGlyph(rawValue: "repeat-all"), .repeatAll)
+        XCTAssertEqual(PixelMeIconGlyph(rawValue: "radio-checked"), .radioChecked)
+        XCTAssertEqual(PixelMeIconGlyph(rawValue: "trending-up"), .trendingUp)
+        XCTAssertEqual(PixelMeIconGlyph(rawValue: "backspace"), .backspace)
+        XCTAssertEqual(PixelMeIconGlyph(rawValue: "caret-up"), .caretUp)
+        XCTAssertEqual(PixelMeIconGlyph(rawValue: "caret-down"), .caretDown)
+        XCTAssertEqual(PixelMeIconGlyph(rawValue: "swap"), .swap)
+        XCTAssertEqual(PixelMeIconGlyph(rawValue: "chart-line"), .chartLine)
+        XCTAssertEqual(PixelMeIconGlyph(rawValue: "coins"), .coins)
+        XCTAssertEqual(PixelMeIconGlyph(rawValue: "percent"), .percent)
+        XCTAssertEqual(PixelMeIconGlyph(rawValue: "refresh"), .refresh)
+        XCTAssertEqual(PixelMeIconGlyph(rawValue: "search"), .search)
+        XCTAssertEqual(PixelMeIconGlyph(rawValue: "email"), .email)
+        XCTAssertEqual(PixelMeIconGlyph(rawValue: "mountain"), .mountain)
+        XCTAssertEqual(PixelMeIconGlyph(rawValue: "barometer"), .barometer)
+        XCTAssertEqual(PixelMeIconGlyph(rawValue: "ruler"), .ruler)
+        XCTAssertEqual(PixelMeIconGlyph(rawValue: "altitude"), .altitude)
+        XCTAssertEqual(PixelMeIconGlyph(rawValue: "arrow-up-right"), .arrowUpRight)
+        XCTAssertEqual(PixelMeIconGlyph(rawValue: "chevron-down"), .chevronDown)
+        XCTAssertEqual(PixelMeIconGlyph(rawValue: "hours-24"), .hours24)
+        XCTAssertEqual(PixelMeIconGlyph(rawValue: "date-format"), .dateFormat)
+        XCTAssertEqual(PixelMeIconGlyph(rawValue: "app-grid"), .appGrid)
+        XCTAssertEqual(PixelMeIconGlyph(rawValue: "settings"), .settings)
     }
 
     func testEveryGlyphProducesValidNonEmptyPathWithinSafeArea() {
         let safeRect = CGRect(x: 1, y: 1, width: 14, height: 14)
 
-        for glyph in PixelIconGlyph.allCases {
-            let path = PixelIconShape.unitPath(for: glyph, style: .pixel)
+        for glyph in PixelMeIconGlyph.allCases {
+            let path = PixelMeIconShape.unitPath(for: glyph, style: .pixel)
             XCTAssertFalse(path.isEmpty, "Pixel glyph \(glyph.rawValue) produced empty path")
 
             let bounds = path.boundingRect
@@ -47,14 +47,14 @@ final class PixelIconTests: XCTestCase {
     }
 
     func testEveryGlyphProducesValidNonEmptySmoothPathWithinSafeArea() {
-        for glyph in PixelIconGlyph.allCases {
-            let parts = PixelIconShape.smoothUnitPaths(for: glyph)
+        for glyph in PixelMeIconGlyph.allCases {
+            let parts = PixelMeIconShape.smoothUnitPaths(for: glyph)
             XCTAssertFalse(
                 parts.stroke.isEmpty && parts.fill.isEmpty,
                 "Smooth glyph \(glyph.rawValue) produced empty stroke and fill paths"
             )
 
-            let combined = PixelIconShape.unitPath(for: glyph, style: .smooth)
+            let combined = PixelMeIconShape.unitPath(for: glyph, style: .smooth)
             XCTAssertFalse(combined.isEmpty, "Smooth combined path for \(glyph.rawValue) is empty")
 
             // Measure the stroked outline, allowing one fixed-point unit for
@@ -69,7 +69,7 @@ final class PixelIconTests: XCTestCase {
 
     func testShapeScalesAndCentersInRectangularContainer() {
         let rect = CGRect(x: 0, y: 0, width: 64, height: 32)
-        let path = PixelIconShape(.sun).path(in: rect)
+        let path = PixelMeIconShape(.sun).path(in: rect)
         let bounds = path.boundingRect
 
         // Effective square is 32x32 centered horizontally at x = 16..48, unit = 2
@@ -80,7 +80,7 @@ final class PixelIconTests: XCTestCase {
         XCTAssertEqual(bounds.height, 28, accuracy: 0.001)
 
         // Smooth shape also centers cleanly in the same 32x32 centered square (16..48)
-        let smoothBounds = PixelIconShape(.clock, style: .smooth).path(in: rect).boundingRect
+        let smoothBounds = PixelMeIconShape(.clock, style: .smooth).path(in: rect).boundingRect
         XCTAssertEqual(smoothBounds.midX, 32, accuracy: 0.1)
         XCTAssertEqual(smoothBounds.midY, 16, accuracy: 0.1)
         XCTAssertEqual(smoothBounds.width, 28, accuracy: 0.25)
@@ -88,7 +88,7 @@ final class PixelIconTests: XCTestCase {
     }
 
     func testEncodedContoursIntegrity() {
-        for glyph in PixelIconGlyph.allCases {
+        for glyph in PixelMeIconGlyph.allCases {
             let bytes = glyph.encodedContours
             XCTAssertGreaterThan(bytes.count, 1, "\(glyph.rawValue) empty contour bytes")
             let loops = Int(bytes[0])
@@ -123,7 +123,7 @@ final class PixelIconTests: XCTestCase {
             XCTAssertEqual(idx, ops.count, "\(name): smooth op stream truncated")
         }
 
-        for glyph in PixelIconGlyph.allCases {
+        for glyph in PixelMeIconGlyph.allCases {
             XCTAssertFalse(
                 glyph.encodedSmoothStrokeOps.isEmpty && glyph.encodedSmoothFillOps.isEmpty,
                 "\(glyph.rawValue): missing smooth ops"

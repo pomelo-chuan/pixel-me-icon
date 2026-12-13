@@ -2,7 +2,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "PixelIcon",
+    name: "PixelMeIcon",
     platforms: [
         .iOS(.v15),
         .macOS(.v13),
@@ -11,18 +11,18 @@ let package = Package(
     ],
     products: [
         .library(
-            name: "PixelIcon",
-            targets: ["PixelIcon"]
+            name: "PixelMeIcon",
+            targets: ["PixelMeIcon"]
         ),
     ],
     targets: [
         .target(
-            name: "PixelIcon",
+            name: "PixelMeIcon",
             path: "src/swift"
         ),
         .testTarget(
-            name: "PixelIconTests",
-            dependencies: ["PixelIcon"],
+            name: "PixelMeIconTests",
+            dependencies: ["PixelMeIcon"],
             path: "tools/tests/swift"
         ),
     ]

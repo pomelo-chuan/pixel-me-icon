@@ -17,7 +17,7 @@ export function* androidDrawables(compiled) {
   for (const { name, path, smoothCompiled } of compiled) {
     const id = name.replaceAll('-', '_');
     // The contour winding preserves holes with Android's default non-zero fill on API 21+.
-    yield [`pi_pixel_${id}.xml`, drawable([filledPath(path)])];
+    yield [`pixel_me_icon_${id}.xml`, drawable([filledPath(path)])];
     const { strokePath, strokeWidth, fillPath } = smoothCompiled;
     const paths = [];
     if (strokePath) {
@@ -26,6 +26,6 @@ export function* androidDrawables(compiled) {
         android:pathData="${strokePath}" />`);
     }
     if (fillPath) paths.push(filledPath(fillPath));
-    yield [`pi_smooth_${id}.xml`, drawable(paths)];
+    yield [`pixel_me_icon_smooth_${id}.xml`, drawable(paths)];
   }
 }

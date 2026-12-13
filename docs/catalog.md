@@ -4,10 +4,10 @@ All 166 names are available in both Pixel and Smooth. Search the checkout’s `p
 
 | Integration | Pixel example | Smooth example |
 | --- | --- | --- |
-| [Iconify](iconify.md) | `pixel-icon:chevron-down` | `pixel-icon-smooth:chevron-down` |
-| [Tailwind CSS](tailwind.md) | `icon-[pixel-icon--chevron-down]` | `icon-[pixel-icon-smooth--chevron-down]` |
-| [SwiftUI](ios.md) | `PixelIcon(.chevronDown)` | `PixelIcon(.chevronDown, style: .smooth)` |
-| [Android](android.md) | `pi_pixel_chevron_down` | `pi_smooth_chevron_down` |
+| [Iconify](iconify.md) | `pixel-me-icon:chevron-down` | `pixel-me-icon-smooth:chevron-down` |
+| [Tailwind CSS](tailwind.md) | `icon-[pixel-me-icon--chevron-down]` | `icon-[pixel-me-icon-smooth--chevron-down]` |
+| [SwiftUI](ios.md) | `PixelMeIcon(.chevronDown)` | `PixelMeIcon(.chevronDown, style: .smooth)` |
+| [Android](android.md) | `pixel_me_icon_chevron_down` | `pixel_me_icon_smooth_chevron_down` |
 
 ## All icons
 

@@ -6,13 +6,13 @@ Iconify is the single source of Web icons. Choose [runtime registration](iconify
 
 | Previous integration | Replacement |
 | --- | --- |
-| `dist/web/pixel-icon.min.js` and `<pixel-icon name="home">` | Register `pixel.json` with Iconify and use `<iconify-icon icon="pixel-icon:home"></iconify-icon>`. Static sites can self-host Iconify and the JSON file. |
-| `variant="smooth"` | Register `smooth.json` and use `pixel-icon-smooth:home`. |
+| `dist/web/pixel-icon.min.js` and `<pixel-icon name="home">` | Register `pixel.json` with Iconify and use `<iconify-icon icon="pixel-me-icon:home"></iconify-icon>`. Static sites can self-host Iconify and the JSON file. |
+| `variant="smooth"` | Register `smooth.json` and use `pixel-me-icon-smooth:home`. |
 | `size` and `label` attributes | Use `width` on the Iconify element and an accessible name on the parent control. |
 | Root JavaScript imports, named glyphs, `registerPixelIcon`, `renderSvg` and bundled TypeScript declarations | Import the JSON subpaths listed in the [Iconify guide](iconify.md). Register collections with `addCollection` and use Iconify's own rendering API. Replace camel-case Web glyph names such as `chevronDown` with `chevron-down`. |
 | Standalone SVG files in `dist/svg/` and `dist/svg-smooth/`, or `<use>` references to `dist/sprite/` | Replace each image or sprite reference with an Iconify element or a Tailwind icon class. Existing asset URLs have no direct replacement. |
 
-The npm package exports `pixel-icon/iconify/pixel.json`, `pixel-icon/iconify/smooth.json` and `pixel-icon/tailwind`. The Swift Package retains its original API. Android uses the resource names in the [Android guide](android.md).
+The npm package exports `pixel-me-icon/iconify/pixel.json`, `pixel-me-icon/iconify/smooth.json` and `pixel-me-icon/tailwind`. The Swift Package was renamed from `PixelIcon` (`PixelIcon`, `PixelIconGlyph`, `PixelIconShape`, `PixelIconStyle`) to `PixelMeIcon` (`PixelMeIcon`, `PixelMeIconGlyph`, `PixelMeIconShape`, `PixelMeIconStyle`). Android drawables use `pixel_me_icon_` and `pixel_me_icon_smooth_` under namespace `io.github.pomelochuan.pixelmeicon` (see the [Android guide](android.md)).
 
 ## Naming decisions
 

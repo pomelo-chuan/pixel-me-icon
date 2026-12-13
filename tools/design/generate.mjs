@@ -334,11 +334,11 @@ const M = 48;
 const CW = W - M * 2;
 
 const doc = { version: '2.8', children: [] };
-const sheet = frame(doc, 'Pixel Icon 16×16 · Pixel and Smooth', 0, 0, W, 3200, C.paper);
+const sheet = frame(doc, 'Pixel Me Icon 16×16 · Pixel and Smooth', 0, 0, W, 3200, C.paper);
 
 // ----- HEADER -----
-mono(sheet, 'PIXEL ICON SYSTEM   /   16×16   ·   iOS / ANDROID / ICONIFY', M, 36, 11.5, C.green, true);
-text(sheet, 'Pixel Icon · Pixel and Smooth', M, 58, 34, C.ink, true);
+mono(sheet, 'PIXEL ME ICON SYSTEM   /   16×16   ·   iOS / ANDROID / ICONIFY', M, 36, 11.5, C.green, true);
+text(sheet, 'Pixel Me Icon · Pixel and Smooth', M, 58, 34, C.ink, true);
 text(sheet, `${iconMap.size} icons in two styles share a 16×16 grid and a 14×14 safe area.`, M, 108, 14, C.muted);
 
 const stats = [
@@ -540,7 +540,7 @@ const rightW = CW - leftW - 24;
   box(sheet, 'ios-b', M - 1, y - 1, leftW + 2, ctxH + 2, C.line, 15);
   const panel = frame(sheet, 'iOS · Smooth', M, y, leftW, ctxH, C.card, 14);
   text(panel, 'iOS · Settings at 16pt', 22, 18, 14.5, C.ink, true);
-  mono(panel, 'SwiftUI · PixelIcon(.scene, size: 16, style: .smooth)', 22, 40, 10, C.green, true);
+  mono(panel, 'SwiftUI · PixelMeIcon(.scene, size: 16, style: .smooth)', 22, 40, 10, C.green, true);
 
   const rows = [
     ['scene', 'Scene', 'Tide City', 'chevron-right'],
@@ -625,7 +625,7 @@ const rightW = CW - leftW - 24;
   box(sheet, 'web-b', rx - 1, y - 1, rightW + 2, ctxH + 2, C.line, 15);
   const panel = frame(sheet, 'Iconify · Smooth', rx, y, rightW, ctxH, C.card, 14);
   text(panel, 'Iconify · Toolbar and icon sizes', 22, 18, 14.5, C.ink, true);
-  mono(panel, 'Iconify · pixel-icon-smooth:sun     /     Tailwind CSS · icon-[pixel-icon-smooth--sun]', 22, 40, 10, C.green, true);
+  mono(panel, 'Iconify · pixel-me-icon-smooth:sun     /     Tailwind CSS · icon-[pixel-me-icon-smooth--sun]', 22, 40, 10, C.green, true);
 
   const barW = rightW - 44;
   // Light topbar
@@ -686,17 +686,17 @@ y += ctxH + 44;
 sheet.height = y;
 
 mkdirSync('Design', { recursive: true });
-const work = mkdtempSync(join(tmpdir(), 'pixel-icon-'));
+const work = mkdtempSync(join(tmpdir(), 'pixel-me-icon-'));
 try {
-  const penFile = join(work, 'Pixel-Icons.pen');
+  const penFile = join(work, 'Pixel-Me-Icons.pen');
   writeFileSync(penFile, JSON.stringify(doc));
 
-  runOpenPencil(['convert', penFile, '-o', 'Design/Pixel-Icons.fig']);
+  runOpenPencil(['convert', penFile, '-o', 'Design/Pixel-Me-Icons.fig']);
   // Keep the 16px comparison rows at native resolution on large sheets.
   const scale = W * sheet.height * 4 > 28_000_000 ? '1' : '2';
-  runOpenPencil(['export', 'Design/Pixel-Icons.fig', '-s', scale, '-o', 'Design/Pixel-Icons.png'], { withFonts: true });
+  runOpenPencil(['export', 'Design/Pixel-Me-Icons.fig', '-s', scale, '-o', 'Design/Pixel-Me-Icons.png'], { withFonts: true });
 } finally {
   rmSync(work, { recursive: true, force: true });
 }
 
-console.log(`Done! Exported Design/Pixel-Icons.fig and Design/Pixel-Icons.png (${W}x${sheet.height}).`);
+console.log(`Done! Exported Design/Pixel-Me-Icons.fig and Design/Pixel-Me-Icons.png (${W}x${sheet.height}).`);

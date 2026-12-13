@@ -1,15 +1,15 @@
-# Pixel Icon
+# Pixel Me Icon
 
 **166 monochrome icons in 15 categories**, each available in Pixel and Smooth styles. Both styles use a 16×16 canvas with a one-unit margin. Pick a name from the [catalog](docs/catalog.md) and use it across Web, iOS and Android.
 
 | Platform | Integration guide | Pixel | Smooth |
 | --- | --- | --- | --- |
-| Web | [Iconify](docs/iconify.md) | `pixel-icon:home` | `pixel-icon-smooth:home` |
-| Web | [Iconify + Tailwind CSS](docs/tailwind.md) | `icon-[pixel-icon--home]` | `icon-[pixel-icon-smooth--home]` |
-| iOS | [Swift Package for SwiftUI and UIKit](docs/ios.md) | `PixelIcon(.home)` | `PixelIcon(.home, style: .smooth)` |
-| Android | [VectorDrawable for Views and Compose](docs/android.md) | `R.drawable.pi_pixel_home` | `R.drawable.pi_smooth_home` |
+| Web | [Iconify](docs/iconify.md) | `pixel-me-icon:home` | `pixel-me-icon-smooth:home` |
+| Web | [Iconify + Tailwind CSS](docs/tailwind.md) | `icon-[pixel-me-icon--home]` | `icon-[pixel-me-icon-smooth--home]` |
+| iOS | [Swift Package for SwiftUI and UIKit](docs/ios.md) | `PixelMeIcon(.home)` | `PixelMeIcon(.home, style: .smooth)` |
+| Android | [VectorDrawable for Views and Compose](docs/android.md) | `R.drawable.pixel_me_icon_home` | `R.drawable.pixel_me_icon_smooth_home` |
 
-**Upgrading an existing website?** The custom `<pixel-icon>` element, root JavaScript and TypeScript exports, standalone SVG files and sprites have been removed. Follow the [migration guide](docs/migration.md) before updating a consumer. The Swift API and original icon identifiers are unchanged.
+**Upgrading an existing consumer?** The project was renamed to `pixel-me-icon` (`PixelMeIcon` on Swift, `pixel_me_icon_*` on Android), and the legacy `<pixel-icon>` element, root JavaScript and TypeScript exports, standalone SVG files and sprites have been removed. Follow the [migration guide](docs/migration.md) before updating a consumer. Original icon identifiers are unchanged.
 
 ## Browse the icons
 
@@ -34,7 +34,7 @@ Both styles inherit color from the consuming UI. Use the [catalog](docs/catalog.
 | `Package.swift`, `src/swift/` | Swift Package with both styles |
 | `dist/android/res/drawable/` | 332 XML resources for Android |
 | `dist/meta/icons.json` | Internal design metadata for downstream tools |
-| `Design/Pixel-Icons.fig`, `Design/Pixel-Icons.png` | OpenPencil master and high-resolution overview |
+| `Design/Pixel-Me-Icons.fig`, `Design/Pixel-Me-Icons.png` | OpenPencil master and high-resolution overview |
 
 The npm package contains the Web integrations and guides. Use a repository checkout for the Swift Package, Android resources, design files and preview.
 
@@ -60,7 +60,7 @@ The build validates the catalog before writing files. Ajv checks source records,
 
 For a smaller Web bundle, [extract a subset](docs/iconify.md#extract-a-subset) at build time. For Android, [build an AAR or a local Maven repository](docs/android.md#build-an-android-library). The version in `package.json` also supplies the generated metadata and Maven version.
 
-The [verification workflow](https://github.com/pomelo-chuan/pixel-icon/blob/main/.github/workflows/verify.yml) checks generated files, packaged Web consumers, Apple builds, AAPT2 and the release AAR. Web integration tests download the consumer packages into a temporary folder. Normal builds and unit tests run offline after `npm ci`.
+The [verification workflow](https://github.com/pomelo-chuan/pixel-me-icon/blob/main/.github/workflows/verify.yml) checks generated files, packaged Web consumers, Apple builds, AAPT2 and the release AAR. Web integration tests download the consumer packages into a temporary folder. Normal builds and unit tests run offline after `npm ci`.
 
 For icon changes, follow `AGENTS.md` in the checkout. Edit both styles in `src/icons/*.json`, update the design order and catalog, then run `npm run design`. Inspect the OpenPencil preview and obtain approval before compiling the change. Design generation requires `fc-match` and `hb-subset`. Run `npm run design:setup` once to install OpenPencil CLI 0.16 under `tools/design/`, or set `OPENPENCIL_CLI` to an existing CLI entry file.
 

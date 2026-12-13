@@ -31,7 +31,7 @@ import CoreGraphics
 import Foundation
 
 /// All available 16×16 monochrome icons (each glyph ships with both \`.pixel\` and \`.smooth\` styles).
-public enum PixelIconGlyph: String, CaseIterable, Hashable, Sendable, Identifiable {
+public enum PixelMeIconGlyph: String, CaseIterable, Hashable, Sendable, Identifiable {
 ${swiftCases}
 
     public var id: String { rawValue }
