@@ -18,12 +18,12 @@ let package = Package(
     targets: [
         .target(
             name: "PixelIcon",
-            path: "Sources/PixelIcon"
+            path: "src/swift"
         ),
         .testTarget(
             name: "PixelIconTests",
             dependencies: ["PixelIcon"],
-            path: "Tests/PixelIconTests"
+            path: "tools/tests/swift"
         ),
     ]
 )

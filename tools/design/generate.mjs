@@ -1,17 +1,16 @@
-import { mergeRects } from '../scripts/contour.mjs';
-import { parsePathToCommands } from '../scripts/smooth.mjs';
-import { loadAndValidateIcons } from '../scripts/validate.mjs';
+import { mergeRects } from '../core/contour.mjs';
+import { parsePathToCommands } from '../core/smooth.mjs';
+import { loadAndValidateIcons } from '../core/validate.mjs';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
 
 function runOpenPencil(args, { withFonts = false } = {}) {
-  const local = resolve('Tools/node_modules/.bin/openpencil');
+  const local = resolve('tools/design/node_modules/.bin/openpencil');
   const cli = realpathSync(process.env.OPENPENCIL_CLI ||
     (existsSync(local) ? local : execFileSync('which', ['openpencil'], { encoding: 'utf8' }).trim()));
-  const fontLoader = pathToFileURL(resolve('Tools/local-fonts.mjs')).href;
+  const fontLoader = new URL('./local-fonts.mjs', import.meta.url).href;
   const nodeFlags = withFonts ? ['--import', fontLoader] : [];
   execFileSync(process.execPath, [...nodeFlags, cli, ...args], {
     stdio: 'inherit',

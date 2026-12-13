@@ -36,7 +36,7 @@ function loadIcon(dir, file) {
   return { ...data, camelName: toCamelCase(data.name), inkCount, smoothCompiled };
 }
 
-export function loadAndValidateIcons(iconsDir = resolve('icons')) {
+export function loadAndValidateIcons(iconsDir = resolve('src/icons')) {
   const files = readdirSync(iconsDir).filter(f => f.endsWith('.json')).sort();
   if (!files.length) throw new Error(`No icon JSON files found in ${iconsDir}`);
   const seen = new Set();

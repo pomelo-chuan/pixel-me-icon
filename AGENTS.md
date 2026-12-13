@@ -16,21 +16,21 @@ Pixel Icon provides monochrome 16×16 icons for Web through Iconify, iOS through
 
 Use OpenPencil for every icon addition, modification, removal or visual rule change, including size and stroke changes.
 
-1. Update the relevant icon sources and `orderedNames` in `Tools/design.mjs`. Run `npm run design` to generate `Design/Pixel-Icons.fig` and `Design/Pixel-Icons.png`.
+1. Update the relevant icon sources and `orderedNames` in `tools/design/generate.mjs`. Run `npm run design` to generate `Design/Pixel-Icons.fig` and `Design/Pixel-Icons.png`.
 2. Open the exported PNG after every export. Check each drawing, safe margins, clarity at multiple sizes, and text for overlaps or clipping. Share the preview for review.
 3. Wait for explicit approval before compiling icon changes, running automated tests or integrating them downstream. If a drawing needs another change, update the design and repeat the review.
-4. Maintain one master file and one preview. Do not create per-icon or per-iteration copies. Run `npm run design:setup` to install the isolated design CLI, or set `OPENPENCIL_CLI`. The design generator uses `Tools/local-fonts.mjs` for font subsets and requires Node.js 20+, OpenPencil CLI 0.16, `fc-match` and `hb-subset`.
+4. Maintain one master file and one preview. Do not create per-icon or per-iteration copies. Run `npm run design:setup` to install the isolated design CLI, or set `OPENPENCIL_CLI`. The design generator uses `tools/design/local-fonts.mjs` for font subsets and requires Node.js 20+, OpenPencil CLI 0.16, `fc-match` and `hb-subset`.
 
 ## Sources and generated files
 
-- `icons/*.json` is the only source of icon geometry. Each file defines `pixels` and `smooth`. For additions, removals or renames, update `orderedNames`, `docs/catalog.md`, counts and migration notes as needed. **Never run `Tools/seed-icons.mjs` in this checkout.** It clears the current icons and writes an older set.
-- `scripts/validate.mjs` checks names, uniqueness, monochrome grids and safe areas. `scripts/contour.mjs` traces orthogonal boundaries, cancels shared edges and encodes compact Swift contours. `scripts/smooth.mjs` compiles rounded vector paths.
-- `scripts/build.mjs` rebuilds `dist/`, generates the Swift glyph enum and invokes the preview generator. Run `npm ci` before building or testing. The locked development tools are not runtime dependencies of consumers.
-- `dist/iconify/{pixel,smooth}.json` are the only Web collections. `tailwind.cjs` registers both with `@iconify/tailwind`. Keep framework-specific adapters out of the public exports.
+- `src/icons/*.json` is the only source of icon geometry. Each file defines `pixels` and `smooth`. For additions, removals or renames, update `orderedNames`, `docs/catalog.md`, counts and migration notes as needed. **Never run `tools/legacy/seed-icons.mjs` in this checkout.** It clears a working-directory-relative `icons/` folder and writes an obsolete set.
+- `tools/core/validate.mjs` checks names, uniqueness, monochrome grids and safe areas. `tools/core/contour.mjs` traces orthogonal boundaries, cancels shared edges and encodes compact Swift contours. `tools/core/smooth.mjs` compiles rounded vector paths.
+- `tools/build.mjs` rebuilds `dist/`, generates the Swift glyph enum and invokes the preview generator. Run `npm ci` before building or testing. The locked development tools are not runtime dependencies of consumers.
+- `dist/iconify/{pixel,smooth}.json` are the only Web collections. `tools/tailwind.cjs` registers both with `@iconify/tailwind`. Keep framework-specific adapters out of the public exports.
 - `dist/android/res/drawable/` contains native Android resources. `dist/meta/icons.json` is for downstream design tools. Never edit any file under `dist/` manually.
-- `Sources/PixelIcon/` contains the Swift Package. Never hand-edit `Generated/PixelIconGlyph.swift`. Swift tests live in `Tests/PixelIconTests/`.
-- `scripts/gen-preview.mjs` builds `preview/index.html` exclusively from the two compiled Iconify collections. Keep the preview focused on browsing icons. Never hand-edit `preview/` or read raw icon sources from the preview generator.
-- `scripts/test.mjs` checks every pixel under even-odd and non-zero fill rules and verifies generated platform outputs.
+- `src/swift/` contains the Swift Package. Never hand-edit `Generated/PixelIconGlyph.swift`. Swift tests live in `tools/tests/swift/`.
+- `tools/preview/generate.mjs` builds `preview/index.html` exclusively from the two compiled Iconify collections. Keep the preview focused on browsing icons. Never hand-edit `preview/` or read raw icon sources from the preview generator.
+- `tools/tests/icons.mjs` checks every pixel under even-odd and non-zero fill rules and verifies generated platform outputs.
 
 ## Verification
 
@@ -38,8 +38,8 @@ Run checks from the repository root after code or icon changes. Follow the desig
 
 - `npm run design` regenerates the OpenPencil master and preview. Inspect the exported PNG.
 - `npm run verify` runs validation, the full build, Node tests and Swift tests. All stages must pass before delivery.
-- For changes under `Sources/PixelIcon/`, especially UIKit, also run `xcodebuild -scheme PixelIcon -destination 'generic/platform=iOS Simulator' build` to verify compilation for the iOS 15+ simulator target.
-- `npm run preview` runs `scripts/serve-preview.mjs` at `http://127.0.0.1:4390/`. After changing preview scripts, check rendering and the browser console.
+- For changes under `src/swift/`, especially UIKit, also run `xcodebuild -scheme PixelIcon -destination 'generic/platform=iOS Simulator' build` to verify compilation for the iOS 15+ simulator target.
+- `npm run preview` runs `tools/preview/serve.mjs` at `http://127.0.0.1:4390/`. After changing preview scripts, check rendering and the browser console.
 
 ## Downstream projects
 

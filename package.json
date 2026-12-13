@@ -6,26 +6,26 @@
   "exports": {
     "./iconify/pixel.json": "./dist/iconify/pixel.json",
     "./iconify/smooth.json": "./dist/iconify/smooth.json",
-    "./tailwind": "./tailwind.cjs"
+    "./tailwind": "./tools/tailwind.cjs"
   },
   "files": [
     "dist/iconify",
-    "tailwind.cjs",
+    "tools/tailwind.cjs",
     "README.md",
     "docs"
   ],
   "scripts": {
-    "validate": "node scripts/validate.mjs",
-    "build": "node scripts/build.mjs",
-    "build:preview": "node scripts/gen-preview.mjs",
-    "preview": "node scripts/serve-preview.mjs",
-    "subset": "node scripts/subset.mjs",
-    "design:setup": "npm install --prefix Tools --ignore-scripts --no-save --no-package-lock --no-fund --no-audit @open-pencil/cli@0.16.0",
-    "design": "node Tools/design.mjs",
-    "test": "node --test scripts/test.mjs",
-    "test:web": "node integration/web.mjs",
+    "validate": "node tools/core/validate.mjs",
+    "build": "node tools/build.mjs",
+    "build:preview": "node tools/preview/generate.mjs",
+    "preview": "node tools/preview/serve.mjs",
+    "subset": "node tools/subset.mjs",
+    "design:setup": "npm install --prefix tools/design --ignore-scripts --no-save --no-package-lock --no-fund --no-audit @open-pencil/cli@0.16.0",
+    "design": "node tools/design/generate.mjs",
+    "test": "node --test tools/tests/icons.mjs",
+    "test:web": "node tools/tests/web.mjs",
     "test:ios": "xcodebuild -scheme PixelIcon -destination \"generic/platform=iOS Simulator\" build",
-    "test:android": "node integration/android.mjs",
+    "test:android": "node tools/tests/android.mjs",
     "verify": "npm run build && npm test && swift test"
   },
   "engines": {

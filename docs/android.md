@@ -16,15 +16,15 @@ The optional Gradle project uses the generated resources directly. Use JDK 17, G
 npm ci
 npm run build
 npm run test:android
-gradle -p android publishReleasePublicationToLocalBuildRepository
+gradle -p tools/android publishReleasePublicationToLocalBuildRepository
 ```
 
 The resource test compiles and links every drawable with AAPT2 and checks the resulting resource table. To use standalone tools, set `AAPT2` and `ANDROID_JAR` to their file paths.
 
-Gradle builds the release AAR under `android/build/outputs/aar/` and writes the Maven repository to `android/build/repository/`. This task only writes local files. To use that repository, add it inside the consuming project's `dependencyResolutionManagement.repositories` block in `settings.gradle.kts`.
+Gradle builds the release AAR under `tools/android/build/outputs/aar/` and writes the Maven repository to `tools/android/build/repository/`. This task only writes local files. To use that repository, add it inside the consuming project's `dependencyResolutionManagement.repositories` block in `settings.gradle.kts`.
 
 ```kotlin
-maven { url = uri("../pixel-icon/android/build/repository") }
+maven { url = uri("../pixel-icon/tools/android/build/repository") }
 ```
 
 Add the dependency in the app module and match the checkout's `package.json` version.

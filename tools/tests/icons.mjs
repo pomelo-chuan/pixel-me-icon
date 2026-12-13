@@ -2,12 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { loadAndValidateIcons } from './validate.mjs';
-import { encodeLoopsToBytes, loopsToSvgPath, pixelsToLoops } from './contour.mjs';
-import { compileSmoothIcon, parsePathToCommands } from './smooth.mjs';
+import { loadAndValidateIcons } from '../core/validate.mjs';
+import { encodeLoopsToBytes, loopsToSvgPath, pixelsToLoops } from '../core/contour.mjs';
+import { compileSmoothIcon, parsePathToCommands } from '../core/smooth.mjs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { subset } from './subset.mjs';
+import { subset } from '../subset.mjs';
 import { validateIconSet } from '@iconify/utils/lib/icon-set/validate';
 
 const icons = loadAndValidateIcons();
@@ -153,7 +153,7 @@ test('Android drawables preserve pixel contours, smooth strokes and filled accen
 });
 
 test('the Web package exposes only Iconify collections and their Tailwind plugin', () => {
-  const pkg = require('../package.json');
+  const pkg = require('../../package.json');
   assert.deepEqual(Object.keys(pkg.exports).sort(), ['./iconify/pixel.json', './iconify/smooth.json', './tailwind']);
   assert.ok(require.resolve('pixel-icon/tailwind').endsWith('tailwind.cjs'));
   assert.throws(() => require.resolve('pixel-icon'), { code: 'ERR_PACKAGE_PATH_NOT_EXPORTED' });
@@ -164,9 +164,9 @@ test('the Web package exposes only Iconify collections and their Tailwind plugin
 
 test('preview, design metadata and Swift glyphs match the catalog', () => {
   const meta = JSON.parse(readFileSync('dist/meta/icons.json', 'utf8'));
-  const swift = readFileSync('Sources/PixelIcon/Generated/PixelIconGlyph.swift', 'utf8');
+  const swift = readFileSync('src/swift/Generated/PixelIconGlyph.swift', 'utf8');
   const preview = readFileSync('preview/index.html', 'utf8');
-  assert.equal(meta.version, require('../package.json').version);
+  assert.equal(meta.version, require('../../package.json').version);
   assert.equal(meta.count, icons.length);
   assert.deepEqual(meta.variants, ['pixel', 'smooth']);
   assert.ok(preview.includes('<html lang="en">'));
@@ -222,7 +222,7 @@ test('curve extents include extrema between sample points and full rounded strok
 test('invalid source data fails before writing platform files', t => {
   const dir = mkdtempSync(join(tmpdir(), 'pixel-icon-validation-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
-  const home = require('../icons/home.json');
+  const home = require('../../src/icons/home.json');
   const reject = (changes, message) => {
     writeFileSync(join(dir, 'home.json'), JSON.stringify({ ...home, ...changes }));
     assert.throws(() => loadAndValidateIcons(dir), message);

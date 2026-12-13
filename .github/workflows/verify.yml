@@ -20,8 +20,8 @@ jobs:
       - run: npm run build && npm test
       - name: Check tracked and newly generated files
         run: |
-          git diff --exit-code -- dist preview Sources/PixelIcon/Generated
-          test -z "$(git ls-files --others --exclude-standard -- dist preview Sources/PixelIcon/Generated)"
+          git diff --exit-code -- dist preview src/swift/Generated
+          test -z "$(git ls-files --others --exclude-standard -- dist preview src/swift/Generated)"
       - run: npm run test:web
   apple:
     runs-on: macos-latest
@@ -51,7 +51,7 @@ jobs:
           gradle-version: '8.10.2'
       - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
       - run: npm ci && npm run build && npm run test:android
-      - run: gradle -p android publishReleasePublicationToLocalBuildRepository
+      - run: gradle -p tools/android publishReleasePublicationToLocalBuildRepository
       - name: Check packaged resources
         run: |
-          diff <(ls dist/android/res/drawable | sort) <(unzip -Z1 android/build/outputs/aar/*-release.aar | sed -n 's|^res/drawable/||p' | sort)
+          diff <(ls dist/android/res/drawable | sort) <(unzip -Z1 tools/android/build/outputs/aar/*-release.aar | sed -n 's|^res/drawable/||p' | sort)

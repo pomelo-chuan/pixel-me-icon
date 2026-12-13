@@ -1,17 +1,16 @@
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const cliEntry = process.env.OPENPENCIL_CLI;
 const require = createRequire(cliEntry);
 const { fontManager } = await import(pathToFileURL(require.resolve('@open-pencil/core/text')));
 
-let corpus = readFileSync(new URL('./design.mjs', import.meta.url), 'utf8');
-const iconsDir = new URL('../icons', import.meta.url);
+let corpus = readFileSync(new URL('./generate.mjs', import.meta.url), 'utf8');
+const iconsDir = new URL('../../src/icons/', import.meta.url);
 for (const file of readdirSync(iconsDir)) {
-  if (file.endsWith('.json')) corpus += readFileSync(new URL(join('../icons', file), import.meta.url), 'utf8');
+  if (file.endsWith('.json')) corpus += readFileSync(new URL(file, iconsDir), 'utf8');
 }
 corpus += 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789·×•/:-_+#%()[]{}.,!?→↗✓ ';
 const uniqueChars = [...new Set(corpus)].join('');

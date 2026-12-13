@@ -24,9 +24,14 @@ Both styles inherit color from the consuming UI. Use the [catalog](docs/catalog.
 
 | Location in the repository | Contents |
 | --- | --- |
+| `src/icons/` | One JSON source per icon with both drawings |
+| `tools/core/`, `tools/generators/` | Validation, geometry and platform generators |
+| `tools/design/`, `tools/preview/` | OpenPencil and browser preview tooling |
+| `tools/tests/` | Node, Swift, Web and Android tests |
+| `tools/android/` | Gradle library and Maven configuration |
 | `dist/iconify/` | `pixel.json` and `smooth.json`, each with 166 icons |
-| `tailwind.cjs` | Tailwind plugin that uses both local Iconify collections |
-| `Package.swift`, `Sources/PixelIcon/` | Swift Package with both styles |
+| `tools/tailwind.cjs` | Tailwind plugin that uses both local Iconify collections |
+| `Package.swift`, `src/swift/` | Swift Package with both styles |
 | `dist/android/res/drawable/` | 332 XML resources for Android |
 | `dist/meta/icons.json` | Internal design metadata for downstream tools |
 | `Design/Pixel-Icons.fig`, `Design/Pixel-Icons.png` | OpenPencil master and high-resolution overview |
@@ -51,12 +56,12 @@ npm run test:android   # Compile and link resources with Android SDK 35
 npm pack               # Create a local Web package from the current build
 ```
 
-The build validates the catalog before writing files. Ajv checks source records, `svg-pathdata` normalizes paths and computes curve extrema, and Iconify Utils checks both collections. The compiler retains the integer Pixel contour tracer and the existing Swift arc subdivision. The platform generators in `scripts/generators/` share one compilation per icon. Unchanged drawables and Swift data keep their timestamps.
+The build validates the catalog before writing files. Ajv checks source records, `svg-pathdata` normalizes paths and computes curve extrema, and Iconify Utils checks both collections. The compiler retains the integer Pixel contour tracer and the existing Swift arc subdivision. The platform generators in `tools/generators/` share one compilation per icon. Unchanged drawables and Swift data keep their timestamps.
 
 For a smaller Web bundle, [extract a subset](docs/iconify.md#extract-a-subset) at build time. For Android, [build an AAR or a local Maven repository](docs/android.md#build-an-android-library). The version in `package.json` also supplies the generated metadata and Maven version.
 
 The [verification workflow](https://github.com/pomelo-chuan/pixel-icon/blob/main/.github/workflows/verify.yml) checks generated files, packaged Web consumers, Apple builds, AAPT2 and the release AAR. Web integration tests download the consumer packages into a temporary folder. Normal builds and unit tests run offline after `npm ci`.
 
-For icon changes, follow `AGENTS.md` in the checkout. Edit both styles in `icons/*.json`, update the design order and catalog, then run `npm run design`. Inspect the OpenPencil preview and obtain approval before compiling the change. Design generation requires `fc-match` and `hb-subset`. Run `npm run design:setup` once to install OpenPencil CLI 0.16 under `Tools/`, or set `OPENPENCIL_CLI` to an existing CLI entry file.
+For icon changes, follow `AGENTS.md` in the checkout. Edit both styles in `src/icons/*.json`, update the design order and catalog, then run `npm run design`. Inspect the OpenPencil preview and obtain approval before compiling the change. Design generation requires `fc-match` and `hb-subset`. Run `npm run design:setup` once to install OpenPencil CLI 0.16 under `tools/design/`, or set `OPENPENCIL_CLI` to an existing CLI entry file.
 
-**Do not run `Tools/seed-icons.mjs`.** This historical initializer clears the icon directory and replaces it with an older, single-style set.
+**Do not run `tools/legacy/seed-icons.mjs`.** This historical initializer replaces a working-directory-relative `icons/` folder with an older, single-style set.

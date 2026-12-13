@@ -6,7 +6,7 @@ plugins {
 }
 
 group = 'io.github.pomelochuan'
-version = new JsonSlurper().parse(file('../package.json')).version
+version = new JsonSlurper().parse(file('../../package.json')).version
 
 android {
     namespace 'io.github.pomelochuan.pixelicon'
@@ -14,7 +14,7 @@ android {
     defaultConfig {
         minSdk 21
     }
-    sourceSets.main.res.srcDirs = ['../dist/android/res']
+    sourceSets.main.res.srcDirs = ['../../dist/android/res']
     publishing {
         singleVariant('release')
     }

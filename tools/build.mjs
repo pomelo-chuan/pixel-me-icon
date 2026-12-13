@@ -1,12 +1,12 @@
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { loadAndValidateIcons } from './validate.mjs';
-import { encodeLoopsToBytes, loopsToSvgPath, mergeRects, pixelsToLoops } from './contour.mjs';
+import { loadAndValidateIcons } from './core/validate.mjs';
+import { encodeLoopsToBytes, loopsToSvgPath, mergeRects, pixelsToLoops } from './core/contour.mjs';
 import { androidDrawables } from './generators/android.mjs';
 import { iconifyCollections } from './generators/iconify.mjs';
 import { designMetadata } from './generators/metadata.mjs';
 import { swiftGlyphs } from './generators/swift.mjs';
-import { generatePreviewSite } from './gen-preview.mjs';
+import { generatePreviewSite } from './preview/generate.mjs';
 
 const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
 const compiled = loadAndValidateIcons().map(icon => {
@@ -29,7 +29,7 @@ for (const [name, xml] of androidDrawables(compiled)) {
   files.set(join('dist/android/res/drawable', name), xml);
 }
 files.set('dist/meta/icons.json', json(designMetadata(compiled, version)));
-files.set('Sources/PixelIcon/Generated/PixelIconGlyph.swift', swiftGlyphs(compiled));
+files.set('src/swift/Generated/PixelIconGlyph.swift', swiftGlyphs(compiled));
 
 // Preserve timestamps for unchanged resources and Swift incremental builds.
 let changed = 0;
