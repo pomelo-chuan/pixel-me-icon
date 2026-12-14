@@ -30,6 +30,10 @@ const {
 } = Astro.props;
 
 const ui = getUi(locale);
+const projectLinks = [
+  { name: 'npm', icon: 'npm', href: PROJECT_META.npmUrl, label: ui.nav.npmLabel },
+  { name: 'GitHub', icon: 'github', href: PROJECT_META.repoUrl, label: ui.nav.githubLabel },
+];
 const localeInfo = LOCALE_META[locale];
 const pageDesc = description ?? ui.siteDescription;
 const fullTitle = title === PROJECT_META.displayName ? title : `${title} — ${PROJECT_META.displayName}`;
@@ -133,16 +137,11 @@ const toastI18n = ui.toast;
             </select>
             <span class="lang-chevron"><Icon name="chevron-down" size={12} /></span>
           </label>
-          <a
-            class="icon-btn"
-            href={PROJECT_META.repoUrl}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={ui.nav.githubLabel}
-            title={ui.nav.githubLabel}
-          >
-            <Icon name="arrow-up-right" size={16} />
-          </a>
+          {projectLinks.map(({ icon, href, label }) => (
+            <a class="icon-btn" href={href} target="_blank" rel="noreferrer" aria-label={label} title={label}>
+              <Icon name={icon} size={16} />
+            </a>
+          ))}
           <button
             type="button"
             class="icon-btn theme-toggle"
@@ -173,7 +172,11 @@ const toastI18n = ui.toast;
           <a href={localePath(locale, 'llms-full.txt')}>llms-full.txt</a>
           <a href={withBase('iconify/pixel.json')}>pixel.json</a>
           <a href={withBase('iconify/smooth.json')}>smooth.json</a>
-          <a href={PROJECT_META.repoUrl} target="_blank" rel="noreferrer">GitHub</a>
+          {projectLinks.map(({ name, icon, href }) => (
+            <a href={href} target="_blank" rel="noreferrer">
+              <Icon name={icon} size={16} /> {name}
+            </a>
+          ))}
         </div>
       </div>
     </footer>

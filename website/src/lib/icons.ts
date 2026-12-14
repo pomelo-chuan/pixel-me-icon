@@ -134,6 +134,7 @@ export const PROJECT_META = {
   description: rootPkg.description,
   iconCount: icons.length,
   categoryCount: categories.length,
+  npmUrl: `https://www.npmjs.com/package/${rootPkg.name}`,
   repoUrl: 'https://github.com/pomelo-chuan/pixel-me-icon',
 };
 

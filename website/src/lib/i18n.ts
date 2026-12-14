@@ -166,6 +166,7 @@ export interface UiText {
     docs: string;
     icons: string;
     llms: string;
+    npmLabel: string;
     githubLabel: string;
     themeLabel: string;
     langLabel: string;
@@ -283,6 +284,7 @@ export const UI_TEXT: Record<Locale, UiText> = {
       docs: 'Docs',
       icons: 'Icons',
       llms: 'llms.txt',
+      npmLabel: 'npm package',
       githubLabel: 'GitHub repository',
       themeLabel: 'Toggle color theme',
       langLabel: 'Switch language',
@@ -418,6 +420,7 @@ export const UI_TEXT: Record<Locale, UiText> = {
       docs: '文档',
       icons: '图标库',
       llms: 'llms.txt',
+      npmLabel: 'npm 包',
       githubLabel: 'GitHub 仓库',
       themeLabel: '切换深浅主题',
       langLabel: '切换语言',
@@ -547,6 +550,7 @@ export const UI_TEXT: Record<Locale, UiText> = {
       docs: '文件',
       icons: '圖示庫',
       llms: 'llms.txt',
+      npmLabel: 'npm 套件',
       githubLabel: 'GitHub 儲存庫',
       themeLabel: '切換深淺主題',
       langLabel: '切換語言',
@@ -676,6 +680,7 @@ export const UI_TEXT: Record<Locale, UiText> = {
       docs: 'ドキュメント',
       icons: 'アイコン一覧',
       llms: 'llms.txt',
+      npmLabel: 'npm パッケージ',
       githubLabel: 'GitHub リポジトリ',
       themeLabel: 'カラーテーマを切り替え',
       langLabel: '言語を切り替え',
