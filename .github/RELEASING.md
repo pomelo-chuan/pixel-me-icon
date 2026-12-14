@@ -12,7 +12,7 @@ For subsequent releases, run `npm version patch --no-git-tag-version` or choose 
 
 ## First npm publication
 
-1. Run **Actions → Verify icons → Run workflow** on `main`. Confirm that the run used the intended commit and that every job passed. Download `npm-package` from that run and extract the ZIP.
+1. Open **Actions → Verify icons** for the release commit on `main`, or use **Run workflow** to start a fresh check. Confirm that every job passed. Download `npm-package` from that run and extract the ZIP.
 2. In the extracted directory, use an npm account with two-factor authentication and permission to create packages in the `pixel-me` organization. Confirm that the dry run shows `@pixel-me/icon@1.1.0` before publishing.
 
    ```sh
