@@ -1,13 +1,13 @@
 # Android 使用 VectorDrawable
 
-本專案在 `dist/android/res/drawable/` 中提供 470 個可著色的 XML Drawable 資源。每個資源皆為 16dp 固有尺寸與 16×16 viewport。原生 `VectorDrawable` 最低支援 Android 5.0（API 21）；實際最低 SDK 版本仍取決於你所使用的 Compose 與 AndroidX 依賴。
+本專案在 `dist/android/res/drawable/` 中提供 712 個可著色的 XML Drawable 資源。每個資源皆為 16dp 固有尺寸與 16×16 viewport。原生 `VectorDrawable` 最低支援 Android 5.0（API 21）；實際最低 SDK 版本仍取決於你所使用的 Compose 與 AndroidX 依賴。
 
 ## 將資源加入應用程式
 
 從 [GitHub Releases](https://github.com/pomelo-chuan/pixel-me-icon/releases) 下載資源 ZIP，將 `res/drawable/` 中需要的 XML 檔案複製到 `app/src/main/res/drawable/`。若需要完整圖示庫，也可以將發行的 AAR 放入 `app/libs/`，並在應用程式模組的 `build.gradle.kts` 的 `dependencies` 中加入以下相依項目。
 
 ```kotlin
-implementation(files("libs/pixel-me-icon-android-1.2.0.aar"))
+implementation(files("libs/pixel-me-icon-android-1.3.0.aar"))
 ```
 
 ## 從原始碼建置
@@ -39,7 +39,7 @@ maven { url = uri("../pixel-me-icon/tools/android/build/repository") }
 
 ```kotlin
 dependencies {
-    implementation("io.github.pomelochuan:pixel-me-icon:1.2.0")
+    implementation("io.github.pomelochuan:pixel-me-icon:1.3.0")
 }
 ```
 

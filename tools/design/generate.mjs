@@ -375,11 +375,12 @@ const M = 48;
 const CW = W - M * 2;
 
 const doc = { version: '2.8', children: [] };
-const sheet = frame(doc, 'Pixel Me Icon 2.0 · Pixel and Smooth', 0, 0, W, 3200, C.paper);
+const sheetTitle = 'Pixel Me Icon 1.3.0 · Pixel and Smooth';
+const sheet = frame(doc, sheetTitle, 0, 0, W, 3200, C.paper);
 
 // ----- HEADER -----
 mono(sheet, 'PIXEL ME ICON SYSTEM   /   16×16   ·   iOS / ANDROID / ICONIFY', M, 36, 11.5, C.green, true);
-text(sheet, 'Pixel Me Icon 2.0 · Pixel and Smooth', M, 58, 34, C.ink, true);
+text(sheet, sheetTitle, M, 58, 34, C.ink, true);
 text(sheet, `${iconMap.size} icons in two styles share a 16×16 grid and a 14×14 safe area.`, M, 108, 14, C.muted);
 
 const mark = iconMap.get('pixel-me');
@@ -512,7 +513,7 @@ y += specH + 38;
 
 // ----- SECTION 02: ALL ICONS SIDE-BY-SIDE MATRIX -----
 mono(sheet, `02   /   COMPLETE ${iconMap.size}-ICON SIDE-BY-SIDE CATALOG  (PIXEL  ×  SMOOTH 1:1)`, M, y, 11.5, C.green, true);
-text(sheet, `New in 2.0 · ${additions.length} icons`, M, y + 18, 22, C.ink, true);
+text(sheet, `New in 1.3.0 · ${additions.length} icons`, M, y + 18, 22, C.ink, true);
 
 sourceBadge(sheet, '共用', W - M - 276, y + 22);
 text(sheet, 'iOS+Web', W - M - 222, y + 23, 11, C.muted);

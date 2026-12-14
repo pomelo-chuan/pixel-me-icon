@@ -1,10 +1,20 @@
 # Changelog
 
-## Unreleased
+## 1.3.0 (unreleased)
 
-- Add 118 icons in both Pixel and Smooth styles, bringing the catalog to 356 icons across 19 categories, including the new Lifestyle category.
-- Keep all existing icon names and platform identifiers. No migration is required for existing icons.
-- Update Iconify collections, Tailwind masks, SwiftUI and UIKit glyphs, Android drawables, and the design and browser previews.
+### Added
+
+- Add 118 icons in both Pixel and Smooth styles, bringing the catalog from 238 to 356 icons across 19 categories. The new Lifestyle category includes `coffee`, `bed` and `pizza`.
+- Add paired controls such as `toggle-left` and `toggle-right`, battery indicators, file actions and filled variants of `heart`, `star` and `bookmark`.
+
+### Changed
+
+- Redraw `eye` and `eye-off` with three lashes each. The closed eye replaces the diagonal slash.
+- Refine the teeth of `key` and align `pin-off` with `pin` in both styles. Match the Pixel outline of `heart` to `heart-filled`.
+
+### Upgrading from 1.2.0
+
+All 238 existing names remain available. No API changes are required. Refresh any copied Android drawables or custom Iconify subsets and review snapshots of the five updated icons.
 
 ## [1.2.0](https://github.com/pomelo-chuan/pixel-me-icon/releases/tag/v1.2.0) — 2026-12-14
 

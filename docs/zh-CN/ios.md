@@ -4,10 +4,10 @@
 
 ## 添加依赖
 
-在 Xcode 中选择 **File → Add Package Dependencies**，输入下方仓库地址，在 1.x 系列中选择 1.1.0 或更高版本。使用 Swift Package Manager 时，将以下依赖添加到 `Package.swift` 的包依赖列表中。
+在 Xcode 中选择 **File → Add Package Dependencies**，输入下方仓库地址，在 1.x 系列中选择 1.3.0 或更高版本。使用 Swift Package Manager 时，将以下依赖添加到 `Package.swift` 的包依赖列表中。
 
 ```swift
-.package(url: "https://github.com/pomelo-chuan/pixel-me-icon.git", from: "1.1.0")
+.package(url: "https://github.com/pomelo-chuan/pixel-me-icon.git", from: "1.3.0")
 ```
 
 在每个使用图标的目标的 `dependencies` 中添加以下产品。

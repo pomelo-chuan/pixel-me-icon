@@ -1,5 +1,11 @@
 # 遷移指南
 
+## 從 1.2 升級至 1.3
+
+原有 238 個圖示名稱全數保留。將 `@pixel-me/icon` 或 Swift 套件更新至 1.3.0。Android 專案請替換 AAR 或更新使用的 XML 檔案。若使用自訂 Iconify 子集，請重新產生子集以加入新圖示。
+
+請檢查 `eye`、`eye-off`、`key`、`pin-off` 和像素版 `heart` 的視覺快照。閉眼圖示已移除斜線，改用三根睫毛。
+
 ## Web 發行方式變更
 
 Iconify 現為 Web 端圖示的唯一來源。若需要在執行階段動態選擇名稱，請採用 [Iconify 執行階段註冊](iconify.md)；若類別名稱可在建置期靜態掃描，請採用 [Tailwind CSS](tailwind.md)。在移除舊版線上 bundle 之前，請先一起安裝新資源並更新模板。
