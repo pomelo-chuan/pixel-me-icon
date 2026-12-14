@@ -12,7 +12,7 @@ Iconify 現為 Web 端圖示的唯一來源。若需要在執行階段動態選�
 | 根路徑 JavaScript 匯入、具名字形、`registerPixelIcon`、`renderSvg` 與內附 TypeScript 型別宣告 | 匯入 [Iconify 指南](iconify.md) 中列出的 JSON 子路徑，使用 `addCollection` 註冊並透過 Iconify 自身 API 渲染。將 `chevronDown` 等駝峰命名改為 `chevron-down`。 |
 | `dist/svg/`、`dist/svg-smooth/` 內的獨立 SVG 檔案，或對 `dist/sprite/` 的 `<use>` 引用 | 將每處圖片或 sprite 引用改為 Iconify 元素或 Tailwind 圖示類別。舊資源 URL 無直接對應替代路徑。 |
 
-npm 套件僅匯出 `pixel-me-icon/iconify/pixel.json`、`pixel-me-icon/iconify/smooth.json` 與 `pixel-me-icon/tailwind`。Swift Package 已從 `PixelIcon`（`PixelIcon`、`PixelIconGlyph`、`PixelIconShape`、`PixelIconStyle`）更名為 `PixelMeIcon`（`PixelMeIcon`、`PixelMeIconGlyph`、`PixelMeIconShape`、`PixelMeIconStyle`）。Android Drawable 則改採 `pixel_me_icon_` 與 `pixel_me_icon_smooth_` 前綴，命名空間為 `io.github.pomelochuan.pixelmeicon`（詳見 [Android 指南](android.md)）。
+npm 套件僅匯出 `@pixel-me/icon/iconify/pixel.json`、`@pixel-me/icon/iconify/smooth.json` 與 `@pixel-me/icon/tailwind`。Swift Package 已從 `PixelIcon`（`PixelIcon`、`PixelIconGlyph`、`PixelIconShape`、`PixelIconStyle`）更名為 `PixelMeIcon`（`PixelMeIcon`、`PixelMeIconGlyph`、`PixelMeIconShape`、`PixelMeIconStyle`）。Android Drawable 則改採 `pixel_me_icon_` 與 `pixel_me_icon_smooth_` 前綴，命名空間為 `io.github.pomelochuan.pixelmeicon`（詳見 [Android 指南](android.md)）。
 
 ## 命名調整
 

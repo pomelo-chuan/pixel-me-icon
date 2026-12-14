@@ -12,7 +12,7 @@ Web 向けアイコンの提供元は Iconify に一本化されました。実�
 | ルートの JS インポート、名前付きグリフ、`registerPixelIcon`、`renderSvg`、同梱 TypeScript 型定義 | [Iconify ガイド](iconify.md) に記載の JSON サブパスをインポートし、`addCollection` で登録して Iconify の API で描画します。`chevronDown` のようなキャメルケース名は `chevron-down` へ置き換えてください。 |
 | `dist/svg/`・`dist/svg-smooth/` の単体 SVG ファイル、または `dist/sprite/` への `<use>` 参照 | 各画像やスプライト参照を Iconify 要素または Tailwind アイコンクラスへ置き換えます。旧アセット URL の直接代替はありません。 |
 
-npm パッケージが公開するエクスポートは `pixel-me-icon/iconify/pixel.json`、`pixel-me-icon/iconify/smooth.json`、`pixel-me-icon/tailwind` のみです。Swift パッケージは `PixelIcon`（`PixelIcon`、`PixelIconGlyph`、`PixelIconShape`、`PixelIconStyle`）から `PixelMeIcon`（`PixelMeIcon`、`PixelMeIconGlyph`、`PixelMeIconShape`、`PixelMeIconStyle`）へ改名されました。Android Drawable は `pixel_me_icon_` / `pixel_me_icon_smooth_` プレフィックスと名前空間 `io.github.pomelochuan.pixelmeicon` を使用します（詳細は [Android ガイド](android.md)）。
+npm パッケージが公開するエクスポートは `@pixel-me/icon/iconify/pixel.json`、`@pixel-me/icon/iconify/smooth.json`、`@pixel-me/icon/tailwind` のみです。Swift パッケージは `PixelIcon`（`PixelIcon`、`PixelIconGlyph`、`PixelIconShape`、`PixelIconStyle`）から `PixelMeIcon`（`PixelMeIcon`、`PixelMeIconGlyph`、`PixelMeIconShape`、`PixelMeIconStyle`）へ改名されました。Android Drawable は `pixel_me_icon_` / `pixel_me_icon_smooth_` プレフィックスと名前空間 `io.github.pomelochuan.pixelmeicon` を使用します（詳細は [Android ガイド](android.md)）。
 
 ## 命名の見直し
 

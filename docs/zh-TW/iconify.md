@@ -4,13 +4,13 @@
 
 | 風格 | 套件匯入路徑 | Iconify 名稱 |
 | --- | --- | --- |
-| Pixel | `pixel-me-icon/iconify/pixel.json` | `pixel-me-icon:chevron-down` |
-| Smooth | `pixel-me-icon/iconify/smooth.json` | `pixel-me-icon-smooth:chevron-down` |
+| Pixel | `@pixel-me/icon/iconify/pixel.json` | `pixel-me-icon:chevron-down` |
+| Smooth | `@pixel-me/icon/iconify/smooth.json` | `pixel-me-icon-smooth:chevron-down` |
 
 ## 透過 npm 安裝
 
 ```sh
-npm install pixel-me-icon iconify-icon@^3
+npm install @pixel-me/icon iconify-icon@^3
 ```
 
 ## 註冊圖示集
@@ -19,8 +19,8 @@ npm install pixel-me-icon iconify-icon@^3
 
 ```js
 import { addCollection } from 'iconify-icon'
-import pixel from 'pixel-me-icon/iconify/pixel.json'
-import smooth from 'pixel-me-icon/iconify/smooth.json'
+import pixel from '@pixel-me/icon/iconify/pixel.json'
+import smooth from '@pixel-me/icon/iconify/smooth.json'
 
 addCollection(pixel)
 addCollection(smooth)
@@ -59,7 +59,7 @@ import { writeFileSync } from 'node:fs'
 import { getIcons } from '@iconify/utils'
 
 const require = createRequire(import.meta.url)
-const pixel = require('pixel-me-icon/iconify/pixel.json')
+const pixel = require('@pixel-me/icon/iconify/pixel.json')
 const selected = getIcons(pixel, ['home', 'clock', 'settings'], true)
 if (selected.not_found?.length) throw new Error(selected.not_found.join(', '))
 writeFileSync('selected-pixel.json', JSON.stringify(selected))
@@ -69,7 +69,7 @@ writeFileSync('selected-pixel.json', JSON.stringify(selected))
 
 ## 靜態網站
 
-你也可以在不使用打包工具的情況下，直接由自己的網站託管 Iconify。將 `node_modules/iconify-icon/dist/iconify-icon.mjs` 與`node_modules/pixel-me-icon/dist/iconify/pixel.json` 複製到網站的 `assets/` 目錄，以正確的 JavaScript 與 JSON MIME 類型透過 HTTP 提供存取，並先註冊資料再指定圖示名稱：
+你也可以在不使用打包工具的情況下，直接由自己的網站託管 Iconify。將 `node_modules/iconify-icon/dist/iconify-icon.mjs` 與`node_modules/@pixel-me/icon/dist/iconify/pixel.json` 複製到網站的 `assets/` 目錄，以正確的 JavaScript 與 JSON MIME 類型透過 HTTP 提供存取，並先註冊資料再指定圖示名稱：
 
 ```html
 <button type="button" aria-label="Home">

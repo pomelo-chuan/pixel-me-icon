@@ -1,11 +1,11 @@
 # Iconify + Tailwind CSS
 
-`pixel-me-icon/tailwind` loads both local collections through `@iconify/tailwind`. The build emits CSS masks for the icon classes Tailwind finds in your templates. The browser needs only your compiled CSS.
+`@pixel-me/icon/tailwind` loads both local collections through `@iconify/tailwind`. The build emits CSS masks for the icon classes Tailwind finds in your templates. The browser needs only your compiled CSS.
 
 ## Install from npm
 
 ```sh
-npm install -D pixel-me-icon @iconify/tailwind@^1.2.0
+npm install -D @pixel-me/icon @iconify/tailwind@^1.2.0
 ```
 
 Choose the setup that matches your Tailwind version. Both examples use `index.html` and `input.css` in the project root. Use your existing build pipeline if you already have one.
@@ -16,7 +16,7 @@ For a new CLI project, run `npm install -D tailwindcss@^4 @tailwindcss/cli@^4`. 
 
 ```css
 @import "tailwindcss";
-@plugin "pixel-me-icon/tailwind";
+@plugin "@pixel-me/icon/tailwind";
 ```
 
 After adding the HTML below, run `npx @tailwindcss/cli -i ./input.css -o ./output.css`.
@@ -28,7 +28,7 @@ For a new CLI project, run `npm install -D tailwindcss@^3.4`. Register the plugi
 ```js
 module.exports = {
   content: ['./index.html', './src/**/*.{html,js,ts}'],
-  plugins: [require('pixel-me-icon/tailwind')],
+  plugins: [require('@pixel-me/icon/tailwind')],
 }
 ```
 

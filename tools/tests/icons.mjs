@@ -59,8 +59,8 @@ test('src/icons/*.json group fields are the single source of category membership
   assert.ok(byGroup.size > 0, 'expected at least one group');
 
   const meta = JSON.parse(readFileSync('dist/meta/icons.json', 'utf8'));
-  const pixel = require('pixel-me-icon/iconify/pixel.json');
-  const smooth = require('pixel-me-icon/iconify/smooth.json');
+  const pixel = require('@pixel-me/icon/iconify/pixel.json');
+  const smooth = require('@pixel-me/icon/iconify/smooth.json');
 
   assert.equal(Object.keys(pixel.categories).length, byGroup.size);
   assert.equal(Object.keys(smooth.categories).length, byGroup.size);
@@ -106,8 +106,8 @@ test('all smooth icons compile into valid SVG paths and Int16 op streams within 
 });
 
 test('Iconify package exports match both source variants and the source categories', () => {
-  const pixel = require('pixel-me-icon/iconify/pixel.json');
-  const smooth = require('pixel-me-icon/iconify/smooth.json');
+  const pixel = require('@pixel-me/icon/iconify/pixel.json');
+  const smooth = require('@pixel-me/icon/iconify/smooth.json');
   const names = icons.map(icon => icon.name).sort();
 
   assert.equal(pixel.prefix, 'pixel-me-icon');
@@ -169,8 +169,8 @@ test('Android drawables preserve pixel contours, smooth strokes and filled accen
 test('the Web package exposes only Iconify collections and their Tailwind plugin', () => {
   const pkg = require('../../package.json');
   assert.deepEqual(Object.keys(pkg.exports).sort(), ['./iconify/pixel.json', './iconify/smooth.json', './tailwind']);
-  assert.ok(require.resolve('pixel-me-icon/tailwind').endsWith('tailwind.cjs'));
-  assert.throws(() => require.resolve('pixel-me-icon'), { code: 'ERR_PACKAGE_PATH_NOT_EXPORTED' });
+  assert.ok(require.resolve('@pixel-me/icon/tailwind').endsWith('tailwind.cjs'));
+  assert.throws(() => require.resolve('@pixel-me/icon'), { code: 'ERR_PACKAGE_PATH_NOT_EXPORTED' });
   for (const path of ['dist/web', 'dist/svg', 'dist/svg-smooth', 'dist/sprite', 'preview/pixel-icon.min.js']) {
     assert.ok(!existsSync(path), `Obsolete output ${path}`);
   }
@@ -195,7 +195,7 @@ test('preview, design metadata and Swift glyphs match the catalog', () => {
 
 test('Iconify subsets retain dimensions, style and selected bodies only', () => {
   for (const style of ['pixel', 'smooth']) {
-    const source = require(`pixel-me-icon/iconify/${style}.json`);
+    const source = require(`@pixel-me/icon/iconify/${style}.json`);
     const result = subset(style, ['home', 'clock', 'home']);
     assert.deepEqual(Object.keys(result.icons), ['clock', 'home']);
     assert.equal(result.prefix, source.prefix);

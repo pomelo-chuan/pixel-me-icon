@@ -4,13 +4,13 @@
 
 | スタイル | パッケージインポート | Iconify 名 |
 | --- | --- | --- |
-| Pixel | `pixel-me-icon/iconify/pixel.json` | `pixel-me-icon:chevron-down` |
-| Smooth | `pixel-me-icon/iconify/smooth.json` | `pixel-me-icon-smooth:chevron-down` |
+| Pixel | `@pixel-me/icon/iconify/pixel.json` | `pixel-me-icon:chevron-down` |
+| Smooth | `@pixel-me/icon/iconify/smooth.json` | `pixel-me-icon-smooth:chevron-down` |
 
 ## npm からインストールする
 
 ```sh
-npm install pixel-me-icon iconify-icon@^3
+npm install @pixel-me/icon iconify-icon@^3
 ```
 
 ## コレクションを登録する
@@ -19,8 +19,8 @@ JSON インポートに対応したバンドラー環境では、UI をレンダ
 
 ```js
 import { addCollection } from 'iconify-icon'
-import pixel from 'pixel-me-icon/iconify/pixel.json'
-import smooth from 'pixel-me-icon/iconify/smooth.json'
+import pixel from '@pixel-me/icon/iconify/pixel.json'
+import smooth from '@pixel-me/icon/iconify/smooth.json'
 
 addCollection(pixel)
 addCollection(smooth)
@@ -59,7 +59,7 @@ import { writeFileSync } from 'node:fs'
 import { getIcons } from '@iconify/utils'
 
 const require = createRequire(import.meta.url)
-const pixel = require('pixel-me-icon/iconify/pixel.json')
+const pixel = require('@pixel-me/icon/iconify/pixel.json')
 const selected = getIcons(pixel, ['home', 'clock', 'settings'], true)
 if (selected.not_found?.length) throw new Error(selected.not_found.join(', '))
 writeFileSync('selected-pixel.json', JSON.stringify(selected))
@@ -69,7 +69,7 @@ writeFileSync('selected-pixel.json', JSON.stringify(selected))
 
 ## 静的サイトでの利用
 
-バンドラーを使わずに自前サイトから Iconify を配信することもできます。`node_modules/iconify-icon/dist/iconify-icon.mjs` と`node_modules/pixel-me-icon/dist/iconify/pixel.json` をサイトの `assets/` ディレクトリに配置し、適切な JavaScript / JSON の MIME タイプで配信してください。`icon` 属性を設定する前にコレクションを登録します。
+バンドラーを使わずに自前サイトから Iconify を配信することもできます。`node_modules/iconify-icon/dist/iconify-icon.mjs` と`node_modules/@pixel-me/icon/dist/iconify/pixel.json` をサイトの `assets/` ディレクトリに配置し、適切な JavaScript / JSON の MIME タイプで配信してください。`icon` 属性を設定する前にコレクションを登録します。
 
 ```html
 <button type="button" aria-label="Home">

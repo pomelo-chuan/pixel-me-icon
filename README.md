@@ -9,15 +9,15 @@
 ## Iconify
 
 ```sh
-npm install pixel-me-icon iconify-icon@^3
+npm install @pixel-me/icon iconify-icon@^3
 ```
 
 Register the collections once in a browser entry point that supports JSON imports.
 
 ```js
 import { addCollection } from 'iconify-icon'
-import pixel from 'pixel-me-icon/iconify/pixel.json'
-import smooth from 'pixel-me-icon/iconify/smooth.json'
+import pixel from '@pixel-me/icon/iconify/pixel.json'
+import smooth from '@pixel-me/icon/iconify/smooth.json'
 
 addCollection(pixel)
 addCollection(smooth)
@@ -35,12 +35,12 @@ Set CSS `color` to tint either style. Use multiples of 16 for crisp Pixel edges.
 In an existing Tailwind CSS 4 project, install the plugin and register it in your stylesheet.
 
 ```sh
-npm install -D pixel-me-icon @iconify/tailwind@^1.2.0
+npm install -D @pixel-me/icon @iconify/tailwind@^1.2.0
 ```
 
 ```css
 @import "tailwindcss";
-@plugin "pixel-me-icon/tailwind";
+@plugin "@pixel-me/icon/tailwind";
 ```
 
 ```html

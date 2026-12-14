@@ -1,6 +1,6 @@
 # Releasing Pixel Me Icon
 
-The npm package, Swift package tag and Android library share the version in `package.json`. Only stable `vMAJOR.MINOR.PATCH` tags trigger [Release](workflows/release.yml).
+The public npm package `@pixel-me/icon`, Swift package tag and Android library share the version in `package.json`. Only stable `vMAJOR.MINOR.PATCH` tags trigger [Release](workflows/release.yml).
 
 ## Before opening the repository
 
@@ -13,7 +13,7 @@ For subsequent releases, run `npm version patch --no-git-tag-version` or choose 
 ## First npm publication
 
 1. Run **Actions → Verify icons → Run workflow** on `main`. Confirm that the run used the intended commit and that every job passed. Download `npm-package` from that run and extract the ZIP.
-2. In the extracted directory, use the maintainer's npm account with two-factor authentication. Check the registry, account and archive contents before publishing.
+2. In the extracted directory, use an npm account with two-factor authentication and permission to create packages in the `pixel-me` organization. Confirm that the dry run shows `@pixel-me/icon@1.1.0` before publishing.
 
    ```sh
    npm login --registry=https://registry.npmjs.org/
@@ -22,8 +22,17 @@ For subsequent releases, run `npm version patch --no-git-tag-version` or choose 
    npm publish ./pixel-me-icon-1.1.0.tgz --registry=https://registry.npmjs.org/ --access public --ignore-scripts
    ```
 
-3. In the npm package settings, add a [GitHub Actions trusted publisher](https://docs.npmjs.com/trusted-publishers/) for `pomelo-chuan` / `pixel-me-icon`, workflow `release.yml`. Leave the environment empty and allow direct `npm publish`. The workflow uses GitHub-hosted runners with Node 24 and npm 11.5.1 or later.
-4. Tag the same commit using the steps below. The workflow compares the registry's SHA-512 integrity with the tested archive before creating the GitHub release.
+3. Tag the same commit using the steps below. The workflow compares the registry's SHA-512 integrity with the tested archive before creating the GitHub release. This check skips publication and therefore does not validate a trusted publisher.
+
+## Enable automatic npm publishing
+
+Set up [GitHub Actions trusted publishing](https://docs.npmjs.com/trusted-publishers/) within two days before the first automated release. In `@pixel-me/icon` → Settings → Trusted publishing, select GitHub Actions, set owner `pomelo-chuan`, repository `pixel-me-icon`, workflow `release.yml`, leave the environment empty and allow direct `npm publish`. Alternatively, use npm 11.15.0 or later with the maintainer account and 2FA.
+
+```sh
+npm trust github @pixel-me/icon --repo pomelo-chuan/pixel-me-icon --file release.yml --allow-publish
+```
+
+Push a new version tag within two days of setup so that the first successful OIDC publication activates the configuration. Recreate expired configurations. The workflow uses GitHub-hosted runners with Node 24 and npm 11.5.1 or later.
 
 ## Publish a tag
 

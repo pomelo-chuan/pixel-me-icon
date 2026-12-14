@@ -4,13 +4,13 @@ Use a local Iconify collection when your application chooses icons by name at ru
 
 | Style | Package import | Iconify name |
 | --- | --- | --- |
-| Pixel | `pixel-me-icon/iconify/pixel.json` | `pixel-me-icon:chevron-down` |
-| Smooth | `pixel-me-icon/iconify/smooth.json` | `pixel-me-icon-smooth:chevron-down` |
+| Pixel | `@pixel-me/icon/iconify/pixel.json` | `pixel-me-icon:chevron-down` |
+| Smooth | `@pixel-me/icon/iconify/smooth.json` | `pixel-me-icon-smooth:chevron-down` |
 
 ## Install from npm
 
 ```sh
-npm install pixel-me-icon iconify-icon@^3
+npm install @pixel-me/icon iconify-icon@^3
 ```
 
 ## Register the collections
@@ -19,8 +19,8 @@ In a browser entry point with bundler support for JSON imports, register each st
 
 ```js
 import { addCollection } from 'iconify-icon'
-import pixel from 'pixel-me-icon/iconify/pixel.json'
-import smooth from 'pixel-me-icon/iconify/smooth.json'
+import pixel from '@pixel-me/icon/iconify/pixel.json'
+import smooth from '@pixel-me/icon/iconify/smooth.json'
 
 addCollection(pixel)
 addCollection(smooth)
@@ -59,7 +59,7 @@ import { writeFileSync } from 'node:fs'
 import { getIcons } from '@iconify/utils'
 
 const require = createRequire(import.meta.url)
-const pixel = require('pixel-me-icon/iconify/pixel.json')
+const pixel = require('@pixel-me/icon/iconify/pixel.json')
 const selected = getIcons(pixel, ['home', 'clock', 'settings'], true)
 if (selected.not_found?.length) throw new Error(selected.not_found.join(', '))
 writeFileSync('selected-pixel.json', JSON.stringify(selected))
@@ -69,7 +69,7 @@ Import only the generated file in browser code. Filtering an already imported co
 
 ## Static sites
 
-You can also serve Iconify from your own site without a bundler. Copy `node_modules/iconify-icon/dist/iconify-icon.mjs` and `node_modules/pixel-me-icon/dist/iconify/pixel.json` into your site's `assets/` directory. Serve both files over HTTP with the correct JavaScript and JSON MIME types. Register the data before assigning the icon name.
+You can also serve Iconify from your own site without a bundler. Copy `node_modules/iconify-icon/dist/iconify-icon.mjs` and `node_modules/@pixel-me/icon/dist/iconify/pixel.json` into your site's `assets/` directory. Serve both files over HTTP with the correct JavaScript and JSON MIME types. Register the data before assigning the icon name.
 
 ```html
 <button type="button" aria-label="Home">

@@ -1,11 +1,11 @@
 # Iconify + Tailwind CSS
 
-`pixel-me-icon/tailwind` は `@iconify/tailwind` 経由で両方のローカルコレクションを読み込みます。ビルド時にテンプレート内から検出されたアイコンクラスのみ CSS マスクとして出力されるため、ブラウザに必要なのはコンパイル済み CSS のみです。
+`@pixel-me/icon/tailwind` は `@iconify/tailwind` 経由で両方のローカルコレクションを読み込みます。ビルド時にテンプレート内から検出されたアイコンクラスのみ CSS マスクとして出力されるため、ブラウザに必要なのはコンパイル済み CSS のみです。
 
 ## npm からインストールする
 
 ```sh
-npm install -D pixel-me-icon @iconify/tailwind@^1.2.0
+npm install -D @pixel-me/icon @iconify/tailwind@^1.2.0
 ```
 
 使用中の Tailwind バージョンに合わせて設定を選択してください。以下の例ではプロジェクトルートに `index.html` と `input.css` がある構成を想定しています。既存のビルドパイプラインがある場合はそのまま組み込んでください。
@@ -16,7 +16,7 @@ npm install -D pixel-me-icon @iconify/tailwind@^1.2.0
 
 ```css
 @import "tailwindcss";
-@plugin "pixel-me-icon/tailwind";
+@plugin "@pixel-me/icon/tailwind";
 ```
 
 後述の HTML を追加したら、`npx @tailwindcss/cli -i ./input.css -o ./output.css` を実行します。
@@ -28,7 +28,7 @@ npm install -D pixel-me-icon @iconify/tailwind@^1.2.0
 ```js
 module.exports = {
   content: ['./index.html', './src/**/*.{html,js,ts}'],
-  plugins: [require('pixel-me-icon/tailwind')],
+  plugins: [require('@pixel-me/icon/tailwind')],
 }
 ```
 

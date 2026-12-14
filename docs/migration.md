@@ -12,7 +12,7 @@ Iconify is the single source of Web icons. Choose [runtime registration](iconify
 | Root JavaScript imports, named glyphs, `registerPixelIcon`, `renderSvg` and bundled TypeScript declarations | Import the JSON subpaths listed in the [Iconify guide](iconify.md). Register collections with `addCollection` and use Iconify's own rendering API. Replace camel-case Web glyph names such as `chevronDown` with `chevron-down`. |
 | Standalone SVG files in `dist/svg/` and `dist/svg-smooth/`, or `<use>` references to `dist/sprite/` | Replace each image or sprite reference with an Iconify element or a Tailwind icon class. Existing asset URLs have no direct replacement. |
 
-The npm package exports `pixel-me-icon/iconify/pixel.json`, `pixel-me-icon/iconify/smooth.json` and `pixel-me-icon/tailwind`. The Swift Package was renamed from `PixelIcon` (`PixelIcon`, `PixelIconGlyph`, `PixelIconShape`, `PixelIconStyle`) to `PixelMeIcon` (`PixelMeIcon`, `PixelMeIconGlyph`, `PixelMeIconShape`, `PixelMeIconStyle`). Android drawables use `pixel_me_icon_` and `pixel_me_icon_smooth_` under namespace `io.github.pomelochuan.pixelmeicon` (see the [Android guide](android.md)).
+The npm package exports `@pixel-me/icon/iconify/pixel.json`, `@pixel-me/icon/iconify/smooth.json` and `@pixel-me/icon/tailwind`. The Swift Package was renamed from `PixelIcon` (`PixelIcon`, `PixelIconGlyph`, `PixelIconShape`, `PixelIconStyle`) to `PixelMeIcon` (`PixelMeIcon`, `PixelMeIconGlyph`, `PixelMeIconShape`, `PixelMeIconStyle`). Android drawables use `pixel_me_icon_` and `pixel_me_icon_smooth_` under namespace `io.github.pomelochuan.pixelmeicon` (see the [Android guide](android.md)).
 
 ## Naming decisions
 

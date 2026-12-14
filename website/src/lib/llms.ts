@@ -51,8 +51,8 @@ export function buildLlmsTxt(
   - **Pixel**：整数像素网格，在 16、32、48px 等倍数尺寸下最锐利。
   - **Smooth**：圆角描边与实心细节，适合 20、24px 等中间尺寸。
 - 命名对照（以 \`chevron-down\` 为例）：
-  - Iconify Pixel：\`pixel-me-icon:chevron-down\`（导入 \`pixel-me-icon/iconify/pixel.json\`）
-  - Iconify Smooth：\`pixel-me-icon-smooth:chevron-down\`（导入 \`pixel-me-icon/iconify/smooth.json\`）
+  - Iconify Pixel：\`pixel-me-icon:chevron-down\`（导入 \`@pixel-me/icon/iconify/pixel.json\`）
+  - Iconify Smooth：\`pixel-me-icon-smooth:chevron-down\`（导入 \`@pixel-me/icon/iconify/smooth.json\`）
   - Tailwind CSS Pixel：\`icon-[pixel-me-icon--chevron-down]\`（前缀与名称之间为双连字符）
   - Tailwind CSS Smooth：\`icon-[pixel-me-icon-smooth--chevron-down]\`
   - iOS SwiftUI：\`PixelMeIcon(.chevronDown)\` / \`PixelMeIcon(.chevronDown, style: .smooth)\`
@@ -106,8 +106,8 @@ ${otherLocales.join('\n')}
   - **Pixel**：整數像素格線，在 16、32、48px 等倍數尺寸下最銳利。
   - **Smooth**：圓角描邊與實心細節，適合 20、24px 等中間尺寸。
 - 命名對照（以 \`chevron-down\` 為例）：
-  - Iconify Pixel：\`pixel-me-icon:chevron-down\`（匯入 \`pixel-me-icon/iconify/pixel.json\`）
-  - Iconify Smooth：\`pixel-me-icon-smooth:chevron-down\`（匯入 \`pixel-me-icon/iconify/smooth.json\`）
+  - Iconify Pixel：\`pixel-me-icon:chevron-down\`（匯入 \`@pixel-me/icon/iconify/pixel.json\`）
+  - Iconify Smooth：\`pixel-me-icon-smooth:chevron-down\`（匯入 \`@pixel-me/icon/iconify/smooth.json\`）
   - Tailwind CSS Pixel：\`icon-[pixel-me-icon--chevron-down]\`（前綴與名稱之間為雙連字號）
   - Tailwind CSS Smooth：\`icon-[pixel-me-icon-smooth--chevron-down]\`
   - iOS SwiftUI：\`PixelMeIcon(.chevronDown)\` / \`PixelMeIcon(.chevronDown, style: .smooth)\`
@@ -161,8 +161,8 @@ ${otherLocales.join('\n')}
   - **Pixel**：整数グリッド。16・32・48px など 16 の倍数サイズで最も鮮明です。
   - **Smooth**：丸みのあるストロークと塗りつぶしアクセント。20・24px などの中間サイズに適しています。
 - 命名規則（例：\`chevron-down\`）：
-  - Iconify Pixel：\`pixel-me-icon:chevron-down\`（\`pixel-me-icon/iconify/pixel.json\` をインポート）
-  - Iconify Smooth：\`pixel-me-icon-smooth:chevron-down\`（\`pixel-me-icon/iconify/smooth.json\` をインポート）
+  - Iconify Pixel：\`pixel-me-icon:chevron-down\`（\`@pixel-me/icon/iconify/pixel.json\` をインポート）
+  - Iconify Smooth：\`pixel-me-icon-smooth:chevron-down\`（\`@pixel-me/icon/iconify/smooth.json\` をインポート）
   - Tailwind CSS Pixel：\`icon-[pixel-me-icon--chevron-down]\`（プレフィックスと名前の間はハイフン 2 つ）
   - Tailwind CSS Smooth：\`icon-[pixel-me-icon-smooth--chevron-down]\`
   - iOS SwiftUI：\`PixelMeIcon(.chevronDown)\` / \`PixelMeIcon(.chevronDown, style: .smooth)\`
@@ -215,8 +215,8 @@ ${otherLocales.join('\n')}
   - **Pixel**: integer grid; crispest at multiples of 16px (16, 32, 48).
   - **Smooth**: rounded strokes and filled accents; crisp at intermediate sizes (20, 24).
 - Naming convention from an icon name (example: \`chevron-down\`):
-  - Iconify Pixel: \`pixel-me-icon:chevron-down\` (import \`pixel-me-icon/iconify/pixel.json\`)
-  - Iconify Smooth: \`pixel-me-icon-smooth:chevron-down\` (import \`pixel-me-icon/iconify/smooth.json\`)
+  - Iconify Pixel: \`pixel-me-icon:chevron-down\` (import \`@pixel-me/icon/iconify/pixel.json\`)
+  - Iconify Smooth: \`pixel-me-icon-smooth:chevron-down\` (import \`@pixel-me/icon/iconify/smooth.json\`)
   - Tailwind CSS Pixel: \`icon-[pixel-me-icon--chevron-down]\` (double hyphen between prefix and name)
   - Tailwind CSS Smooth: \`icon-[pixel-me-icon-smooth--chevron-down]\`
   - iOS SwiftUI: \`PixelMeIcon(.chevronDown)\` / \`PixelMeIcon(.chevronDown, style: .smooth)\`

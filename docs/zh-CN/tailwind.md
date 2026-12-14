@@ -1,11 +1,11 @@
 # Iconify + Tailwind CSS
 
-`pixel-me-icon/tailwind` 通过 `@iconify/tailwind` 加载两套本地图标集。Tailwind 在构建时为扫描到的图标类生成 CSS 遮罩，浏览器只需加载编译后的 CSS。
+`@pixel-me/icon/tailwind` 通过 `@iconify/tailwind` 加载两套本地图标集。Tailwind 在构建时为扫描到的图标类生成 CSS 遮罩，浏览器只需加载编译后的 CSS。
 
 ## 通过 npm 安装
 
 ```sh
-npm install -D pixel-me-icon @iconify/tailwind@^1.2.0
+npm install -D @pixel-me/icon @iconify/tailwind@^1.2.0
 ```
 
 根据 Tailwind 版本选择下面的配置。示例假设 `index.html` 和 `input.css` 都在项目根目录。已有构建流程的项目可以直接在原配置中注册插件。
@@ -16,7 +16,7 @@ npm install -D pixel-me-icon @iconify/tailwind@^1.2.0
 
 ```css
 @import "tailwindcss";
-@plugin "pixel-me-icon/tailwind";
+@plugin "@pixel-me/icon/tailwind";
 ```
 
 将下方的 HTML 示例写入 `index.html` 后，运行 `npx @tailwindcss/cli -i ./input.css -o ./output.css`。
@@ -28,7 +28,7 @@ npm install -D pixel-me-icon @iconify/tailwind@^1.2.0
 ```js
 module.exports = {
   content: ['./index.html', './src/**/*.{html,js,ts}'],
-  plugins: [require('pixel-me-icon/tailwind')],
+  plugins: [require('@pixel-me/icon/tailwind')],
 }
 ```
 

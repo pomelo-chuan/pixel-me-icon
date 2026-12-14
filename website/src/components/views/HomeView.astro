@@ -50,8 +50,8 @@ const snippets = [
     docHref: localePath(locale, 'docs/iconify'),
     codeHtml: await renderCodeSnippet(
 `import { addCollection } from 'iconify-icon'
-import pixel from 'pixel-me-icon/iconify/pixel.json'
-import smooth from 'pixel-me-icon/iconify/smooth.json'
+import pixel from '@pixel-me/icon/iconify/pixel.json'
+import smooth from '@pixel-me/icon/iconify/smooth.json'
 
 addCollection(pixel)
 addCollection(smooth)
@@ -69,7 +69,7 @@ addCollection(smooth)
     codeHtml: await renderCodeSnippet(
 `/* input.css (Tailwind CSS 4) */
 @import "tailwindcss";
-@plugin "pixel-me-icon/tailwind";
+@plugin "@pixel-me/icon/tailwind";
 
 <!-- Use double hyphens between collection prefix and icon name -->
 <span class="icon-[pixel-me-icon--home] text-[32px]" aria-hidden="true"></span>

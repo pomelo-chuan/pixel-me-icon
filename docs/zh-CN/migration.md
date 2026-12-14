@@ -12,7 +12,7 @@ Web 图标统一由 Iconify 提供。需要在运行时按名称选择图标时�
 | 从包根目录导入 JavaScript、具名导出的字形、`registerPixelIcon`、`renderSvg` 和随包提供的 TypeScript 声明 | 按 [Iconify 指南](iconify.md) 导入 JSON，用 `addCollection` 注册，再用 Iconify 的 API 渲染。将 `chevronDown` 这类驼峰名称改为 `chevron-down`。 |
 | `dist/svg/` 和 `dist/svg-smooth/` 中的独立 SVG 文件，或通过 `<use>` 引用的 `dist/sprite/` 资源 | 将每处图片或精灵图引用改为 Iconify 元素或 Tailwind 图标类。旧资源 URL 没有直接对应的新地址。 |
 
-npm 包提供三个导出路径，分别是 `pixel-me-icon/iconify/pixel.json`、`pixel-me-icon/iconify/smooth.json` 和 `pixel-me-icon/tailwind`。
+npm 包提供三个导出路径，分别是 `@pixel-me/icon/iconify/pixel.json`、`@pixel-me/icon/iconify/smooth.json` 和 `@pixel-me/icon/tailwind`。
 
 ## 更新原生应用
 
