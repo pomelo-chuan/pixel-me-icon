@@ -31,8 +31,8 @@ const ui = getUi(locale);
 const localeInfo = LOCALE_META[locale];
 const pageDesc = description ?? ui.siteDescription;
 const fullTitle = title === PROJECT_META.displayName ? title : `${title} — ${PROJECT_META.displayName}`;
-const settingsBody = ICON_MAP.get('settings')?.pixelBody ?? '';
-const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" color="#fff1d3"><rect width="16" height="16" rx="3" fill="#253c35"/>${settingsBody}</svg>`;
+const brandBody = ICON_MAP.get('pixel-me')?.pixelBody ?? '';
+const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" color="#fff1d3"><rect width="16" height="16" rx="3" fill="#253c35"/>${brandBody}</svg>`;
 const faviconHref = `data:image/svg+xml,${encodeURIComponent(faviconSvg)}`;
 
 const currentPathname = Astro.url.pathname;
@@ -75,7 +75,7 @@ const toastI18n = ui.toast;
       <div class="site-header-inner">
         <a class="brand" href={localePath(locale, '')}>
           <span class="brand-mark">
-            <Icon name="app-grid" size={16} />
+            <Icon name="pixel-me" size={16} />
           </span>
           <span>{PROJECT_META.displayName}</span>
           <span class="brand-version">v{PROJECT_META.version}</span>

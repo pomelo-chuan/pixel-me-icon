@@ -1,6 +1,6 @@
 # Pixel Me Icon
 
-**234 monochrome icons in 18 categories**, each available in Pixel and Smooth styles. Both styles use a 16×16 canvas with a one-unit margin. Pick an icon name from `src/icons/` (or browse `preview/index.html`) and use it across Web, iOS and Android.
+**235 monochrome icons in 18 categories**, each available in Pixel and Smooth styles. Both styles use a 16×16 canvas with a one-unit margin. Pick an icon name from `src/icons/` (or browse `preview/index.html`) and use it across Web, iOS and Android.
 
 | Platform | Integration guide | Pixel | Smooth |
 | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ Both styles inherit color from the consuming UI. Each icon's `group` field in `s
 | `tools/design/`, `tools/preview/` | OpenPencil and browser preview tooling |
 | `tools/tests/` | Node, Swift, Web and Android tests |
 | `tools/android/` | Gradle library and Maven configuration |
-| `dist/iconify/` | `pixel.json` and `smooth.json`, each with 234 icons |
+| `dist/iconify/` | `pixel.json` and `smooth.json`, each with 235 icons |
 | `tools/tailwind.cjs` | Tailwind plugin that uses both local Iconify collections |
 | `Package.swift`, `src/swift/` | Swift Package with both styles |
 | `dist/android/res/drawable/` | 468 XML resources for Android |

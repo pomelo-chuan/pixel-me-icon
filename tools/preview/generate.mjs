@@ -14,7 +14,7 @@ export function generatePreviewSite(outputDir = 'preview') {
   for (const [group, names] of Object.entries(pixel.categories)) {
     for (const name of names) groups[name] = group;
   }
-  const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" color="#fff1d3"><rect width="16" height="16" rx="3" fill="#253c35"/>${pixel.icons.settings.body}</svg>`;
+  const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" color="#fff1d3"><rect width="16" height="16" rx="3" fill="#253c35"/>${pixel.icons['pixel-me'].body}</svg>`;
 
   const html = `<!doctype html>
 <html lang="en">

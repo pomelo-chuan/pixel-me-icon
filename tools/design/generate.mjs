@@ -75,7 +75,7 @@ const orderedNames = [
   'wrench', 'flask', 'database', 'server', 'cpu', 'package',
   'npm', 'rocket', 'puzzle', 'plug', 'workflow', 'command',
   'keyboard', 'book', 'bot', 'sidebar-on', 'sidebar-off', 'panel-bottom',
-  'split-horizontal', 'split-vertical',
+  'split-horizontal', 'split-vertical', 'pixel-me',
   // ai
   'brain', 'wand', 'zap', 'orbit', 'network', 'blocks',
   'compass', 'message-plus', 'messages', 'mic', 'mic-off', 'audio-lines',
@@ -355,6 +355,17 @@ const sheet = frame(doc, 'Pixel Me Icon 16×16 · Pixel and Smooth', 0, 0, W, 32
 mono(sheet, 'PIXEL ME ICON SYSTEM   /   16×16   ·   iOS / ANDROID / ICONIFY', M, 36, 11.5, C.green, true);
 text(sheet, 'Pixel Me Icon · Pixel and Smooth', M, 58, 34, C.ink, true);
 text(sheet, `${iconMap.size} icons in two styles share a 16×16 grid and a 14×14 safe area.`, M, 108, 14, C.muted);
+
+const mark = iconMap.get('pixel-me');
+const brand = frame(sheet, 'Website identity', 760, 32, 520, 96, C.card, 12);
+drawPixelIcon(brand, mark, 16, 16, 4, C.ink);
+drawSmoothIcon(brand, mark, 96, 16, 4, C.green);
+box(brand, 'Tab background', 192, 20, 16, 16, '#253c35', 3);
+drawPixelIcon(brand, mark, 192, 20, 1, C.cream);
+text(brand, 'Pixel Me Icon', 218, 19, 13, C.ink);
+box(brand, 'Header background', 192, 49, 30, 30, C.ink, 7);
+drawPixelIcon(brand, mark, 199, 56, 1, C.paper);
+text(brand, 'Pixel Me Icon', 232, 52, 18, C.ink, true);
 
 const stats = [
   ['GRID 16×16', C.ink, C.white, 100],
