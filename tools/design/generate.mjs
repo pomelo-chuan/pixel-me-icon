@@ -48,8 +48,8 @@ const orderedNames = [
   'vibrate', 'vibrate-off',
   // system
   'settings', 'globe', 'monitor', 'screensaver', 'lightbulb', 'smartphone',
-  'wifi', 'wifi-off', 'battery', 'bluetooth', 'power', 'scan',
-  'lock', 'unlock', 'shield', 'key', 'fingerprint',
+  'wifi', 'wifi-off', 'cloud-check', 'cloud-off', 'battery', 'bluetooth',
+  'power', 'scan', 'lock', 'unlock', 'shield', 'key', 'fingerprint',
   // appearance
   'scene', 'camera', 'palette', 'brush', 'contrast', 'sun',
   'moon',
@@ -81,7 +81,7 @@ const orderedNames = [
   'compass', 'message-plus', 'messages', 'mic', 'mic-off', 'audio-lines',
   'thumb-up', 'thumb-down', 'at-sign', 'slash-command', 'quote', 'clipboard-check',
   // notes
-  'sticky-note', 'notebook', 'file-plus', 'pin-off', 'highlighter', 'bold',
+  'sticky-note', 'sticky-note-plus', 'notebook', 'file-plus', 'pin-off', 'highlighter', 'bold',
   'italic', 'underline', 'strikethrough', 'heading', 'list-ordered', 'list-todo',
   'align-left', 'align-center', 'align-right', 'indent', 'outdent', 'table',
 ];
