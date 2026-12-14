@@ -1,6 +1,6 @@
 # Pixel Me Icon
 
-235 monochrome icons in 18 categories. Each icon comes in Pixel and Smooth styles on a 16×16 canvas. Use the same names across Web, iOS and Android.
+238 monochrome icons in 18 categories. Each icon comes in Pixel and Smooth styles on a 16×16 canvas. Use the same names across Web, iOS and Android.
 
 [Browse icons](https://icon.pixel-me.cc/icons/) · [npm package](https://www.npmjs.com/package/@pixel-me/icon) · [GitHub Releases](https://github.com/pomelo-chuan/pixel-me-icon/releases)
 
