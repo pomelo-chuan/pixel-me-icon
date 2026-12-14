@@ -18,7 +18,31 @@ function runOpenPencil(args, { withFonts = false } = {}) {
   });
 }
 
-const orderedNames = [
+const additions = [
+  'arrow-up-left', 'arrow-down-left', 'arrow-down-right', 'ellipsis-vertical', 'external-link', 'menu-left',
+  'plus-circle', 'minus-circle', 'plus-square', 'minus-square', 'move', 'grip-vertical',
+  'cut', 'rotate-left', 'rotate-right', 'duplicate', 'unlink', 'folder-plus',
+  'folder-minus', 'file-text', 'file-image', 'file-minus', 'clipboard', 'user-plus',
+  'user-minus', 'user-circle', 'log-in', 'log-out', 'alert-circle', 'ban',
+  'toggle-left', 'toggle-right', 'heart-filled', 'star-filled', 'bookmark-filled', 'image',
+  'video', 'headphones', 'volume-low', 'volume-zero', 'alarm-clock-off', 'timer-off',
+  'calendar-plus', 'calendar-check', 'calendar-days', 'reset', 'battery-full', 'battery-low',
+  'battery-charging', 'bluetooth-off', 'airplane', 'sync', 'laptop', 'tablet',
+  'watch', 'mouse', 'printer', 'hard-drive', 'reply', 'forward',
+  'inbox', 'mail-open', 'message-circle', 'bell-ring', 'file-check', 'file-search',
+  'file-archive', 'folder-check', 'folder-search', 'folder-lock', 'panels', 'columns',
+  'rows', 'sort-ascending', 'list-filter', 'filter-off', 'align-justify', 'text',
+  'type', 'remove-formatting', 'list-check', 'text-cursor', 'dashboard', 'chart-area',
+  'chart-bar-horizontal', 'chart-scatter', 'gauge', 'report', 'coffee', 'cup',
+  'apple', 'cake', 'pizza', 'cookie', 'cat', 'dog',
+  'chick', 'fish', 'bone', 'egg', 'ghost', 'alien',
+  'gem', 'chest', 'potion', 'joystick', 'cloud-sun', 'cloud-moon',
+  'cloud-snow', 'cloud-lightning', 'rainbow', 'umbrella', 'leaf', 'tree',
+  'flower', 'sprout', 'cactus', 'mushroom', 'bed', 'sleep',
+  'focus', 'coffee-break', 'hourglass-end', 'flame',
+];
+
+const originalNames = [
   // navigation
   'home', 'menu', 'list', 'app-grid', 'ellipsis', 'close',
   'check', 'chevron-left', 'chevron-right', 'chevron-up', 'chevron-down', 'caret-left',
@@ -86,6 +110,7 @@ const orderedNames = [
   'align-left', 'align-center', 'align-right', 'indent', 'outdent', 'table',
 ];
 
+const orderedNames = [...additions, ...originalNames];
 const iconMap = new Map(loadAndValidateIcons().map(icon => [icon.name, icon]));
 if (new Set(orderedNames).size !== iconMap.size || orderedNames.length !== iconMap.size ||
     orderedNames.some(name => !iconMap.has(name))) {
@@ -338,7 +363,9 @@ function drawDualCard(parent, icon, x, y, w = 304, h = 162) {
   box(card, 'cdiv', 14, 112, w - 28, 1, '#eceee4');
   mono(card, icon.name, 14, 120, 12.5, C.ink, true);
   text(card, icon.group, 14, 139, 11.5, C.muted);
-  sourceBadge(card, icon.source, w - 52, 126);
+  if (icon.source !== '新增' || additions.includes(icon.name)) {
+    sourceBadge(card, icon.source, w - 52, 126);
+  }
 }
 
 // =========================================================================
@@ -349,11 +376,11 @@ const M = 48;
 const CW = W - M * 2;
 
 const doc = { version: '2.8', children: [] };
-const sheet = frame(doc, 'Pixel Me Icon 16×16 · Pixel and Smooth', 0, 0, W, 3200, C.paper);
+const sheet = frame(doc, 'Pixel Me Icon 2.0 · Pixel and Smooth', 0, 0, W, 3200, C.paper);
 
 // ----- HEADER -----
 mono(sheet, 'PIXEL ME ICON SYSTEM   /   16×16   ·   iOS / ANDROID / ICONIFY', M, 36, 11.5, C.green, true);
-text(sheet, 'Pixel Me Icon · Pixel and Smooth', M, 58, 34, C.ink, true);
+text(sheet, 'Pixel Me Icon 2.0 · Pixel and Smooth', M, 58, 34, C.ink, true);
 text(sheet, `${iconMap.size} icons in two styles share a 16×16 grid and a 14×14 safe area.`, M, 108, 14, C.muted);
 
 const mark = iconMap.get('pixel-me');
@@ -486,7 +513,7 @@ y += specH + 38;
 
 // ----- SECTION 02: ALL ICONS SIDE-BY-SIDE MATRIX -----
 mono(sheet, `02   /   COMPLETE ${iconMap.size}-ICON SIDE-BY-SIDE CATALOG  (PIXEL  ×  SMOOTH 1:1)`, M, y, 11.5, C.green, true);
-text(sheet, `All ${iconMap.size} icons in both styles`, M, y + 18, 22, C.ink, true);
+text(sheet, `New in 2.0 · ${additions.length} icons`, M, y + 18, 22, C.ink, true);
 
 sourceBadge(sheet, '共用', W - M - 276, y + 22);
 text(sheet, 'iOS+Web', W - M - 222, y + 23, 11, C.muted);
@@ -501,12 +528,18 @@ const colW = (CW - colGap * (cols - 1)) / cols;
 const cardH = 162;
 const rowGap = 16;
 
-orderedNames.forEach((name, idx) => {
-  const col = idx % cols;
-  const row = Math.floor(idx / cols);
-  drawDualCard(sheet, iconMap.get(name), M + col * (colW + colGap), y + row * (cardH + rowGap), colW, cardH);
-});
-y += Math.ceil(iconMap.size / cols) * (cardH + rowGap) - rowGap + 38;
+function drawCatalog(names) {
+  names.forEach((name, idx) => {
+    const col = idx % cols;
+    const row = Math.floor(idx / cols);
+    drawDualCard(sheet, iconMap.get(name), M + col * (colW + colGap), y + row * (cardH + rowGap), colW, cardH);
+  });
+  y += Math.ceil(names.length / cols) * (cardH + rowGap) - rowGap + 38;
+}
+drawCatalog(additions);
+text(sheet, `Original collection · ${originalNames.length} icons`, M, y, 22, C.ink, true);
+y += 42;
+drawCatalog(originalNames);
 
 // ----- SECTION 03: DARK SHOWCASE — SMOOTH FAMILY WALL + 1X STRIPS -----
 const wallW = CW - 64;
@@ -530,7 +563,7 @@ orderedNames.forEach((name, idx) => {
   const cx = Math.round(col * cellW + (cellW - 32) / 2);
   const cy = 20 + row * 68;
   drawSmoothIcon(wall2x, iconMap.get(name), cx, cy, 2, C.cream);
-  const lbl = mono(wall2x, name, col * cellW + 2, cy + 38, 8, '#7da190');
+  const lbl = mono(wall2x, name, col * cellW + 2, cy + 38, Math.min(8, (cellW - 8) / (name.length * 0.62)), '#7da190');
   Object.assign(lbl, { width: cellW - 4, height: 12, textGrowth: 'fixed-width', textAlign: 'center' });
 });
 
