@@ -83,7 +83,9 @@ jobs:
       - run: gradle -p tools/android publishReleasePublicationToLocalBuildRepository
       - name: Check packaged resources
         run: |
-          diff <(ls dist/android/res/drawable | sort) <(unzip -Z1 tools/android/build/outputs/aar/*-release.aar | sed -n 's|^res/drawable/||p' | sort)
+          unzip -Z1 tools/android/build/outputs/aar/*-release.aar > "$RUNNER_TEMP/aar-files"
+          diff <(ls dist/android/res/drawable | sort) \
+            <(sed -nE 's|^res/drawable/(.+)$|\1|p' "$RUNNER_TEMP/aar-files" | sort)
       - uses: actions/upload-artifact@v4
         if: inputs.release
         with:
