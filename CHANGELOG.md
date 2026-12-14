@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.1.1](https://github.com/pomelo-chuan/pixel-me-icon/releases/tag/v1.1.1) — 2026-12-14
+
+- Update the [npm README](https://www.npmjs.com/package/@pixel-me/icon/v/1.1.1) with matching Pixel and Smooth examples for Iconify and Tailwind CSS.
+- Link to Android downloads and clarify Swift Package Manager setup.
+
 ## [1.1.0](https://github.com/pomelo-chuan/pixel-me-icon/releases/tag/v1.1.0) — 2026-12-14
 
 - Include 235 icons in Pixel and Smooth styles across 18 categories.
