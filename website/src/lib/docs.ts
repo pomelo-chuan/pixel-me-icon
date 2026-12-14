@@ -52,6 +52,7 @@ const DOC_HINTS: Record<
     section: 'Integrations',
     shortTitles: {
       en: 'Iconify (Web)',
+      'zh-CN': 'Iconify（Web）',
       'zh-TW': 'Iconify（Web）',
       ja: 'Iconify（Web）',
     },
@@ -62,6 +63,7 @@ const DOC_HINTS: Record<
     section: 'Integrations',
     shortTitles: {
       en: 'Tailwind CSS',
+      'zh-CN': 'Tailwind CSS',
       'zh-TW': 'Tailwind CSS',
       ja: 'Tailwind CSS',
     },
@@ -72,6 +74,7 @@ const DOC_HINTS: Record<
     section: 'Integrations',
     shortTitles: {
       en: 'iOS (SwiftUI & UIKit)',
+      'zh-CN': 'iOS（SwiftUI 与 UIKit）',
       'zh-TW': 'iOS（SwiftUI 與 UIKit）',
       ja: 'iOS（SwiftUI / UIKit）',
     },
@@ -82,6 +85,7 @@ const DOC_HINTS: Record<
     section: 'Integrations',
     shortTitles: {
       en: 'Android (VectorDrawable)',
+      'zh-CN': 'Android（VectorDrawable）',
       'zh-TW': 'Android（VectorDrawable）',
       ja: 'Android（VectorDrawable）',
     },
@@ -92,6 +96,7 @@ const DOC_HINTS: Record<
     section: 'Reference',
     shortTitles: {
       en: 'Migration',
+      'zh-CN': '迁移指南',
       'zh-TW': '遷移指南',
       ja: 'マイグレーション',
     },

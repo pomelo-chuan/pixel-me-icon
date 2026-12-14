@@ -1,8 +1,8 @@
-export type Locale = 'en' | 'zh-TW' | 'ja';
+export type Locale = 'en' | 'zh-CN' | 'zh-TW' | 'ja';
 
 export const DEFAULT_LOCALE: Locale = 'en';
-export const LOCALES: readonly Locale[] = ['en', 'zh-TW', 'ja'];
-export const NON_DEFAULT_LOCALES: readonly Exclude<Locale, 'en'>[] = ['zh-TW', 'ja'];
+export const LOCALES: readonly Locale[] = ['en', 'zh-CN', 'zh-TW', 'ja'];
+export const NON_DEFAULT_LOCALES: readonly Exclude<Locale, 'en'>[] = ['zh-CN', 'zh-TW', 'ja'];
 
 export interface LocaleInfo {
   code: Locale;
@@ -19,6 +19,13 @@ export const LOCALE_META: Record<Locale, LocaleInfo> = {
     label: 'English',
     shortLabel: 'EN',
     docsDir: 'docs',
+  },
+  'zh-CN': {
+    code: 'zh-CN',
+    htmlLang: 'zh-Hans-CN',
+    label: '简体中文',
+    shortLabel: '简中',
+    docsDir: 'docs/zh-CN',
   },
   'zh-TW': {
     code: 'zh-TW',
@@ -37,7 +44,7 @@ export const LOCALE_META: Record<Locale, LocaleInfo> = {
 };
 
 export function isLocale(value: string | undefined): value is Locale {
-  return value === 'en' || value === 'zh-TW' || value === 'ja';
+  return value === 'en' || value === 'zh-CN' || value === 'zh-TW' || value === 'ja';
 }
 
 export function withBase(path: string, base = import.meta.env.BASE_URL): string {
@@ -80,6 +87,26 @@ export function switchLocalePath(
 }
 
 const GROUP_TRANSLATIONS: Record<Exclude<Locale, 'en'>, Record<string, string>> = {
+  'zh-CN': {
+    ai: 'AI',
+    appearance: '外观',
+    communication: '通信',
+    data: '数据',
+    development: '开发',
+    editing: '编辑',
+    files: '文件',
+    finance: '金融',
+    game: '游戏',
+    marks: '标记',
+    media: '媒体',
+    nature: '自然',
+    navigation: '导航',
+    notes: '笔记',
+    status: '状态',
+    system: '系统',
+    time: '时间',
+    view: '视图',
+  },
   'zh-TW': {
     ai: 'AI',
     appearance: '外觀',
@@ -383,6 +410,135 @@ export const UI_TEXT: Record<Locale, UiText> = {
       downloadSvg: 'Download .svg',
       catalogNameLabel: 'Icon name',
       copyLabel: 'Copy',
+    },
+  },
+  'zh-CN': {
+    siteDescription:
+      '适用于 Iconify、Tailwind CSS、iOS 与 Android 的 16×16 单色双风格（Pixel 与 Smooth）图标库。',
+    nav: {
+      docs: '文档',
+      icons: '图标库',
+      llms: 'llms.txt',
+      githubLabel: 'GitHub 仓库',
+      themeLabel: '切换深浅主题',
+      langLabel: '切换语言',
+    },
+    footer: {
+      summary: (count) => `共 ${count} 个 Pixel 与 Smooth 双风格图标 · MIT 授权`,
+      docs: '文档',
+      explorer: '图标浏览器',
+    },
+    toast: {
+      copied: '已复制到剪贴板',
+      copyFailed: '无法复制',
+      copiedCode: '已复制代码',
+      copiedMd: '已复制 Markdown 原文',
+      loadMdFailed: '加载 Markdown 失败',
+      copyBtn: '复制',
+      copiedBtn: '已复制',
+    },
+    home: {
+      badge: (icons, categories) => `${icons} 个图标 · ${categories} 种分类 · Pixel & Smooth`,
+      h1Line1: '16×16 单色像素图标，',
+      h1Line2Prefix: '为',
+      h1Line2Accent: '每一块屏幕',
+      h1Line2Suffix: '而生。',
+      leadHtml:
+        '同一套图标源码可编译为 <strong>Iconify</strong>、<strong>Tailwind CSS</strong>、<strong>SwiftUI / UIKit</strong> 与 <strong>Android VectorDrawable</strong> 资源。每个图标都有基于整数网格的 <em>Pixel</em> 和采用圆角线条的 <em>Smooth</em> 两种风格。',
+      browseIcons: (count) => `浏览全部 ${count} 个图标`,
+      readDocs: '阅读文档',
+      canvasLabel: '16×16 画布 · 14×14 安全区域',
+      quickTitle: '跨平台共用同一个名称',
+      quickSubtitle: '从图标库挑选 kebab-case 名称，直接应用至 Web、iOS 与 Android。',
+      allGuides: '查看全部平台指南',
+      readFullGuide: (label) => `阅读完整 ${label} 指南`,
+      stylesTitle: '两种风格，同一套几何规范',
+      stylesSubtitle: '点击下方任意图标即可复制名称，或前往图标浏览器复制各平台代码。',
+      openExplorer: (count) => `打开图标浏览器 (${count})`,
+      llmBadge: 'AI 开发工具',
+      llmTitlePrefix: '内置 ',
+      llmTitleSuffix: ' 供编程助手读取',
+      llmDescHtml:
+        '构建时根据 <code>src/icons/*.json</code> 与项目 Markdown 文档自动生成。将 <code>/zh-CN/llms-full.txt</code> 提供给编程助手，方便它查找各平台的图标名称和用法。',
+      llmCards: {
+        llmsDesc: '包含命名规则、风格说明和按分类整理的图标清单。',
+        fullDesc: (guides, icons) =>
+          `一个纯文本文件，包含全部 ${guides} 篇指南与 ${icons} 个图标的跨平台对照表。`,
+        mdDesc: '直接读取每篇指南的 Markdown 原文。',
+        jsonDesc: '可直接导入 Web 项目的 Iconify JSON 图标集。',
+      },
+    },
+    docs: {
+      overviewTitle: '文档总览',
+      overviewNav: '总览',
+      overviewDesc: (icons, categories) =>
+        `${icons} 个 16×16 单色图标、${categories} 种分类，提供 Pixel 与 Smooth 双风格。`,
+      sidebarGettingStarted: '快速开始',
+      sidebarPlatforms: '平台集成指南',
+      sidebarReference: '参考资料',
+      sidebarLlm: 'AI 与 LLM 接口',
+      iconExplorer: '图标浏览器',
+      jumpToGuide: '切换章节',
+      rawMd: '原始 .md',
+      copyMd: '复制 MD',
+      previous: '上一篇',
+      next: '下一篇',
+      onThisPage: '本页目录',
+      sectionLabel: {
+        Integrations: '平台集成',
+        Reference: '参考资料',
+      },
+      overview: {
+        introHtml:
+          '<strong>Pixel Me Icon</strong> 提供一套专为 Web、iOS 与 Android 编译的单色图标集。每个图标均采用 16×16 画布与 14×14 安全区域（四边各保留 1 单位边距），可按界面主题设置颜色。',
+        hPlatforms: '跨平台对照表',
+        platformsLeadPrefix: '从',
+        platformsLeadMid: '选择图标名（名称来自 ',
+        platformsLeadSuffix: '），按下表转换为对应平台的写法。',
+        thPlatform: '平台',
+        thGuide: '集成指南',
+        rowWebRuntime: 'Web（运行时）',
+        rowWebCss: 'Web（CSS Mask）',
+        rowIos: 'iOS / Apple',
+        rowAndroid: 'Android',
+        hStyles: 'Pixel 与 Smooth 风格',
+        pixelDescHtml:
+          '<strong>Pixel</strong> 严格对齐整数像素网格，在 <code>16</code>、<code>32</code> 或 <code>48</code> 像素下可保持锐利边缘。',
+        smoothDescHtml:
+          '<strong>Smooth</strong> 使用圆角描边与实心细节并保留共用几何（例如 <code>clock</code> 与 <code>globe</code> 共用同一组 14×14 外环），在 <code>20</code> 或 <code>24</code> 像素等中间尺寸下表现尤佳。',
+        hBuild: '从源码构建',
+        buildLeadHtml:
+          '需要 Node.js 20 或以上版本。运行一次 <code>npm ci</code> 安装开发依赖后，即可离线构建图标库。',
+        hLlms: 'AI 与 LLM 接口',
+        llmsLead:
+          '编程助手可以通过以下链接获取图标名称、代码示例和平台接入指南。',
+        llmsBullet1: '符合 llmstxt.org 规范的精简索引、命名规则与完整分类图标清单。',
+        llmsBullet2: (icons) => `包含全部简体中文指南和 ${icons} 个图标的跨平台对照表。`,
+        llmsBullet3Prefix: '各篇指南的 Markdown 原文（例如 ',
+        llmsBullet3Mid: '',
+        llmsBullet3Or: ' 或 ',
+        llmsBullet3Suffix: '）。',
+        llmsBullet4: '可供程序直接读取的 Iconify JSON 图标集。',
+      },
+    },
+    icons: {
+      title: '图标浏览器',
+      description: (icons) =>
+        `搜索并对比全部 ${icons} 个 Pixel 与 Smooth 单色图标，一键复制 Web、iOS 与 Android 代码。`,
+      subtitle: (icons, categories) =>
+        `搜索全部 ${icons} 个图标（共 ${categories} 种分类）。点击任一图标查看 16×16 网格并复制 Iconify、Tailwind、SwiftUI、Android 或 SVG 代码。`,
+      searchPlaceholder: '按名称或分类搜索（按 / 键定位）',
+      compare: '对比',
+      all: '全部',
+      emptyText: '找不到符合条件的图标。',
+      resetFilters: '重置筛选条件',
+      closeInspector: '关闭详情面板',
+      gridToggle: '显示 16×16 网格与安全区',
+      snippets: '代码片段',
+      copySvg: '复制 SVG',
+      downloadSvg: '下载 .svg',
+      catalogNameLabel: '图标名称',
+      copyLabel: '复制',
     },
   },
   'zh-TW': {

@@ -39,6 +39,61 @@ export function buildLlmsTxt(
     (l) => `- [${LOCALE_META[l].label}](${absUrl(site, localePath(l, 'llms.txt', base))})`,
   );
 
+  if (locale === 'zh-CN') {
+    return `# ${PROJECT_META.displayName}（简体中文）
+
+> ${PROJECT_META.iconCount} 个 16×16 单色图标、${PROJECT_META.categoryCount} 种分类，提供 Pixel 与 Smooth 双风格，支持 Web（Iconify 与 Tailwind CSS）、iOS（SwiftUI 与 UIKit）及 Android（VectorDrawable）。版本 ${PROJECT_META.version}。
+
+## 代码生成关键规则
+
+- 画布规范：16×16 画布与 14×14 安全区域（四边各留 1 单位边距），单色着色（Web 使用 \`currentColor\`、SwiftUI 使用 \`.foregroundStyle(...)\`、Android 使用 \`tint\`）。
+- 两种风格：
+  - **Pixel**：整数像素网格，在 16、32、48px 等倍数尺寸下最锐利。
+  - **Smooth**：圆角描边与实心细节，适合 20、24px 等中间尺寸。
+- 命名对照（以 \`chevron-down\` 为例）：
+  - Iconify Pixel：\`pixel-me-icon:chevron-down\`（导入 \`pixel-me-icon/iconify/pixel.json\`）
+  - Iconify Smooth：\`pixel-me-icon-smooth:chevron-down\`（导入 \`pixel-me-icon/iconify/smooth.json\`）
+  - Tailwind CSS Pixel：\`icon-[pixel-me-icon--chevron-down]\`（前缀与名称之间为双连字符）
+  - Tailwind CSS Smooth：\`icon-[pixel-me-icon-smooth--chevron-down]\`
+  - iOS SwiftUI：\`PixelMeIcon(.chevronDown)\` / \`PixelMeIcon(.chevronDown, style: .smooth)\`
+  - iOS UIKit：\`PixelMeIconGlyph.chevronDown.uiImage(size: 24, color: .label)\`
+  - Android Pixel：\`R.drawable.pixel_me_icon_chevron_down\`
+  - Android Smooth：\`R.drawable.pixel_me_icon_smooth_chevron_down\`
+- 唯一来源：下方所有图标名称与 \`group\` 分类均直接来自 \`src/icons/*.json\`，请使用清单中的名称。
+- 已移除旧版 API：不再提供 \`<pixel-icon>\`、\`dist/web/pixel-icon.min.js\`、独立 SVG 与 SVG sprite；Web 端一律改用 Iconify 或 Tailwind CSS。
+
+## 完整文档
+
+- [完整简体中文文档与 ${PROJECT_META.iconCount} 个图标跨平台对照表](${locUrl('llms-full.txt')})：一个纯文本文件，包含全部平台指南与所有合法图标标识符。
+
+## 平台集成指南
+
+${integrationLines.join('\n')}
+
+## 参考资料
+
+${referenceLines.join('\n')}
+- [图标浏览器](${locUrl('icons')})：支持 Pixel / Smooth 对比、尺寸预览与各平台代码一键复制。
+
+## 按分类整理的图标清单（共 ${PROJECT_META.iconCount} 个图标、${PROJECT_META.categoryCount} 种分类）
+
+${groupedIconLines.join('\n')}
+
+## 机器可读图标集
+
+- [Iconify Pixel JSON](${rootUrl('iconify/pixel.json')})：完整 IconifyJSON 图标集（\`pixel-me-icon\`，${PROJECT_META.iconCount} 个 Pixel 图标）。
+- [Iconify Smooth JSON](${rootUrl('iconify/smooth.json')})：完整 IconifyJSON 图标集（\`pixel-me-icon-smooth\`，${PROJECT_META.iconCount} 个 Smooth 图标）。
+
+## 其他语言版本
+
+${otherLocales.join('\n')}
+
+## 源码仓库
+
+- [GitHub Repository](${PROJECT_META.repoUrl})
+`;
+  }
+
   if (locale === 'zh-TW') {
     return `# ${PROJECT_META.displayName}（繁體中文）
 

@@ -6,7 +6,7 @@ This workspace is intentionally isolated from the root `package.json` so core pa
 
 - `../src/icons/*.json` (single source of icon names, labels, and `group` categories)
 - `../dist/iconify/{pixel,smooth}.json` (compiled Pixel and Smooth SVG bodies)
-- `../docs/*.md`, `../docs/zh-TW/*.md`, `../docs/ja/*.md` (auto-discovered multilingual guides in English, Traditional Chinese, and Japanese)
+- `../docs/*.md`, `../docs/zh-CN/*.md`, `../docs/zh-TW/*.md`, `../docs/ja/*.md` (auto-discovered multilingual guides in English, Simplified Chinese, Traditional Chinese, and Japanese)
 
 ## Local development
 
@@ -31,7 +31,7 @@ Output is written to `website/dist/` and includes:
 - `/docs` & `/docs/<slug>` — Rendered guides from `../docs/*.md`
 - `/docs/<slug>.md` — Raw Markdown mirrors of every guide
 - `/llms.txt` — Concise llmstxt.org index
-- `/llms-full.txt` — Complete single-file documentation and 166-icon cross-platform lookup table
+- `/llms-full.txt` — Complete single-file documentation and 235-icon cross-platform lookup table
 - `/iconify/pixel.json` & `/iconify/smooth.json` — Compiled Iconify collections
 
 ## Deployment environment variables
