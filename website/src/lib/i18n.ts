@@ -98,6 +98,7 @@ const GROUP_TRANSLATIONS: Record<Exclude<Locale, 'en'>, Record<string, string>> 
     game: '游戏',
     marks: '标记',
     media: '媒体',
+    lifestyle: '生活',
     nature: '自然',
     navigation: '导航',
     notes: '笔记',
@@ -118,6 +119,7 @@ const GROUP_TRANSLATIONS: Record<Exclude<Locale, 'en'>, Record<string, string>> 
     game: '遊戲',
     marks: '標記',
     media: '媒體',
+    lifestyle: '生活',
     nature: '自然',
     navigation: '導覽',
     notes: '筆記',
@@ -138,6 +140,7 @@ const GROUP_TRANSLATIONS: Record<Exclude<Locale, 'en'>, Record<string, string>> 
     game: 'ゲーム',
     marks: 'マーク',
     media: 'メディア',
+    lifestyle: 'ライフスタイル',
     nature: '自然',
     navigation: 'ナビゲーション',
     notes: 'ノート',
@@ -330,7 +333,7 @@ export const UI_TEXT: Record<Locale, UiText> = {
         'Generated automatically from <code>src/icons/*.json</code> and the repository Markdown docs at build time. Give your coding agent <code>/llms-full.txt</code> so it uses exact, verified icon names across every platform.',
       llmCards: {
         llmsDesc:
-          'Compact llmstxt.org index with naming conventions, style rules, and all 238 icons grouped by category.',
+          'Compact llmstxt.org index with naming conventions, style rules, and all 356 icons grouped by category.',
         fullDesc: (guides, icons) =>
           `Single-file context bundling all ${guides} guides plus a complete ${icons}-icon cross-platform lookup table.`,
         mdDesc:
@@ -593,7 +596,7 @@ export const UI_TEXT: Record<Locale, UiText> = {
       llmDescHtml:
         '在建置期直接從 <code>src/icons/*.json</code> 與專案 Markdown 文件自動生成。將 <code>/zh-TW/llms-full.txt</code> 提供給 AI 代理，即可確保跨平台產出準確且真實存在的圖示名稱。',
       llmCards: {
-        llmsDesc: '精簡的 llmstxt.org 索引，包含命名規則、雙風格原則與依分類整理的 238 個圖示清單。',
+        llmsDesc: '精簡的 llmstxt.org 索引，包含命名規則、雙風格原則與依分類整理的 356 個圖示清單。',
         fullDesc: (guides, icons) =>
           `單一純文字檔整合全部 ${guides} 篇指南與 ${icons} 個圖示的跨平台對照表。`,
         mdDesc: '每篇指南的純淨原始 Markdown 端點，不含 HTML 雜訊，節省 Token 消耗。',
@@ -724,7 +727,7 @@ export const UI_TEXT: Record<Locale, UiText> = {
       llmDescHtml:
         'ビルド時に <code>src/icons/*.json</code> と Markdown ドキュメントから自動生成されます。コーディングエージェントに <code>/ja/llms-full.txt</code> を渡せば、存在しないアイコン名を推測せず正確にコードを生成できます。',
       llmCards: {
-        llmsDesc: '命名規則・スタイル方針・カテゴリ別 238 アイコン一覧を備えた llmstxt.org インデックス。',
+        llmsDesc: '命名規則・スタイル方針・カテゴリ別 356 アイコン一覧を備えた llmstxt.org インデックス。',
         fullDesc: (guides, icons) =>
           `全 ${guides} 本のガイドと ${icons} アイコンのクロスプラットフォーム対応表を 1 ファイルに統合。`,
         mdDesc: 'HTML タグを含まない純粋な Markdown 原文エンドポイント。少ないトークンで取得できます。',

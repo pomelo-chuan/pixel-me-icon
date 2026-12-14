@@ -36,8 +36,7 @@ const additions = [
   'chart-bar-horizontal', 'chart-scatter', 'gauge', 'report', 'coffee', 'cup',
   'apple', 'cake', 'pizza', 'cookie', 'cat', 'dog',
   'chick', 'fish', 'bone', 'egg', 'ghost', 'alien',
-  'gem', 'chest', 'potion', 'joystick', 'cloud-sun', 'cloud-moon',
-  'cloud-snow', 'cloud-lightning', 'rainbow', 'umbrella', 'leaf', 'tree',
+  'gem', 'chest', 'potion', 'joystick', 'leaf', 'tree',
   'flower', 'sprout', 'cactus', 'mushroom', 'bed', 'sleep',
   'focus', 'coffee-break', 'hourglass-end', 'flame',
 ];

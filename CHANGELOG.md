@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Add 118 icons in both Pixel and Smooth styles, bringing the catalog to 356 icons across 19 categories, including the new Lifestyle category.
+- Keep all existing icon names and platform identifiers. No migration is required for existing icons.
+- Update Iconify collections, Tailwind masks, SwiftUI and UIKit glyphs, Android drawables, and the design and browser previews.
+
 ## [1.2.0](https://github.com/pomelo-chuan/pixel-me-icon/releases/tag/v1.2.0) — 2026-12-14
 
 - Add 3 new monochrome 16×16 icons in both Pixel and Smooth styles: `cloud-check`, `cloud-off`, and `sticky-note-plus` (total 238 icons).
