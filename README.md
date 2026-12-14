@@ -2,17 +2,28 @@
 
 235 monochrome icons in 18 categories. Each icon comes in Pixel and Smooth styles on a 16×16 canvas. Use the same names across Web, iOS and Android.
 
-[Browse icons](https://icon.pixel-me.cc/icons/) · [Documentation](https://icon.pixel-me.cc/docs/) · [简体中文](https://icon.pixel-me.cc/zh-CN/docs/) · [繁體中文](https://icon.pixel-me.cc/zh-TW/docs/) · [日本語](https://icon.pixel-me.cc/ja/docs/)
+[Browse icons](https://icon.pixel-me.cc/icons/) · [npm package](https://www.npmjs.com/package/@pixel-me/icon) · [GitHub Releases](https://github.com/pomelo-chuan/pixel-me-icon/releases)
+
+Docs · [English](https://icon.pixel-me.cc/docs/) · [简体中文](https://icon.pixel-me.cc/zh-CN/docs/) · [繁體中文](https://icon.pixel-me.cc/zh-TW/docs/) · [日本語](https://icon.pixel-me.cc/ja/docs/)
 
 [![Pixel and Smooth icons](https://icon.pixel-me.cc/share.png)](https://icon.pixel-me.cc/icons/)
 
-## Iconify
+## Web
+
+The npm package `@pixel-me/icon` includes two local Iconify collections and a Tailwind CSS plugin. Use [Iconify](#iconify) to choose icons by name at runtime or [Tailwind CSS](#tailwind-css) to generate CSS for the icons in your templates.
+
+| Style | Iconify name | Tailwind class |
+| --- | --- | --- |
+| Pixel | `pixel-me-icon:home` | `icon-[pixel-me-icon--home]` |
+| Smooth | `pixel-me-icon-smooth:home` | `icon-[pixel-me-icon-smooth--home]` |
+
+### Iconify
 
 ```sh
 npm install @pixel-me/icon iconify-icon@^3
 ```
 
-Register the collections once in a browser entry point that supports JSON imports.
+Register each style you use once in a browser entry point that supports JSON imports. Registered icons resolve locally without a request to the Iconify API.
 
 ```js
 import { addCollection } from 'iconify-icon'
@@ -30,7 +41,7 @@ addCollection(smooth)
 
 Set CSS `color` to tint either style. Use multiples of 16 for crisp Pixel edges. Import only the styles you need or [extract a subset](https://icon.pixel-me.cc/docs/iconify/#extract-a-subset) at build time.
 
-## Tailwind CSS
+### Tailwind CSS
 
 In an existing Tailwind CSS 4 project, install the plugin and register it in your stylesheet.
 
@@ -45,14 +56,20 @@ npm install -D @pixel-me/icon @iconify/tailwind@^1.2.0
 
 ```html
 <span class="icon-[pixel-me-icon--home] text-[32px]" aria-hidden="true"></span>
+<span class="icon-[pixel-me-icon-smooth--home] text-[24px]" aria-hidden="true"></span>
 ```
 
-See the [Tailwind guide](https://icon.pixel-me.cc/docs/tailwind/) for version 3.4 and Smooth examples.
+Keep the full class names in your templates so Tailwind can detect them. See the [Tailwind guide](https://icon.pixel-me.cc/docs/tailwind/) for Tailwind CSS 3.4 and CLI setup.
 
 ## Native apps
 
-- [SwiftUI and UIKit](https://icon.pixel-me.cc/docs/ios/) — Add `https://github.com/pomelo-chuan/pixel-me-icon.git` in Xcode and select the `PixelMeIcon` product. Use `PixelMeIcon(.home)` or `PixelMeIcon(.home, style: .smooth)`.
-- [Android Views and Compose](https://icon.pixel-me.cc/docs/android/) — Copy the XML files from `dist/android/res/drawable/` into your app or build the AAR. Use `R.drawable.pixel_me_icon_home` or `R.drawable.pixel_me_icon_smooth_home`.
+### SwiftUI and UIKit
+
+In Xcode, add `https://github.com/pomelo-chuan/pixel-me-icon.git` as a package dependency starting at `1.1.0` and select the `PixelMeIcon` product. In SwiftUI, use `PixelMeIcon(.home)` or `PixelMeIcon(.home, style: .smooth)`. See the [iOS guide](https://icon.pixel-me.cc/docs/ios/) for UIKit and Swift Package Manager examples.
+
+### Android Views and Compose
+
+Download the AAR for the full library or the resource ZIP for individual icons from [GitHub Releases](https://github.com/pomelo-chuan/pixel-me-icon/releases/latest). For the ZIP, copy the XML files you need from `res/drawable/` into `app/src/main/res/drawable/`. Both options expose `R.drawable.pixel_me_icon_home` and `R.drawable.pixel_me_icon_smooth_home`. See the [Android guide](https://icon.pixel-me.cc/docs/android/) for Gradle and Compose examples.
 
 ## Upgrading and contributing
 

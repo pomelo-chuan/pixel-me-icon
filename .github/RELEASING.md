@@ -1,6 +1,6 @@
 # Releasing Pixel Me Icon
 
-The public npm package `@pixel-me/icon`, Swift package tag and Android library share the version in `package.json`. Only stable `vMAJOR.MINOR.PATCH` tags trigger [Release](workflows/release.yml).
+The public npm package `@pixel-me/icon`, Swift package tag and Android library share the version in `package.json`. Pushing a `v*` tag triggers [Release](workflows/release.yml). The workflow accepts stable `vMAJOR.MINOR.PATCH` tags that match the package version.
 
 ## Before opening the repository
 
@@ -10,21 +10,9 @@ Review the history for secrets and private data. Confirm the copyright notice an
 
 For subsequent releases, run `npm version patch --no-git-tag-version` or choose `minor` or `major` as appropriate. Update `CHANGELOG.md` with the release date and migration notes. Run `npm ci`, `npm run verify` and `npm run test:web`. Commit the manifests, changelog and regenerated outputs together. Wait for all checks on the release commit to pass.
 
-## First npm publication
-
-1. Open **Actions → Verify icons** for the release commit on `main`, or use **Run workflow** to start a fresh check. Confirm that every job passed. Download `npm-package` from that run and extract the ZIP.
-2. In the extracted directory, use an npm account with two-factor authentication and permission to create packages in the `pixel-me` organization. Confirm that the dry run shows `@pixel-me/icon@1.1.0` before publishing.
-
-   ```sh
-   npm login --registry=https://registry.npmjs.org/
-   npm whoami --registry=https://registry.npmjs.org/
-   npm publish ./pixel-me-icon-1.1.0.tgz --registry=https://registry.npmjs.org/ --access public --ignore-scripts --dry-run
-   npm publish ./pixel-me-icon-1.1.0.tgz --registry=https://registry.npmjs.org/ --access public --ignore-scripts
-   ```
-
-3. Tag the same commit using the steps below. The workflow compares the registry's SHA-512 integrity with the tested archive before creating the GitHub release. This check skips publication and therefore does not validate a trusted publisher.
-
 ## Enable automatic npm publishing
+
+The first release, [v1.1.0](https://github.com/pomelo-chuan/pixel-me-icon/releases/tag/v1.1.0), was already on npm when the tag was pushed. The workflow verified the archive integrity and skipped `npm publish`. The first new version published by GitHub Actions will validate the OIDC connection.
 
 Set up [GitHub Actions trusted publishing](https://docs.npmjs.com/trusted-publishers/) within two days before the first automated release. In `@pixel-me/icon` → Settings → Trusted publishing, select GitHub Actions, set owner `pomelo-chuan`, repository `pixel-me-icon`, workflow `release.yml`, leave the environment empty and allow direct `npm publish`. Alternatively, use npm 11.15.0 or later with the maintainer account and 2FA.
 
@@ -44,7 +32,20 @@ git tag -a "v$version" -m "Pixel Me Icon $version"
 git push origin "refs/tags/v$version"
 ```
 
-Check the npm version and GitHub downloads. The release includes the npm archive, Android AAR and resource ZIP, design master and preview, license and `SHA256SUMS`. Swift Package Manager resolves the Git tag directly.
+## Verify the release
+
+Check the [npm package](https://www.npmjs.com/package/@pixel-me/icon) and [GitHub downloads](https://github.com/pomelo-chuan/pixel-me-icon/releases). Confirm that `latest` matches the release and test the registry download with a fresh cache. Run this in the same shell as the tag commands.
+
+```sh
+npm view @pixel-me/icon@latest version --registry=https://registry.npmjs.org/
+test_dir=$(mktemp -d)
+npm install --prefix "$test_dir" --cache "$test_dir/cache" --registry=https://registry.npmjs.org/ --ignore-scripts "@pixel-me/icon@$version"
+(cd "$test_dir" && node -e "for (const style of ['pixel', 'smooth']) console.log(require('@pixel-me/icon/iconify/' + style + '.json').prefix)")
+```
+
+Expect `pixel-me-icon` and `pixel-me-icon-smooth`. If the registry lists the version but the archive returns HTTP 404, retry the download before attempting another release.
+
+The release includes the npm archive, Android AAR and resource ZIP, design master and preview, license and `SHA256SUMS`. Swift Package Manager resolves the Git tag directly.
 
 ## Recover a failed release
 
