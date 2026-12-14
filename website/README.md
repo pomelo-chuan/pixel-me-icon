@@ -34,7 +34,13 @@ Output is written to `website/dist/` and includes:
 - `/llms-full.txt` — Complete single-file documentation and 235-icon cross-platform lookup table
 - `/iconify/pixel.json` & `/iconify/smooth.json` — Compiled Iconify collections
 
-## Cloudflare Pages
+## Cloudflare Workers Static Assets
+
+Production uses the `pixel-me-icon` Worker with `icon.pixel-me.cc` as its custom domain. In Workers Builds, use the repository root (`/`), production branch `main`, Node.js 24, an empty build command and `npx wrangler deploy` as the deploy command.
+
+The root `wrangler.jsonc` installs the locked website dependencies, runs Astro and serves `website/dist` with the custom 404 page. The repository's `preview/` contains the standalone icon browser. Run `npx wrangler deploy --dry-run` from the root to check the production build locally.
+
+## Alternative deployment on Cloudflare Pages
 
 Connect the repository to Pages using the `main` production branch and the Astro preset.
 Set the root directory to `website`, the build command to `npm run build`, and the output directory to `dist` relative to that root. Use `NODE_VERSION=24`. Keep the full repository checkout available for the icon collections and guides.

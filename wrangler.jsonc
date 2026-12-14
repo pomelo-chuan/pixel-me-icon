@@ -1,0 +1,13 @@
+{
+  "name": "pixel-me-icon",
+  "compatibility_date": "2026-12-08",
+  "build": {
+    "cwd": "website",
+    "command": "npm ci && npm run build",
+    "watch_dir": ["website/src", "website/public", "docs", "src/icons", "dist/iconify"]
+  },
+  "assets": {
+    "directory": "./website/dist",
+    "not_found_handling": "404-page"
+  }
+}
