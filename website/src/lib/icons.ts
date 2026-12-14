@@ -55,6 +55,7 @@ function toCamelCase(name: string): string {
 }
 
 function formatGroupLabel(group: string): string {
+  if (group === 'ai') return 'AI';
   return group
     .split('-')
     .map((part) => (part ? part[0].toUpperCase() + part.slice(1) : part))

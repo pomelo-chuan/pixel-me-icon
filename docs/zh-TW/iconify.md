@@ -25,7 +25,7 @@ npm install ../pixel-me-icon/pixel-me-icon-1.1.0.tgz iconify-icon@^3
 
 ## 註冊圖示集
 
-在支援 JSON 匯入的打包工具環境中，於瀏覽器進入點渲染 UI 之前註冊所需的風格。若只需要其中一種風格，可省略另一種的匯入與註冊。匯入單一圖示集會包含該風格的全部 166 個圖示。
+在支援 JSON 匯入的打包工具環境中，於瀏覽器進入點渲染 UI 之前註冊所需的風格。若只需要其中一種風格，可省略另一種的匯入與註冊。匯入單一圖示集會包含該風格的全部 234 個圖示。
 
 ```js
 import { addCollection } from 'iconify-icon'

@@ -1,6 +1,6 @@
 # Android での VectorDrawable 利用
 
-本リポジトリは `dist/android/res/drawable/` に色変更可能な 332 個の XML Drawable を同梱しています。各リソースは固有サイズ 16dp、16×16 viewport で定義されています。ネイティブの `VectorDrawable` は Android 5.0（API 21）以降に対応します（Compose や AndroidX 依存により必要な最小 SDK は高くなる場合があります）。
+本リポジトリは `dist/android/res/drawable/` に色変更可能な 468 個の XML Drawable を同梱しています。各リソースは固有サイズ 16dp、16×16 viewport で定義されています。ネイティブの `VectorDrawable` は Android 5.0（API 21）以降に対応します（Compose や AndroidX 依存により必要な最小 SDK は高くなる場合があります）。
 
 ## アプリへリソースを追加する
 

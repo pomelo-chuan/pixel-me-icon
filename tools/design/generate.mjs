@@ -69,6 +69,21 @@ const orderedNames = [
   // game
   'paw', 'trophy', 'gamepad', 'dice', 'crown', 'medal',
   'target', 'gift', 'restart',
+  // development
+  'code', 'terminal', 'braces', 'brackets', 'file-code', 'file-diff',
+  'git-branch', 'git-commit', 'git-merge', 'git-pull-request', 'github', 'bug',
+  'wrench', 'flask', 'database', 'server', 'cpu', 'package',
+  'npm', 'rocket', 'puzzle', 'plug', 'workflow', 'command',
+  'keyboard', 'book', 'bot', 'sidebar-on', 'sidebar-off', 'panel-bottom',
+  'split-horizontal', 'split-vertical',
+  // ai
+  'brain', 'wand', 'zap', 'orbit', 'network', 'blocks',
+  'compass', 'message-plus', 'messages', 'mic', 'mic-off', 'audio-lines',
+  'thumb-up', 'thumb-down', 'at-sign', 'slash-command', 'quote', 'clipboard-check',
+  // notes
+  'sticky-note', 'notebook', 'file-plus', 'pin-off', 'highlighter', 'bold',
+  'italic', 'underline', 'strikethrough', 'heading', 'list-ordered', 'list-todo',
+  'align-left', 'align-center', 'align-right', 'indent', 'outdent', 'table',
 ];
 
 const iconMap = new Map(loadAndValidateIcons().map(icon => [icon.name, icon]));

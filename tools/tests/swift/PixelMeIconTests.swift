@@ -4,7 +4,15 @@ import SwiftUI
 
 final class PixelMeIconTests: XCTestCase {
     func testAllGlyphsCountAndRawValues() {
-        XCTAssertEqual(PixelMeIconGlyph.allCases.count, 166)
+        XCTAssertEqual(PixelMeIconGlyph.allCases.count, 234)
+        XCTAssertEqual(PixelMeIconGlyph(rawValue: "sticky-note"), .stickyNote)
+        XCTAssertEqual(PixelMeIconGlyph(rawValue: "list-ordered"), .listOrdered)
+        XCTAssertEqual(PixelMeIconGlyph(rawValue: "list-todo"), .listTodo)
+        XCTAssertEqual(PixelMeIconGlyph(rawValue: "git-pull-request"), .gitPullRequest)
+        XCTAssertEqual(PixelMeIconGlyph(rawValue: "sidebar-on"), .sidebarOn)
+        XCTAssertEqual(PixelMeIconGlyph(rawValue: "sidebar-off"), .sidebarOff)
+        XCTAssertEqual(PixelMeIconGlyph(rawValue: "audio-lines"), .audioLines)
+        XCTAssertEqual(PixelMeIconGlyph(rawValue: "slash-command"), .slashCommand)
         XCTAssertEqual(PixelMeIconGlyph(rawValue: "close-circle"), .closeCircle)
         XCTAssertEqual(PixelMeIconGlyph(rawValue: "repeat-all"), .repeatAll)
         XCTAssertEqual(PixelMeIconGlyph(rawValue: "radio-checked"), .radioChecked)
