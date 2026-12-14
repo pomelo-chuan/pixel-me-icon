@@ -54,11 +54,10 @@ export function withBase(path: string, base = import.meta.env.BASE_URL): string 
 }
 
 export function localePath(locale: Locale, subPath = '', base = import.meta.env.BASE_URL): string {
-  const clean = subPath.replace(/^\/+/, '');
-  if (locale === DEFAULT_LOCALE) {
-    return withBase(clean, base);
-  }
-  return withBase(clean ? `${locale}/${clean}` : locale, base);
+  const prefix = locale === DEFAULT_LOCALE ? '' : `${locale}/`;
+  const path = prefix + subPath.replace(/^\/+/, '');
+  const isFile = /\.[^/]+$/.test(path);
+  return withBase(path && !isFile && !path.endsWith('/') ? `${path}/` : path, base);
 }
 
 export function stripLocaleFromPathname(pathname: string, base = import.meta.env.BASE_URL): string {

@@ -34,7 +34,18 @@ Output is written to `website/dist/` and includes:
 - `/llms-full.txt` — Complete single-file documentation and 235-icon cross-platform lookup table
 - `/iconify/pixel.json` & `/iconify/smooth.json` — Compiled Iconify collections
 
+## Cloudflare Pages
+
+Connect the repository to Pages using the `main` production branch and the Astro preset.
+Set the root directory to `website`, the build command to `npm run build`, and the output directory to `dist` relative to that root. Use `NODE_VERSION=24`. Keep the full repository checkout available for the icon collections and guides.
+
+Add `icon.pixel-me.cc` under **Custom domains** in the Pages dashboard. The production origin defaults to `https://icon.pixel-me.cc/`. Remove any previous `SITE_URL` override when switching to this domain.
+
+The build generates `/sitemap.xml`, `/robots.txt`, `/share.png`, and `/404.html`. Pages reads `public/_headers` from the build output to cache fingerprinted assets and allow cross-origin requests to the Iconify collections.
+
+To check routing and headers locally, run `npx wrangler pages dev website/dist` from the repository root after building.
+
 ## Deployment environment variables
 
-- `SITE_URL`: Canonical origin used in `llms.txt` and `llms-full.txt` links (defaults to `https://pixel-me-icon.pages.dev`).
+- `SITE_URL`: Optional origin override for canonical URLs, language alternates, social previews, the sitemap, robots.txt and LLM links.
 - `BASE_PATH`: Optional subpath prefix such as `/pixel-me-icon` when hosting on GitHub Pages (defaults to `/`).

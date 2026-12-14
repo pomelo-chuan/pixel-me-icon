@@ -18,6 +18,7 @@ interface Props {
   description?: string;
   activeNav?: 'home' | 'docs' | 'icons';
   locale?: Locale;
+  is404?: boolean;
 }
 
 const {
@@ -25,6 +26,7 @@ const {
   description,
   activeNav = 'home',
   locale = DEFAULT_LOCALE,
+  is404 = false,
 } = Astro.props;
 
 const ui = getUi(locale);
@@ -35,7 +37,9 @@ const brandBody = ICON_MAP.get('pixel-me')?.pixelBody ?? '';
 const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" color="#fff1d3"><rect width="16" height="16" rx="3" fill="#253c35"/>${brandBody}</svg>`;
 const faviconHref = `data:image/svg+xml,${encodeURIComponent(faviconSvg)}`;
 
-const currentPathname = Astro.url.pathname;
+const currentPathname = is404 ? withBase('') : Astro.url.pathname;
+const canonical = new URL(currentPathname, Astro.site);
+const shareImage = new URL(withBase('share.png'), Astro.site);
 const langOptions = LOCALES.map((code) => ({
   code,
   label: LOCALE_META[code].label,
@@ -53,11 +57,32 @@ const toastI18n = ui.toast;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={pageDesc} />
+    <meta name="theme-color" content="#f7f5ed" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16231e" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href={faviconHref} />
     <link rel="alternate" type="text/plain" title="llms.txt" href={localePath(locale, 'llms.txt')} />
-    {langOptions.map((opt) => (
-      <link rel="alternate" hreflang={opt.htmlLang} href={opt.href} />
-    ))}
+    {is404 ? <meta name="robots" content="noindex" /> : (
+      <>
+        <link rel="canonical" href={canonical} />
+        {langOptions.map((opt) => (
+          <link rel="alternate" hreflang={opt.htmlLang} href={new URL(opt.href, Astro.site)} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={new URL(switchLocalePath(currentPathname, DEFAULT_LOCALE), Astro.site)} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={PROJECT_META.displayName} />
+        <meta property="og:title" content={fullTitle} />
+        <meta property="og:description" content={pageDesc} />
+        <meta property="og:url" content={canonical.href} />
+        <meta property="og:image" content={shareImage.href} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={ui.siteDescription} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={fullTitle} />
+        <meta name="twitter:description" content={pageDesc} />
+        <meta name="twitter:image" content={shareImage.href} />
+      </>
+    )}
     <script is:inline>
       (() => {
         try {

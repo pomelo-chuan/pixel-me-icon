@@ -1,13 +1,13 @@
 import { defineConfig } from 'astro/config';
 
-const site = process.env.SITE_URL || 'https://pixel-me-icon.pages.dev';
+const site = process.env.SITE_URL || 'https://icon.pixel-me.cc/';
 const base = process.env.BASE_PATH || '/';
 
 export default defineConfig({
   site,
   base,
   output: 'static',
-  trailingSlash: 'never',
+  trailingSlash: 'always',
   build: {
     format: 'directory',
   },

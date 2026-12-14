@@ -1,0 +1,40 @@
+---
+import Icon from '../components/Icon.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/i18n';
+---
+
+<BaseLayout title="Page not found" description="Find icons and guides for Pixel Me Icon." is404>
+  <section class="container">
+    <div class="status" aria-label="404">4<Icon name="compass" size={96} />4</div>
+    <h1>Page not found</h1>
+    <nav aria-label="Find another page">
+      <a class="btn btn-primary" href={withBase('')}>Back home</a>
+      <a class="btn" href={withBase('icons/')}>Browse icons</a>
+      <a class="btn" href={withBase('docs/')}>Read the docs</a>
+    </nav>
+  </section>
+</BaseLayout>
+
+<style>
+  section {
+    text-align: center;
+    padding-block: clamp(64px, 14vh, 160px);
+  }
+  .status, nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .status {
+    font: 700 112px/1 var(--mono);
+    color: var(--accent);
+  }
+  h1 {
+    margin: 18px 0 32px;
+  }
+  nav {
+    flex-wrap: wrap;
+  }
+</style>
