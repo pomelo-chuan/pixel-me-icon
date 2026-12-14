@@ -2,12 +2,10 @@
 
 `pixel-me-icon/tailwind` 通过 `@iconify/tailwind` 加载两套本地图标集。Tailwind 在构建时为扫描到的图标类生成 CSS 遮罩，浏览器只需加载编译后的 CSS。
 
-## 安装
-
-在 Pixel Me Icon 仓库根目录依次运行 `npm ci`、`npm run build` 和 `npm pack`。然后在使用图标的项目中安装生成的压缩包和 Iconify 插件。请按实际情况调整压缩包路径。
+## 通过 npm 安装
 
 ```sh
-npm install -D ../pixel-me-icon/pixel-me-icon-1.1.0.tgz @iconify/tailwind@^1.2.0
+npm install -D pixel-me-icon @iconify/tailwind@^1.2.0
 ```
 
 根据 Tailwind 版本选择下面的配置。示例假设 `index.html` 和 `input.css` 都在项目根目录。已有构建流程的项目可以直接在原配置中注册插件。

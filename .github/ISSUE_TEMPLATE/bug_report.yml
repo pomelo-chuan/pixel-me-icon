@@ -1,0 +1,23 @@
+name: Bug report
+description: Report an installation, build or rendering problem.
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: Version and environment
+      placeholder: Package version or commit, platform and framework versions
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include a minimal example. For rendering problems, include the icon name, style, size and a screenshot.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual results
+    validations:
+      required: true

@@ -1,0 +1,42 @@
+# Releasing Pixel Me Icon
+
+The npm package, Swift package tag and Android library share the version in `package.json`. Only stable `vMAJOR.MINOR.PATCH` tags trigger [Release](workflows/release.yml).
+
+## Before opening the repository
+
+Review the history for secrets and private data. Confirm the copyright notice and distribution rights for the code, icon artwork, logos and design files. Make the repository public, enable Issues and private vulnerability reporting, and restrict creation and modification of `v*` tags to maintainers.
+
+## Prepare the commit
+
+For subsequent releases, run `npm version patch --no-git-tag-version` or choose `minor` or `major` as appropriate. Update `CHANGELOG.md` with the release date and migration notes. Run `npm ci`, `npm run verify` and `npm run test:web`. Commit the manifests, changelog and regenerated outputs together. Wait for all checks on the release commit to pass.
+
+## First npm publication
+
+1. Run **Actions → Verify icons → Run workflow** on `main`. Confirm that the run used the intended commit and that every job passed. Download `npm-package` from that run and extract the ZIP.
+2. In the extracted directory, use the maintainer's npm account with two-factor authentication. Check the registry, account and archive contents before publishing.
+
+   ```sh
+   npm login --registry=https://registry.npmjs.org/
+   npm whoami --registry=https://registry.npmjs.org/
+   npm publish ./pixel-me-icon-1.1.0.tgz --registry=https://registry.npmjs.org/ --access public --ignore-scripts --dry-run
+   npm publish ./pixel-me-icon-1.1.0.tgz --registry=https://registry.npmjs.org/ --access public --ignore-scripts
+   ```
+
+3. In the npm package settings, add a [GitHub Actions trusted publisher](https://docs.npmjs.com/trusted-publishers/) for `pomelo-chuan` / `pixel-me-icon`, workflow `release.yml`. Leave the environment empty and allow direct `npm publish`. The workflow uses GitHub-hosted runners with Node 24 and npm 11.5.1 or later.
+4. Tag the same commit using the steps below. The workflow compares the registry's SHA-512 integrity with the tested archive before creating the GitHub release.
+
+## Publish a tag
+
+From a clean checkout of the verified commit, run these commands. Pushing the tag publishes any missing npm version automatically.
+
+```sh
+version=$(node -p "require('./package.json').version")
+git tag -a "v$version" -m "Pixel Me Icon $version"
+git push origin "refs/tags/v$version"
+```
+
+Check the npm version and GitHub downloads. The release includes the npm archive, Android AAR and resource ZIP, design master and preview, license and `SHA256SUMS`. Swift Package Manager resolves the Git tag directly.
+
+## Recover a failed release
+
+Re-run failed jobs to reuse the original artifacts. An existing npm version must match the tested archive byte for byte. Investigate any mismatch before proceeding. Publish corrections under a new version and tag. A retry replaces assets on a draft release and skips an already published GitHub release.

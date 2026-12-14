@@ -2,12 +2,10 @@
 
 `pixel-me-icon/tailwind` 透過 `@iconify/tailwind` 載入兩套本地圖示集。建置過程只會針對模板中實際掃描到的圖示類別產生 CSS mask，瀏覽器端只需要載入編譯後的 CSS。
 
-## 安裝
-
-先在 Pixel Me Icon 專案目錄中執行 `npm ci`、`npm run build` 與 `npm pack`。接著在目標專案中安裝產生的套件壓縮檔與 Iconify 外掛（請替換為實際的檔案路徑）：
+## 透過 npm 安裝
 
 ```sh
-npm install -D ../pixel-me-icon/pixel-me-icon-1.1.0.tgz @iconify/tailwind@^1.2.0
+npm install -D pixel-me-icon @iconify/tailwind@^1.2.0
 ```
 
 請依專案使用的 Tailwind 版本選擇對應設定。以下範例皆假設專案根目錄包含 `index.html` 與 `input.css`；若已有現成的建置管線，直接套用至既有設定即可。

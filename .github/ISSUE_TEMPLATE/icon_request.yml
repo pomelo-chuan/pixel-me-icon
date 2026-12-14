@@ -1,0 +1,17 @@
+name: Icon request
+description: Suggest a new icon for the Pixel and Smooth collections.
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Suggested icon name
+      placeholder: kebab-case-name
+    validations:
+      required: true
+  - type: textarea
+    id: usage
+    attributes:
+      label: Where would you use this icon?
+      description: Describe what it should communicate and how it differs from the closest existing icon.
+    validations:
+      required: true

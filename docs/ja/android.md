@@ -4,6 +4,14 @@
 
 ## アプリへリソースを追加する
 
+[GitHub Releases](https://github.com/pomelo-chuan/pixel-me-icon/releases) からリソース ZIP をダウンロードし、`res/drawable/` から必要な XML ファイルを `app/src/main/res/drawable/` にコピーします。すべてのアイコンを使う場合は、代わりに配布版の AAR を `app/libs/` に置き、アプリモジュールの `build.gradle.kts` の `dependencies` に次の行を追加します。
+
+```kotlin
+implementation(files("libs/pixel-me-icon-android-1.1.0.aar"))
+```
+
+## ソースからビルドする
+
 本リポジトリのチェックアウトを使用してください。生成ディレクトリが存在しない場合は、Node.js 20 以降で `npm ci` と `npm run build` を実行します。Android 向けの配布物は純粋なリソースファイルであり、Maven 依存や AAR は必須ではありません。
 
 以下の 3 つの方法から **いずれか 1 つ** を選んでください（例では Pixel Me Icon と Android プロジェクトが同じ親ディレクトリにある構成を想定しています）。

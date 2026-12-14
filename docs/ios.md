@@ -4,6 +4,20 @@ The `PixelMeIcon` package uses Swift tools 5.9 and supports iOS 15+, macOS 13+, 
 
 ## Add the package
 
+In Xcode, choose **File → Add Package Dependencies** and enter the repository URL below. Select version 1.1.0 or later within major version 1. For Swift Package Manager, add this dependency.
+
+```swift
+.package(url: "https://github.com/pomelo-chuan/pixel-me-icon.git", from: "1.1.0")
+```
+
+Add the library product to the `dependencies` array of each target that imports it.
+
+```swift
+.product(name: "PixelMeIcon", package: "pixel-me-icon")
+```
+
+### Local development
+
 In Xcode, choose **File → Add Package Dependencies → Add Local** and select the Pixel Me Icon checkout containing `Package.swift`. Add the `PixelMeIcon` library to your app target and to each widget extension that imports it.
 
 For a sibling checkout in a Swift package, add `.package(path: "../pixel-me-icon")` to the package dependencies and `.product(name: "PixelMeIcon", package: "pixel-me-icon")` to the consuming target's dependencies.

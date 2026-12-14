@@ -2,6 +2,19 @@
   "name": "pixel-me-icon",
   "version": "1.1.0",
   "description": "Monochrome 16×16 icons for Iconify, Tailwind CSS, iOS and Android in Pixel and Smooth styles.",
+  "author": "pomelo-chuan",
+  "homepage": "https://icon.pixel-me.cc/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pomelo-chuan/pixel-me-icon.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pomelo-chuan/pixel-me-icon/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "type": "module",
   "exports": {
     "./iconify/pixel.json": "./dist/iconify/pixel.json",
@@ -12,7 +25,7 @@
     "dist/iconify",
     "tools/tailwind.cjs",
     "README.md",
-    "docs"
+    "LICENSE"
   ],
   "scripts": {
     "validate": "node tools/core/validate.mjs",
@@ -40,7 +53,11 @@
     "ios",
     "android",
     "vectordrawable",
-    "16x16"
+    "16x16",
+    "pixel-art",
+    "pixel-icons",
+    "icon-set",
+    "icon-library"
   ],
   "license": "MIT",
   "peerDependencies": {

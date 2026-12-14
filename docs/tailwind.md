@@ -2,12 +2,10 @@
 
 `pixel-me-icon/tailwind` loads both local collections through `@iconify/tailwind`. The build emits CSS masks for the icon classes Tailwind finds in your templates. The browser needs only your compiled CSS.
 
-## Install
-
-Run `npm ci`, `npm run build` and `npm pack` in the Pixel Me Icon checkout. In the consuming project, install the resulting tarball and Iconify's plugin. Substitute your actual tarball path.
+## Install from npm
 
 ```sh
-npm install -D ../pixel-me-icon/pixel-me-icon-1.1.0.tgz @iconify/tailwind@^1.2.0
+npm install -D pixel-me-icon @iconify/tailwind@^1.2.0
 ```
 
 Choose the setup that matches your Tailwind version. Both examples use `index.html` and `input.css` in the project root. Use your existing build pipeline if you already have one.

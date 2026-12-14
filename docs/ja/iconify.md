@@ -7,20 +7,10 @@
 | Pixel | `pixel-me-icon/iconify/pixel.json` | `pixel-me-icon:chevron-down` |
 | Smooth | `pixel-me-icon/iconify/smooth.json` | `pixel-me-icon-smooth:chevron-down` |
 
-## ローカルパッケージをインストールする
-
-Pixel Me Icon のチェックアウトディレクトリで、Node.js 20 以降を使用してビルドとパッケージ作成を行います。
+## npm からインストールする
 
 ```sh
-npm ci
-npm run build
-npm pack
-```
-
-Web プロジェクト側で、`npm pack` によって生成された tarball と Iconify 公式コンポーネントをインストールします。パスとファイル名は環境に合わせて調整してください。
-
-```sh
-npm install ../pixel-me-icon/pixel-me-icon-1.1.0.tgz iconify-icon@^3
+npm install pixel-me-icon iconify-icon@^3
 ```
 
 ## コレクションを登録する
@@ -79,7 +69,7 @@ writeFileSync('selected-pixel.json', JSON.stringify(selected))
 
 ## 静的サイトでの利用
 
-バンドラーを使わずに自前サイトから Iconify を配信することもできます。`node_modules/iconify-icon/dist/iconify-icon.mjs` と本リポジトリの `dist/iconify/pixel.json` をサイトの `assets/` ディレクトリに配置し、適切な JavaScript / JSON の MIME タイプで配信してください。`icon` 属性を設定する前にコレクションを登録します。
+バンドラーを使わずに自前サイトから Iconify を配信することもできます。`node_modules/iconify-icon/dist/iconify-icon.mjs` と`node_modules/pixel-me-icon/dist/iconify/pixel.json` をサイトの `assets/` ディレクトリに配置し、適切な JavaScript / JSON の MIME タイプで配信してください。`icon` 属性を設定する前にコレクションを登録します。
 
 ```html
 <button type="button" aria-label="Home">

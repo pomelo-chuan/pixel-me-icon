@@ -4,6 +4,20 @@
 
 ## パッケージを追加する
 
+Xcode の **File → Add Package Dependencies** で下記の URL を入力し、1.1.0 以降の 1.x を選択します。Swift Package Manager では次の依存関係を追加します。
+
+```swift
+.package(url: "https://github.com/pomelo-chuan/pixel-me-icon.git", from: "1.1.0")
+```
+
+利用する各ターゲットの `dependencies` に次の製品を追加します。
+
+```swift
+.product(name: "PixelMeIcon", package: "pixel-me-icon")
+```
+
+### ローカル開発
+
 Xcode で **File → Add Package Dependencies → Add Local** を開き、`Package.swift` を含む Pixel Me Icon のチェックアウトディレクトリを選択します。アプリのターゲットおよびこのパッケージをインポートするすべての Widget Extension に `PixelMeIcon` ライブラリを追加してください。
 
 同一階層の Swift パッケージから参照する場合は、依存関係に `.package(path: "../pixel-me-icon")` を追加し、ターゲットの `dependencies` に `.product(name: "PixelMeIcon", package: "pixel-me-icon")` を指定します。

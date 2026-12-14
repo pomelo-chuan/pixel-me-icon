@@ -1,7 +1,7 @@
 // Exercise the actual npm tarball in an isolated consumer (no workspace resolution).
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -10,7 +10,14 @@ const dir = mkdtempSync(join(tmpdir(), 'pixel-me-icon-web-'));
 const write = (file, body) => writeFileSync(join(dir, file), body);
 try {
   const [pack] = JSON.parse(npm('pack', '--ignore-scripts', '--json', '--pack-destination', dir));
-  assert.ok(pack.files.every(({ path }) => /^(dist\/iconify\/|docs\/|README.md$|tools\/tailwind\.cjs$|package.json$)/.test(path)));
+  assert.deepEqual(pack.files.map(({ path }) => path).sort(), [
+    'LICENSE',
+    'README.md',
+    'dist/iconify/pixel.json',
+    'dist/iconify/smooth.json',
+    'package.json',
+    'tools/tailwind.cjs',
+  ]);
   write('package.json', JSON.stringify({ private: true }));
   write('index.html', '<span class="text-red-500 icon-[pixel-me-icon--home] icon-[pixel-me-icon-smooth--chevron-down]"></span>');
   write('check.mjs', `
@@ -45,6 +52,9 @@ try {
     assert.doesNotMatch(css, /pixel-me-icon--settings/);
     assert.equal(css.match(/data:image\/svg\+xml/g)?.length, 2);
     console.log(`✓ Packed Iconify collections and Tailwind ${version} masks`);
+  }
+  if (process.env.PACK_OUTPUT_DIR) {
+    copyFileSync(join(dir, pack.filename), join(process.env.PACK_OUTPUT_DIR, pack.filename));
   }
 } finally {
   rmSync(dir, { recursive: true, force: true });

@@ -7,20 +7,10 @@
 | Pixel | `pixel-me-icon/iconify/pixel.json` | `pixel-me-icon:chevron-down` |
 | Smooth | `pixel-me-icon/iconify/smooth.json` | `pixel-me-icon-smooth:chevron-down` |
 
-## 安装本地包
-
-在 Pixel Me Icon 仓库根目录使用 Node.js 20 或更高版本构建并打包。
+## 通过 npm 安装
 
 ```sh
-npm ci
-npm run build
-npm pack
-```
-
-切换到 Web 项目，安装 `npm pack` 生成的压缩包和 Iconify 官方 Web 组件。请按实际路径和版本调整文件名。
-
-```sh
-npm install ../pixel-me-icon/pixel-me-icon-1.1.0.tgz iconify-icon@^3
+npm install pixel-me-icon iconify-icon@^3
 ```
 
 ## 注册图标集
@@ -79,7 +69,7 @@ writeFileSync('selected-pixel.json', JSON.stringify(selected))
 
 ## 在静态网站中使用
 
-静态网站可以自行托管 Iconify。将 `node_modules/iconify-icon/dist/iconify-icon.mjs` 和仓库中的 `dist/iconify/pixel.json` 复制到网站的 `assets/` 目录。通过 HTTP 提供这两个文件，并分别设置正确的 JavaScript 和 JSON MIME 类型。先注册图标集，再设置图标名称。
+静态网站可以自行托管 Iconify。将 `node_modules/iconify-icon/dist/iconify-icon.mjs` 和`node_modules/pixel-me-icon/dist/iconify/pixel.json` 复制到网站的 `assets/` 目录。通过 HTTP 提供这两个文件，并分别设置正确的 JavaScript 和 JSON MIME 类型。先注册图标集，再设置图标名称。
 
 ```html
 <button type="button" aria-label="Home">

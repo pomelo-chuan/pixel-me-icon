@@ -4,6 +4,14 @@ The repository ships 470 tintable XML drawables in `dist/android/res/drawable/`.
 
 ## Add resources to the app
 
+Download the resource ZIP from [GitHub Releases](https://github.com/pomelo-chuan/pixel-me-icon/releases) and copy the XML files you need from `res/drawable/` into `app/src/main/res/drawable/`. To use the full library, place the release AAR in `app/libs/` instead and add this line to the app module’s `dependencies` block in `build.gradle.kts`.
+
+```kotlin
+implementation(files("libs/pixel-me-icon-android-1.1.0.aar"))
+```
+
+## Build from source
+
 Use a repository checkout. If the generated directory is missing, run `npm ci` followed by `npm run build` in the checkout with Node.js 20 or later. The Android distribution consists of resource files. No Maven dependency or AAR is required.
 
 Choose **one** of these approaches. The examples assume the Pixel Me Icon checkout and your Android project are siblings.

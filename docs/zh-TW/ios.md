@@ -4,6 +4,20 @@
 
 ## 加入套件
 
+在 Xcode 中選擇 **File → Add Package Dependencies**，輸入下方儲存庫網址，在 1.x 系列中選擇 1.1.0 或更新版本。使用 Swift Package Manager 時，請將以下相依套件加入 `Package.swift` 的相依套件清單。
+
+```swift
+.package(url: "https://github.com/pomelo-chuan/pixel-me-icon.git", from: "1.1.0")
+```
+
+在每個使用圖示的目標的 `dependencies` 中加入以下產品。
+
+```swift
+.product(name: "PixelMeIcon", package: "pixel-me-icon")
+```
+
+### 本機開發
+
 在 Xcode 中選擇 **File → Add Package Dependencies → Add Local**，並選取包含 `Package.swift` 的 Pixel Me Icon 專案目錄。將 `PixelMeIcon` 函式庫加入 App Target，以及所有會匯入此套件的 Widget Extension。
 
 若在同層目錄的 Swift Package 中引用，請於套件依賴加入 `.package(path: "../pixel-me-icon")`，並在目標的 `dependencies` 中加入 `.product(name: "PixelMeIcon", package: "pixel-me-icon")`。

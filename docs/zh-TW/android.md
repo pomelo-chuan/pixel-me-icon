@@ -4,6 +4,14 @@
 
 ## 將資源加入應用程式
 
+從 [GitHub Releases](https://github.com/pomelo-chuan/pixel-me-icon/releases) 下載資源 ZIP，將 `res/drawable/` 中需要的 XML 檔案複製到 `app/src/main/res/drawable/`。若需要完整圖示庫，也可以將發行的 AAR 放入 `app/libs/`，並在應用程式模組的 `build.gradle.kts` 的 `dependencies` 中加入以下相依項目。
+
+```kotlin
+implementation(files("libs/pixel-me-icon-android-1.1.0.aar"))
+```
+
+## 從原始碼建置
+
 請使用本專案的原始碼檢出目錄。若缺少產出目錄，請使用 Node.js 20 或以上版本在專案根目錄執行 `npm ci` 與 `npm run build`。Android 發行物本身即為純資源檔，不一定需要 Maven 依賴或 AAR。
 
 請從以下三種方式中擇一採用（範例皆假設 Pixel Me Icon 與你的 Android 專案位於同層目錄）：

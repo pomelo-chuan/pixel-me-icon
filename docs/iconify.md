@@ -7,20 +7,10 @@ Use a local Iconify collection when your application chooses icons by name at ru
 | Pixel | `pixel-me-icon/iconify/pixel.json` | `pixel-me-icon:chevron-down` |
 | Smooth | `pixel-me-icon/iconify/smooth.json` | `pixel-me-icon-smooth:chevron-down` |
 
-## Install the local package
-
-From the Pixel Me Icon checkout, build and pack the current source with Node.js 20 or later.
+## Install from npm
 
 ```sh
-npm ci
-npm run build
-npm pack
-```
-
-In your Web project, install the tarball printed by `npm pack` and Iconify's official element. Adjust the path and filename to match your checkout.
-
-```sh
-npm install ../pixel-me-icon/pixel-me-icon-1.1.0.tgz iconify-icon@^3
+npm install pixel-me-icon iconify-icon@^3
 ```
 
 ## Register the collections
@@ -79,7 +69,7 @@ Import only the generated file in browser code. Filtering an already imported co
 
 ## Static sites
 
-You can also serve Iconify from your own site without a bundler. Copy `node_modules/iconify-icon/dist/iconify-icon.mjs` and the checkout's `dist/iconify/pixel.json` into your site's `assets/` directory. Serve both files over HTTP with the correct JavaScript and JSON MIME types. Register the data before assigning the icon name.
+You can also serve Iconify from your own site without a bundler. Copy `node_modules/iconify-icon/dist/iconify-icon.mjs` and `node_modules/pixel-me-icon/dist/iconify/pixel.json` into your site's `assets/` directory. Serve both files over HTTP with the correct JavaScript and JSON MIME types. Register the data before assigning the icon name.
 
 ```html
 <button type="button" aria-label="Home">

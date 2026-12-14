@@ -7,20 +7,10 @@
 | Pixel | `pixel-me-icon/iconify/pixel.json` | `pixel-me-icon:chevron-down` |
 | Smooth | `pixel-me-icon/iconify/smooth.json` | `pixel-me-icon-smooth:chevron-down` |
 
-## 安裝本地套件
-
-在 Pixel Me Icon 專案目錄下，使用 Node.js 20 或以上版本建置並打包目前原始碼：
+## 透過 npm 安裝
 
 ```sh
-npm ci
-npm run build
-npm pack
-```
-
-在你的 Web 專案中安裝 `npm pack` 產生的壓縮檔，以及 Iconify 官方元件。請依實際目錄位置調整路徑與檔名：
-
-```sh
-npm install ../pixel-me-icon/pixel-me-icon-1.1.0.tgz iconify-icon@^3
+npm install pixel-me-icon iconify-icon@^3
 ```
 
 ## 註冊圖示集
@@ -79,7 +69,7 @@ writeFileSync('selected-pixel.json', JSON.stringify(selected))
 
 ## 靜態網站
 
-你也可以在不使用打包工具的情況下，直接由自己的網站託管 Iconify。將 `node_modules/iconify-icon/dist/iconify-icon.mjs` 與本專案的 `dist/iconify/pixel.json` 複製到網站的 `assets/` 目錄，以正確的 JavaScript 與 JSON MIME 類型透過 HTTP 提供存取，並先註冊資料再指定圖示名稱：
+你也可以在不使用打包工具的情況下，直接由自己的網站託管 Iconify。將 `node_modules/iconify-icon/dist/iconify-icon.mjs` 與`node_modules/pixel-me-icon/dist/iconify/pixel.json` 複製到網站的 `assets/` 目錄，以正確的 JavaScript 與 JSON MIME 類型透過 HTTP 提供存取，並先註冊資料再指定圖示名稱：
 
 ```html
 <button type="button" aria-label="Home">

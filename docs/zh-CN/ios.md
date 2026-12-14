@@ -4,6 +4,20 @@
 
 ## 添加依赖
 
+在 Xcode 中选择 **File → Add Package Dependencies**，输入下方仓库地址，在 1.x 系列中选择 1.1.0 或更高版本。使用 Swift Package Manager 时，将以下依赖添加到 `Package.swift` 的包依赖列表中。
+
+```swift
+.package(url: "https://github.com/pomelo-chuan/pixel-me-icon.git", from: "1.1.0")
+```
+
+在每个使用图标的目标的 `dependencies` 中添加以下产品。
+
+```swift
+.product(name: "PixelMeIcon", package: "pixel-me-icon")
+```
+
+### 本地开发
+
 在 Xcode 中选择 **File → Add Package Dependencies → Add Local**，选中包含 `Package.swift` 的 Pixel Me Icon 仓库目录。将 `PixelMeIcon` 库添加到应用的构建目标，以及每个使用它的小组件扩展目标。
 
 如果你的 Swift 包与本仓库位于同一父目录，在包的依赖列表中添加 `.package(path: "../pixel-me-icon")`，并在使用图标的目标的 `dependencies` 中添加 `.product(name: "PixelMeIcon", package: "pixel-me-icon")`。

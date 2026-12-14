@@ -2,12 +2,10 @@
 
 `pixel-me-icon/tailwind` は `@iconify/tailwind` 経由で両方のローカルコレクションを読み込みます。ビルド時にテンプレート内から検出されたアイコンクラスのみ CSS マスクとして出力されるため、ブラウザに必要なのはコンパイル済み CSS のみです。
 
-## インストール
-
-Pixel Me Icon のチェックアウトディレクトリで `npm ci`、`npm run build`、`npm pack` を実行します。その後、利用側プロジェクトで生成された tarball と Iconify プラグインをインストールします（パスは環境に合わせて置き換えてください）。
+## npm からインストールする
 
 ```sh
-npm install -D ../pixel-me-icon/pixel-me-icon-1.1.0.tgz @iconify/tailwind@^1.2.0
+npm install -D pixel-me-icon @iconify/tailwind@^1.2.0
 ```
 
 使用中の Tailwind バージョンに合わせて設定を選択してください。以下の例ではプロジェクトルートに `index.html` と `input.css` がある構成を想定しています。既存のビルドパイプラインがある場合はそのまま組み込んでください。

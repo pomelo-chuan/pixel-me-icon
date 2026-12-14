@@ -1,0 +1,96 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency: release-${{ github.ref }}
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      number: ${{ steps.tag.outputs.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: tag
+        run: |
+          version=$(node -p "require('./package.json').version")
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$GITHUB_REF_NAME" = "v$version"
+          echo "number=$version" >> "$GITHUB_OUTPUT"
+
+  verify:
+    needs: version
+    uses: ./.github/workflows/verify.yml
+    with:
+      release: true
+
+  publish:
+    needs: [version, verify]
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      VERSION: ${{ needs.version.outputs.number }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: npm-package
+      - name: Publish the tested archive or verify an existing version
+        run: |
+          archive="pixel-me-icon-$VERSION.tgz"
+          status=$(curl -sS --retry 3 -o metadata.json -w '%{http_code}' "https://registry.npmjs.org/pixel-me-icon/$VERSION")
+          case "$status" in
+            404) npm publish "./$archive" --access public --ignore-scripts ;;
+            200)
+              expected=$(node -p "require('./metadata.json').dist.integrity")
+              actual="sha512-$(openssl dgst -sha512 -binary "$archive" | openssl base64 -A)"
+              test "$expected" = "$actual" || { echo "Published archive differs from this build"; exit 1; }
+              ;;
+            *) echo "Registry returned HTTP $status"; exit 1 ;;
+          esac
+
+  github:
+    needs: [version, publish]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.version.outputs.number }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: npm-package
+          path: assets
+      - uses: actions/download-artifact@v4
+        with:
+          name: android-library
+          path: android
+      - name: Assemble downloads and publish a complete release
+        run: |
+          cp android/*-release.aar "assets/pixel-me-icon-android-$VERSION.aar"
+          cp Design/Pixel-Me-Icons.{fig,png} LICENSE assets/
+          (cd dist/android && zip -qr "../../assets/pixel-me-icon-android-res-$VERSION.zip" res)
+          (cd assets && sha256sum * > SHA256SUMS)
+          if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release create "$GITHUB_REF_NAME" --verify-tag --draft --generate-notes
+          fi
+          draft=$(gh release view "$GITHUB_REF_NAME" --json isDraft -q .isDraft)
+          if [[ "$draft" == true ]]; then
+            gh release upload "$GITHUB_REF_NAME" assets/* --clobber
+            gh release edit "$GITHUB_REF_NAME" --draft=false
+          fi

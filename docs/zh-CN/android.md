@@ -4,6 +4,14 @@
 
 ## 将资源添加到应用
 
+从 [GitHub Releases](https://github.com/pomelo-chuan/pixel-me-icon/releases) 下载资源 ZIP，将 `res/drawable/` 中需要的 XML 文件复制到 `app/src/main/res/drawable/`。如果需要完整图标库，也可以将发布的 AAR 放入 `app/libs/`，并在应用模块的 `build.gradle.kts` 的 `dependencies` 中添加以下依赖。
+
+```kotlin
+implementation(files("libs/pixel-me-icon-android-1.1.0.aar"))
+```
+
+## 从源码构建
+
 如果本地仓库缺少生成的资源目录，请使用 Node.js 20 或更高版本，在仓库根目录依次运行 `npm ci` 和 `npm run build`。
 
 以下三种方式任选一种。示例假设 Pixel Me Icon 仓库与 Android 项目位于同一父目录。
