@@ -59,21 +59,21 @@
         "type": "circle",
         "cx": 8,
         "cy": 4.1,
-        "r": 0.65,
+        "r": 0.75,
         "fill": true
       },
       {
         "type": "circle",
         "cx": 4.1,
         "cy": 8,
-        "r": 0.65,
+        "r": 0.75,
         "fill": true
       },
       {
         "type": "circle",
         "cx": 11.9,
         "cy": 8,
-        "r": 0.65,
+        "r": 0.75,
         "fill": true
       }
     ]

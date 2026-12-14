@@ -37,19 +37,21 @@
     "shapes": [
       {
         "type": "rect",
-        "x": 3.5,
-        "y": 2.75,
-        "width": 3,
-        "height": 10.5,
-        "rx": 0.9
+        "x": 3,
+        "y": 2.25,
+        "width": 3.25,
+        "height": 11.5,
+        "rx": 1,
+        "fill": true
       },
       {
         "type": "rect",
-        "x": 9.5,
-        "y": 2.75,
-        "width": 3,
-        "height": 10.5,
-        "rx": 0.9
+        "x": 9.75,
+        "y": 2.25,
+        "width": 3.25,
+        "height": 11.5,
+        "rx": 1,
+        "fill": true
       }
     ]
   }

@@ -54,7 +54,7 @@
         "type": "circle",
         "cx": 8,
         "cy": 2,
-        "r": 0.85,
+        "r": 0.88,
         "fill": true
       },
       {
@@ -65,14 +65,14 @@
         "type": "circle",
         "cx": 6,
         "cy": 8.25,
-        "r": 0.85,
+        "r": 0.88,
         "fill": true
       },
       {
         "type": "circle",
         "cx": 10,
         "cy": 8.25,
-        "r": 0.85,
+        "r": 0.88,
         "fill": true
       },
       {
