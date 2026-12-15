@@ -1,18 +1,26 @@
 # Pixel Me Icon
 
-238 monochrome icons in 18 categories. Each icon comes in Pixel and Smooth styles on a 16×16 canvas. Use the same names across Web, iOS and Android.
+Pixel Me Icon provides monochrome 16×16 icons in Pixel and Smooth styles. Use the same names across Web, iOS and Android.
 
 [Browse icons](https://icon.pixel-me.cc/icons/) · [npm package](https://www.npmjs.com/package/@pixel-me/icon) · [GitHub Releases](https://github.com/pomelo-chuan/pixel-me-icon/releases)
 
 Docs · [English](https://icon.pixel-me.cc/docs/) · [简体中文](https://icon.pixel-me.cc/zh-CN/docs/) · [繁體中文](https://icon.pixel-me.cc/zh-TW/docs/) · [日本語](https://icon.pixel-me.cc/ja/docs/)
 
 <p align="center">
-  <a href="https://icon.pixel-me.cc/icons/"><img src="docs/cards/01-icons.png" width="19%" alt="238 icons in 18 categories on a 16×16 grid"></a>
+  <a href="https://icon.pixel-me.cc/icons/"><img src="docs/cards/01-icons.png" width="19%" alt="Pixel and Smooth icons side by side on a dark grid"></a>
   <a href="https://icon.pixel-me.cc/icons/"><img src="docs/cards/02-styles.png" width="19%" alt="Pixel and Smooth versions of the same four icons"></a>
   <a href="https://icon.pixel-me.cc/docs/"><img src="docs/cards/03-platforms.png" width="19%" alt="One icon library for Web, iOS and Android"></a>
   <a href="https://icon.pixel-me.cc/icons/"><img src="docs/cards/04-grid.png" width="19%" alt="A rocket icon enlarged to show its 16×16 pixel grid"></a>
   <a href="https://icon.pixel-me.cc/icons/"><img src="docs/cards/05-player.png" width="19%" alt="Pixel icons used as music player controls"></a>
 </p>
+
+## What's new in 1.3.0
+
+Explore the new Lifestyle category with `coffee`, `bed` and `pizza`, or use `battery-low`, `file-check` and `toggle-right` for interface states.
+
+New editor icons include `heading-1`, `paragraph`, `text-color`, `keyboard-hide` and `sticky-note-edit`.
+
+All 1.2 names still work. If you use visual snapshots, review `eye`, `eye-off`, `heart`, `key` and `pin-off` after upgrading. See the [changelog](https://github.com/pomelo-chuan/pixel-me-icon/blob/main/CHANGELOG.md) for details.
 
 ## Web
 
@@ -71,7 +79,7 @@ Keep the full class names in your templates so Tailwind can detect them. See the
 
 ### SwiftUI and UIKit
 
-In Xcode, add `https://github.com/pomelo-chuan/pixel-me-icon.git` as a package dependency starting at `1.1.0` and select the `PixelMeIcon` product. In SwiftUI, use `PixelMeIcon(.home)` or `PixelMeIcon(.home, style: .smooth)`. See the [iOS guide](https://icon.pixel-me.cc/docs/ios/) for UIKit and Swift Package Manager examples.
+In Xcode, add `https://github.com/pomelo-chuan/pixel-me-icon.git` as a package dependency starting at `1.3.0` and select the `PixelMeIcon` product. In SwiftUI, use `PixelMeIcon(.home)` or `PixelMeIcon(.home, style: .smooth)`. See the [iOS guide](https://icon.pixel-me.cc/docs/ios/) for UIKit and Swift Package Manager examples.
 
 ### Android Views and Compose
 

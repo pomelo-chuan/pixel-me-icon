@@ -2,7 +2,6 @@
 import DocsLayout from '../../layouts/DocsLayout.astro';
 import { getDocsList, renderCodeSnippet } from '../../lib/docs';
 import { DEFAULT_LOCALE, getUi, localePath, withBase, type Locale } from '../../lib/i18n';
-import { PROJECT_META } from '../../lib/icons';
 
 interface Props {
   locale?: Locale;
@@ -35,7 +34,7 @@ const llmPrefix = locale === 'en' ? '' : `/${locale}`;
 
 <DocsLayout
   title={ui.docs.overviewTitle}
-  description={ui.docs.overviewDesc(PROJECT_META.iconCount, PROJECT_META.categoryCount)}
+  description={ui.docs.overviewDesc}
   currentSlug="overview"
   locale={locale}
   headings={headings}
@@ -102,7 +101,7 @@ const llmPrefix = locale === 'en' ? '' : `/${locale}`;
       <a href={localePath(locale, 'llms.txt')}><code>{llmPrefix}/llms.txt</code></a> — {ov.llmsBullet1}
     </li>
     <li>
-      <a href={localePath(locale, 'llms-full.txt')}><code>{llmPrefix}/llms-full.txt</code></a> — {ov.llmsBullet2(PROJECT_META.iconCount)}
+      <a href={localePath(locale, 'llms-full.txt')}><code>{llmPrefix}/llms-full.txt</code></a> — {ov.llmsBullet2}
     </li>
     <li>
       <code>{llmPrefix}/docs/&lt;slug&gt;.md</code> — {ov.llmsBullet3Prefix}<a href={localePath(locale, 'docs/iconify.md')}><code>{llmPrefix}/docs/iconify.md</code></a>{ov.llmsBullet3Or}<a href={localePath(locale, 'docs/ios.md')}><code>{llmPrefix}/docs/ios.md</code></a>{ov.llmsBullet3Suffix}

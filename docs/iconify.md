@@ -15,7 +15,7 @@ npm install @pixel-me/icon iconify-icon@^3
 
 ## Register the collections
 
-In a browser entry point with bundler support for JSON imports, register each style once before rendering your UI. Omit the unused import and registration if you only need one style. Importing a collection includes all 238 icons in that style.
+In a browser entry point with bundler support for JSON imports, register each style once before rendering your UI. Omit the unused import and registration if you only need one style. Importing a collection includes all icons in that style.
 
 ```js
 import { addCollection } from 'iconify-icon'

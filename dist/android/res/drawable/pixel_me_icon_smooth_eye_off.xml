@@ -4,5 +4,5 @@
     android:viewportWidth="16" android:viewportHeight="16">
     <path android:strokeColor="#FF000000" android:strokeWidth="1.5"
         android:strokeLineCap="round" android:strokeLineJoin="round"
-        android:pathData="M5.8 4.1Q11 2.6 14 8Q13.5 9.2 12.2 10.3M10 12Q5 13.3 2 8Q2.6 6.6 3.8 5.7M6.2 7.2A2 2 0 0 0 8.8 9.8M2 2L14 14" />
+        android:pathData="M2 5Q8 12 14 5M4.25 7.13L2.65 9.15M8 8.5V11M11.75 7.13L13.35 9.15" />
 </vector>

@@ -16,7 +16,7 @@ export const GET: APIRoute = async () => {
     ${rows.join('')}
     <g text-anchor="middle" font-family="sans-serif" fill="#f7f5ed">
       <text x="600" y="330" font-size="116" font-weight="bold">${PROJECT_META.displayName}</text>
-      <text x="600" y="399" font-size="38">${PROJECT_META.iconCount} icons · 16×16 · Pixel &amp; Smooth</text>
+      <text x="600" y="399" font-size="38">16×16 icons · Pixel &amp; Smooth</text>
     </g>
   </svg>`;
   const png = await sharp(Buffer.from(banner)).png().toBuffer();

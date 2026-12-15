@@ -1,13 +1,13 @@
 # Android での VectorDrawable 利用
 
-本リポジトリは `dist/android/res/drawable/` に色変更可能な 470 個の XML Drawable を同梱しています。各リソースは固有サイズ 16dp、16×16 viewport で定義されています。ネイティブの `VectorDrawable` は Android 5.0（API 21）以降に対応します（Compose や AndroidX 依存により必要な最小 SDK は高くなる場合があります）。
+本リポジトリは `dist/android/res/drawable/` に色変更可能な XML Drawable を同梱しています。各リソースは固有サイズ 16dp、16×16 viewport で定義されています。ネイティブの `VectorDrawable` は Android 5.0（API 21）以降に対応します（Compose や AndroidX 依存により必要な最小 SDK は高くなる場合があります）。
 
 ## アプリへリソースを追加する
 
 [GitHub Releases](https://github.com/pomelo-chuan/pixel-me-icon/releases) からリソース ZIP をダウンロードし、`res/drawable/` から必要な XML ファイルを `app/src/main/res/drawable/` にコピーします。すべてのアイコンを使う場合は、代わりに配布版の AAR を `app/libs/` に置き、アプリモジュールの `build.gradle.kts` の `dependencies` に次の行を追加します。
 
 ```kotlin
-implementation(files("libs/pixel-me-icon-android-1.2.0.aar"))
+implementation(files("libs/pixel-me-icon-android-1.3.0.aar"))
 ```
 
 ## ソースからビルドする
@@ -39,7 +39,7 @@ maven { url = uri("../pixel-me-icon/tools/android/build/repository") }
 
 ```kotlin
 dependencies {
-    implementation("io.github.pomelochuan:pixel-me-icon:1.2.0")
+    implementation("io.github.pomelochuan:pixel-me-icon:1.3.0")
 }
 ```
 

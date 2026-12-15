@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.3.0](https://github.com/pomelo-chuan/pixel-me-icon/releases/tag/v1.3.0) — 2026-12-15
+
+### Added
+
+- The new Lifestyle category includes `coffee`, `bed` and `pizza`.
+- Add editor icons for heading levels, paragraphs, text color, unordered lists, indentation, horizontal rules, keyboard dismissal and sticky note actions. Existing `list`, `indent` and `outdent` names remain available.
+- Add paired controls such as `toggle-left` and `toggle-right`, battery indicators, file actions, social brand marks (`x`, `twitter`), and filled variants of `heart`, `star` and `bookmark`.
+
+### Changed
+
+- Redraw `eye` and `eye-off` with three lashes each. The closed eye replaces the diagonal slash.
+- Refine the teeth of `key` and align `pin-off` with `pin` in both styles. Match the Pixel outline of `heart` to `heart-filled`.
+
+### Upgrading from 1.2.0
+
+All existing icon names remain available. If your Swift code uses a `switch` over `PixelMeIconGlyph` without a `default` branch, handle the new cases to keep the switch exhaustive.
+
+Refresh any copied Android drawables or custom Iconify subsets and review snapshots of the five updated icons.
+
 ## [1.2.0](https://github.com/pomelo-chuan/pixel-me-icon/releases/tag/v1.2.0) — 2026-12-14
 
 - Add 3 new monochrome 16×16 icons in both Pixel and Smooth styles: `cloud-check`, `cloud-off`, and `sticky-note-plus` (total 238 icons).
