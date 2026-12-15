@@ -9,7 +9,7 @@
       "title": "MIT",
       "spdx": "MIT"
     },
-    "total": 356,
+    "total": 368,
     "height": 16,
     "palette": false
   },
@@ -514,6 +514,15 @@
     "hash": {
       "body": "<path fill=\"currentColor\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" d=\"M5 2h2v3h3v-3h2v3h2v2h-3v2h2v2h-3v3h-2v-3h-3v3h-2v-3h-2v-2h3v-2h-2v-2h3zM6 7v2h3v-2z\"/>"
     },
+    "heading-1": {
+      "body": "<path fill=\"currentColor\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" d=\"M1 2h1v5h5v-5h1v12h-1v-6h-5v6h-1zM12 7h1v6h2v1h-5v-1h2v-4h-1v-1h1zM10 9h1v1h-1z\"/>"
+    },
+    "heading-2": {
+      "body": "<path fill=\"currentColor\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" d=\"M1 2h1v5h5v-5h1v12h-1v-6h-5v6h-1zM11 7h3v1h-3zM10 8h1v1h-1zM14 8h1v2h-1zM13 10h1v1h-1zM12 11h1v1h-1zM11 12h1v1h3v1h-5v-1h1z\"/>"
+    },
+    "heading-3": {
+      "body": "<path fill=\"currentColor\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" d=\"M1 2h1v5h5v-5h1v12h-1v-6h-5v6h-1zM10 7h4v1h-4zM14 8h1v2h-1zM11 10h3v1h-3zM14 11h1v2h-1zM10 13h4v1h-4z\"/>"
+    },
     "heading": {
       "body": "<path fill=\"currentColor\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" d=\"M3 2h1v5h8v-5h1v12h-1v-6h-8v6h-1z\"/>"
     },
@@ -538,6 +547,9 @@
     "home": {
       "body": "<path fill=\"currentColor\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" d=\"M7 1h2v1h-2zM6 2h1v1h-1zM9 2h1v1h-1zM5 3h1v1h-1zM10 3h1v1h-1zM4 4h1v1h-1zM11 4h1v1h-1zM3 5h1v1h-1zM12 5h1v1h-1zM2 6h1v8h3v-5h4v5h3v-8h1v1h1v1h-1v7h-5v-5h-2v5h-5v-7h-1v-1h1z\"/>"
     },
+    "horizontal-rule": {
+      "body": "<path fill=\"currentColor\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" d=\"M1 7h14v2h-14z\"/>"
+    },
     "hourglass-end": {
       "body": "<path fill=\"currentColor\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" d=\"M3 2h11v1h-1v2h-1v-2h-7v2h-1v-2h-1zM5 5h1v1h-1zM11 5h1v1h-1zM6 6h1v1h-1zM10 6h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM8 8h1v1h-1zM7 9h1v2h1v1h1v1h1v1h1v-2h1v2h1v1h-11v-1h1v-2h1v-1h1v-1h1zM9 9h1v1h-1zM10 10h1v1h-1zM11 11h1v1h-1z\"/>"
     },
@@ -553,6 +565,12 @@
     "inbox": {
       "body": "<path fill=\"currentColor\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" d=\"M4 3h8v1h-8zM3 4h1v3h-1zM12 4h1v2h-1zM13 6h1v3h1v4h-1v-3h-4v-1h3zM2 7h1v2h2v1h-2v3h-1zM5 10h1v1h-1zM9 10h1v1h-1zM6 11h3v1h-3zM3 13h11v1h-11z\"/>"
     },
+    "indent-decrease": {
+      "body": "<path fill=\"currentColor\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" d=\"M1 2h14v1h-14zM3 5h1v1h-1zM8 5h7v1h-7zM2 6h1v1h3v1h-3v1h-1v-1h-1v-1h1zM3 9h1v1h-1zM8 9h7v1h-7zM1 12h14v1h-14z\"/>"
+    },
+    "indent-increase": {
+      "body": "<path fill=\"currentColor\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" d=\"M1 2h14v1h-14zM3 5h1v1h-1zM8 5h7v1h-7zM4 6h1v1h1v1h-1v1h-1v-1h-3v-1h3zM3 9h1v1h-1zM8 9h7v1h-7zM1 12h14v1h-14z\"/>"
+    },
     "indent": {
       "body": "<path fill=\"currentColor\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" d=\"M1 3h14v1h-14zM2 5h1v1h-1zM3 6h1v1h-1zM7 6h8v1h-8zM4 7h1v1h-1zM3 8h1v1h-1zM2 9h1v1h-1zM7 9h8v1h-8zM1 12h14v1h-14z\"/>"
     },
@@ -567,6 +585,9 @@
     },
     "key": {
       "body": "<path fill=\"currentColor\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" d=\"M9 1h4v1h-4zM8 2h1v1h-1zM13 2h1v1h-1zM7 3h1v3h-1zM14 3h1v4h-1zM10 4h2v2h-2zM6 6h1v1h-1zM5 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM9 8h4v1h-4zM3 9h1v1h-1zM8 9h1v1h-1zM2 10h1v1h-1zM6 10h2v1h-1v2h-2v2h-4v-4h1v3h2v-2h2z\"/>"
+    },
+    "keyboard-hide": {
+      "body": "<path fill=\"currentColor\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" d=\"M2 1h12v1h-12zM1 2h1v7h-1zM14 2h1v7h-1zM3 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM5 6h6v1h-6zM2 9h12v1h-12zM4 11h1v1h-1zM11 11h1v1h-1zM5 12h1v1h-1zM10 12h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM7 14h2v1h-2z\"/>"
     },
     "keyboard": {
       "body": "<path fill=\"currentColor\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" d=\"M2 3h12v1h-12zM1 4h1v8h-1zM14 4h1v8h-1zM3 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM3 7h1v1h-1zM6 7h1v1h-1zM9 7h1v1h-1zM12 7h1v1h-1zM5 10h6v1h-6zM2 12h12v1h-12z\"/>"
@@ -600,6 +621,9 @@
     },
     "list-todo": {
       "body": "<path fill=\"currentColor\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" d=\"M5 2h1v1h-1zM4 3h1v1h-1zM7 3h8v1h-8zM1 4h1v1h-1zM3 4h1v1h-1zM2 5h1v1h-1zM1 9h5v5h-5zM2 10v3h3v-3zM7 11h8v1h-8z\"/>"
+    },
+    "list-unordered": {
+      "body": "<path fill=\"currentColor\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" d=\"M1 3h2v2h-2zM6 3h9v1h-9zM1 7h2v2h-2zM6 7h9v1h-9zM1 11h2v2h-2zM6 11h9v1h-9z\"/>"
     },
     "list": {
       "body": "<path fill=\"currentColor\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" d=\"M2 3h2v1h-2zM6 3h9v1h-9zM2 7h2v1h-2zM6 7h9v1h-9zM2 11h2v1h-2zM6 11h9v1h-9z\"/>"
@@ -717,6 +741,9 @@
     },
     "panels": {
       "body": "<path fill=\"currentColor\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" d=\"M3 2h10v1h-5v5h6v-4h1v8h-1v-3h-6v5h4v1h-8v-1h3v-11h-4zM2 3h1v10h-1zM13 3h1v1h-1zM13 12h1v1h-1zM3 13h1v1h-1zM12 13h1v1h-1z\"/>"
+    },
+    "paragraph": {
+      "body": "<path fill=\"currentColor\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" d=\"M5 2h9v1h-2v11h-1v-11h-3v11h-1v-4h-2v-1h-2v-1h-1v-4h1v-1h2z\"/>"
     },
     "paste": {
       "body": "<path fill=\"currentColor\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" d=\"M6 1h4v1h-4zM5 2h1v2h-3v-1h2zM10 2h1v1h2v1h-3zM2 4h1v10h-1zM6 4h4v1h-4zM13 4h1v10h-1zM5 7h6v1h-6zM5 10h4v1h-4zM3 14h10v1h-10z\"/>"
@@ -910,6 +937,12 @@
     "star": {
       "body": "<path fill=\"currentColor\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" d=\"M7 2h2v2h-2zM6 4h1v2h-1zM9 4h1v2h-1zM1 6h5v1h-3v1h-1v-1h-1zM10 6h5v1h-1v1h-1v-1h-3zM3 8h1v1h-1zM12 8h1v1h-1zM4 9h1v2h-1zM11 9h1v2h-1zM3 11h1v2h1v1h-2zM7 11h2v1h-2zM12 11h1v3h-2v-1h1zM5 12h2v1h-2zM9 12h2v1h-2z\"/>"
     },
+    "sticky-note-check": {
+      "body": "<path fill=\"currentColor\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" d=\"M2 1h12v1h-12zM1 2h1v12h-1zM14 2h1v8h-1v1h-1v-1h-3v3h1v1h-1v1h-8v-1h7v-5h5zM10 4h2v1h-1v1h-1v1h-1v1h-1v1h-2v-1h-1v-1h-1v-1h2v1h2v-1h1v-1h1zM12 11h1v1h-1zM11 12h1v1h-1z\"/>"
+    },
+    "sticky-note-edit": {
+      "body": "<path fill=\"currentColor\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" d=\"M2 1h12v1h-12zM1 2h1v12h-1zM14 2h1v8h-1v1h-1v-1h-3v3h1v1h-1v1h-8v-1h7v-5h5zM9 4h2v1h-2zM8 5h1v1h-1zM11 5h1v1h-1zM7 6h1v1h-1zM10 6h1v1h-1zM6 7h1v1h-1zM9 7h1v1h-1zM5 8h1v1h2v1h-3zM8 8h1v1h-1zM12 11h1v1h-1zM11 12h1v1h-1z\"/>"
+    },
     "sticky-note-plus": {
       "body": "<path fill=\"currentColor\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" d=\"M2 1h12v1h-12zM1 2h1v12h-1zM14 2h1v8h-1v1h-1v-1h-3v3h1v1h-1v1h-8v-1h7v-5h5zM7 4h1v2h2v1h-2v2h-1v-2h-2v-1h2zM12 11h1v1h-1zM11 12h1v1h-1z\"/>"
     },
@@ -954,6 +987,9 @@
     },
     "terminal": {
       "body": "<path fill=\"currentColor\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" d=\"M2 2h12v1h-12zM1 3h1v10h-1zM14 3h1v10h-1zM4 5h1v1h-1zM5 6h1v1h-1zM6 7h1v1h-1zM5 8h1v1h-1zM4 9h1v1h-1zM8 10h4v1h-4zM2 13h12v1h-12z\"/>"
+    },
+    "text-color": {
+      "body": "<path fill=\"currentColor\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" d=\"M7 1h2v2h-2zM6 3h1v2h-1zM9 3h1v2h-1zM5 5h1v2h4v-2h1v2h1v2h-1v-1h-6v1h-1v-2h1zM3 9h1v2h-1zM12 9h1v2h-1zM2 13h12v2h-12z\"/>"
     },
     "text-cursor": {
       "body": "<path fill=\"currentColor\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" d=\"M4 2h3v1h-3zM9 2h3v1h-3zM7 3h2v4h2v2h-2v4h-2v-4h-2v-2h2zM4 13h3v1h-3zM9 13h3v1h-3z\"/>"
@@ -1200,21 +1236,33 @@
       "align-right",
       "bold",
       "file-plus",
+      "heading-1",
+      "heading-2",
+      "heading-3",
       "heading",
       "highlighter",
+      "horizontal-rule",
+      "indent-decrease",
+      "indent-increase",
       "indent",
       "italic",
+      "keyboard-hide",
       "list-check",
       "list-ordered",
       "list-todo",
+      "list-unordered",
       "notebook",
       "outdent",
+      "paragraph",
       "pin-off",
       "remove-formatting",
+      "sticky-note-check",
+      "sticky-note-edit",
       "sticky-note-plus",
       "sticky-note",
       "strikethrough",
       "table",
+      "text-color",
       "text-cursor",
       "text",
       "type",

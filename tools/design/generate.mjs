@@ -19,6 +19,8 @@ function runOpenPencil(args, { withFonts = false } = {}) {
 }
 
 const additions = [
+  'heading-1', 'heading-2', 'heading-3', 'paragraph', 'text-color', 'list-unordered',
+  'indent-increase', 'indent-decrease', 'horizontal-rule', 'keyboard-hide', 'sticky-note-check', 'sticky-note-edit',
   'arrow-up-left', 'arrow-down-left', 'arrow-down-right', 'ellipsis-vertical', 'external-link', 'menu-left',
   'plus-circle', 'minus-circle', 'plus-square', 'minus-square', 'move', 'grip-vertical',
   'cut', 'rotate-left', 'rotate-right', 'duplicate', 'unlink', 'folder-plus',

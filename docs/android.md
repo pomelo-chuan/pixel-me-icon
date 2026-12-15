@@ -1,6 +1,6 @@
 # Android with VectorDrawable
 
-The repository ships 712 tintable XML drawables in `dist/android/res/drawable/`. Each has a 16dp intrinsic size and a 16×16 viewport. Native `VectorDrawable` starts at Android 5.0 (API 21). Your Compose and AndroidX dependencies may require a higher minimum SDK.
+The repository ships 736 tintable XML drawables in `dist/android/res/drawable/`. Each has a 16dp intrinsic size and a 16×16 viewport. Native `VectorDrawable` starts at Android 5.0 (API 21). Your Compose and AndroidX dependencies may require a higher minimum SDK.
 
 ## Add resources to the app
 
