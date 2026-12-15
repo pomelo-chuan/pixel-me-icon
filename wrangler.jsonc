@@ -1,6 +1,7 @@
 {
   "name": "pixel-me-icon",
   "compatibility_date": "2026-12-08",
+  "previews": {},
   "build": {
     "cwd": "website",
     "command": "npm ci && npm run build",
