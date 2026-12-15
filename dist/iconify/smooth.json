@@ -9,7 +9,7 @@
       "title": "MIT",
       "spdx": "MIT"
     },
-    "total": 370,
+    "total": 405,
     "height": 16,
     "palette": false
   },
@@ -18,6 +18,9 @@
   "icons": {
     "activity": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 8H4.5L6.5 2.5L9.5 13.5L11.5 8H14\"/>"
+    },
+    "air-quality": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 7C6 7 6 3 10 3H14C14 5 13.5 7 10 7ZM6 8L10.5 5M2 10H8M11 10H14M4 12H12M2 14H5M8 14H13\"/>"
     },
     "airplane": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 1.75Q9.5 1.75 9.5 3.75V5L14.25 7.75V9.25H9.5V11.5L11 13.25V14.25H5V13.25L6.5 11.5V9.25H1.75V7.75L6.5 5V3.75Q6.5 1.75 8 1.75Z\"/>"
@@ -129,6 +132,9 @@
     },
     "bell": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 2V3M2.5 11.5Q3.7 10 3.7 7.5C3.7 1.5 12.3 1.5 12.3 7.5Q12.3 10 13.5 11.5ZM6.7 13.6Q8 14.8 9.3 13.6\"/>"
+    },
+    "blizzard": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 2V6M2 4H6M11 2V4M10 3H12M8 6.5H14M2 9H10M7 11.5H14M3 11.5V14M2 12.75H4M9 13.5H11\"/>"
     },
     "blocks": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10.75 2h2.25a1 1 0 0 1 1 1v2.25a1 1 0 0 1 -1 1h-2.25a1 1 0 0 1 -1 -1v-2.25a1 1 0 0 1 1 -1ZM6.5 5.25H3Q2 5.25 2 6.25V13Q2 14 3 14H9.75Q10.75 14 10.75 13V9.5H6.5ZM2 9.5H6.5V14\"/>"
@@ -277,14 +283,74 @@
     "cloud-check": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 12.5A3 3 0 0 1 4.5 6.55C5 2 11.5 2.5 11.5 7A2.76 2.76 0 0 1 11.25 12.5ZM5.5 9L7.25 10.75L10.75 7.25\"/>"
     },
+    "cloud-drizzle": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4.5 10A2.5 2.5 0 0 1 4.5 5C5 1 11 1 11.5 5A2.5 2.5 0 0 1 11.5 10Z\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M3.2 12a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM7.2 12a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM11.2 12a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM5.2 14a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM9.2 14a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0Z\"/>"
+    },
+    "cloud-freezing-rain": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4.5 10A2.5 2.5 0 0 1 4.5 5C5 1 11 1 11.5 5A2.5 2.5 0 0 1 11.5 10ZM4.5 12L3.5 14M8 11.9L9.1 13L8 14.1L6.9 13ZM12.5 12L11.5 14\"/>"
+    },
+    "cloud-hail": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4.5 10A2.5 2.5 0 0 1 4.5 5C5 1 11 1 11.5 5A2.5 2.5 0 0 1 11.5 10Z\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M2.86 12.3a1.14 1.14 0 1 0 2.28 0a1.14 1.14 0 1 0 -2.28 0ZM6.86 13.6a1.14 1.14 0 1 0 2.28 0a1.14 1.14 0 1 0 -2.28 0ZM10.86 12.3a1.14 1.14 0 1 0 2.28 0a1.14 1.14 0 1 0 -2.28 0Z\"/>"
+    },
+    "cloud-lightning-hail": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5.5 9H4.5A2.5 2.5 0 0 1 4.5 4C5.5 1 10.5 1 11.5 4A2.5 2.5 0 0 1 11.5 9H10.5M9 7L6.5 10.5H10L7 14\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M2.24 12.5a1.26 1.26 0 1 0 2.52 0a1.26 1.26 0 1 0 -2.52 0ZM11.24 12.5a1.26 1.26 0 1 0 2.52 0a1.26 1.26 0 1 0 -2.52 0Z\"/>"
+    },
+    "cloud-lightning-rain": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5.5 9H4.5A2.5 2.5 0 0 1 4.5 4C5.5 1 10.5 1 11.5 4A2.5 2.5 0 0 1 11.5 9H10.5M9 7L6.5 10.5H10L7 14M4 11.5L3 13.5M13 11.5L12 13.5\"/>"
+    },
+    "cloud-lightning": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5.5 9H4.5A2.5 2.5 0 0 1 4.5 4C5.5 1 10.5 1 11.5 4A2.5 2.5 0 0 1 11.5 9H10.5M9 7L6.5 10.5H10L7 14\"/>"
+    },
+    "cloud-moon-rain": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3.75 10A1.8 1.8 0 0 1 3.75 6.4C4.5 4.1 7.7 4.1 8.5 6.5H10A1.75 1.75 0 0 1 10 10ZM9 5.5A4 4 0 0 1 12 2A3.4 3.4 0 0 0 14 6.5Q13 7.5 11.5 7.5M5.5 12L4.5 14M9.5 12L8.5 14\"/>"
+    },
+    "cloud-moon-snow": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3.75 10A1.8 1.8 0 0 1 3.75 6.4C4.5 4.1 7.7 4.1 8.5 6.5H10A1.75 1.75 0 0 1 10 10ZM9 5.5A4 4 0 0 1 12 2A3.4 3.4 0 0 0 14 6.5Q13 7.5 11.5 7.5M4.5 12V14M3.5 13H5.5M9.5 12V14M8.5 13H10.5\"/>"
+    },
+    "cloud-moon": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 12A2.2 2.2 0 0 1 4 7.6C4.5 4.5 8.5 4.5 9 8A2 2 0 0 1 9 12ZM9 6.5A4 4 0 0 1 12 2A3.4 3.4 0 0 0 14 6.5Q13 8 11 8\"/>"
+    },
     "cloud-off": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4.5 6.55A3 3 0 0 0 5 12.5H9.5M7 3.7C9.4 3.2 11.5 4.7 11.5 7A2.76 2.76 0 0 1 13.75 11M2 2L14 14\"/>"
+    },
+    "cloud-rain-heavy": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4.5 10A2.5 2.5 0 0 1 4.5 5C5 1 11 1 11.5 5A2.5 2.5 0 0 1 11.5 10ZM4 12L3 14M7 12L6 14M10 12L9 14M13 12L12 14\"/>"
+    },
+    "cloud-rain-light": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4.5 10A2.5 2.5 0 0 1 4.5 5C5 1 11 1 11.5 5A2.5 2.5 0 0 1 11.5 10ZM6 12L5.5 13M10 12L9.5 13\"/>"
     },
     "cloud-rain": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4.5 10A2.5 2.5 0 0 1 4.5 5C5 1 11 1 11.5 5A2.5 2.5 0 0 1 11.5 10ZM5.5 12L4.5 14M8.5 12L7.5 14M11.5 12L10.5 14\"/>"
     },
+    "cloud-sleet": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4.5 10A2.5 2.5 0 0 1 4.5 5C5 1 11 1 11.5 5A2.5 2.5 0 0 1 11.5 10ZM5.5 12L4.5 14M10 12V14M9 13H11\"/>"
+    },
+    "cloud-snow-heavy": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4.5 10A2.5 2.5 0 0 1 4.5 5C5 1 11 1 11.5 5A2.5 2.5 0 0 1 11.5 10ZM3 12V14M2 13H4M8 12V14M7 13H9M13 12V14M12 13H14\"/>"
+    },
+    "cloud-snow-light": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4.5 10A2.5 2.5 0 0 1 4.5 5C5 1 11 1 11.5 5A2.5 2.5 0 0 1 11.5 10ZM8 12V14M7 13H9\"/>"
+    },
+    "cloud-snow": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4.5 10A2.5 2.5 0 0 1 4.5 5C5 1 11 1 11.5 5A2.5 2.5 0 0 1 11.5 10ZM5 12V14M4 13H6M10 12V14M9 13H11\"/>"
+    },
+    "cloud-sun-rain": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3.75 10A1.8 1.8 0 0 1 3.75 6.4C4.5 4.1 7.7 4.1 8.5 6.5H10A1.75 1.75 0 0 1 10 10ZM10 2V2.6M6.5 3.5L7 4M13.5 3.5L13 4M13.5 7H14M8.5 4.8A2.5 2.5 0 0 1 12.5 6.5M5.5 12L4.5 14M9.5 12L8.5 14\"/>"
+    },
+    "cloud-sun-snow": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3.75 10A1.8 1.8 0 0 1 3.75 6.4C4.5 4.1 7.7 4.1 8.5 6.5H10A1.75 1.75 0 0 1 10 10ZM10 2V2.6M6.5 3.5L7 4M13.5 3.5L13 4M13.5 7H14M8.5 4.8A2.5 2.5 0 0 1 12.5 6.5M4.5 12V14M3.5 13H5.5M9.5 12V14M8.5 13H10.5\"/>"
+    },
+    "cloud-sun": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 12A2.2 2.2 0 0 1 4 7.6C4.5 4.5 8.5 4.5 9 8A2 2 0 0 1 9 12ZM10 2V2.6M6.5 3.5L7 4M13.5 3.5L13 4M13.5 7H14M7.5 7A2.5 2.5 0 0 1 12.5 7\"/>"
+    },
+    "cloud-unknown": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 12H4.5C1 12 1 6 4 6C4 1 11 0.5 12 6C15 6 15 12 11 12M6.5 7C6.5 4.6 10.5 5 9.5 7.5C9 8.5 8 8.25 8 9.5\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M7.2 12a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0Z\"/>"
+    },
     "cloud": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 12.5A3 3 0 0 1 4.5 6.55C5 2 11.5 2.5 11.5 7A2.76 2.76 0 0 1 11.25 12.5Z\"/>"
+    },
+    "clouds": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6.5 5A3.25 3.25 0 0 1 12.75 5.5Q15 6.5 13.5 9M4.5 13A2.5 2.5 0 0 1 4.5 8C5 5 9 5 9.5 8.5A2.25 2.25 0 0 1 9.5 13Z\"/>"
     },
     "code": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 4.75L2 8L5 11.25M11 4.75L14 8L11 11.25M9.25 3L6.75 13\"/>"
@@ -360,6 +426,12 @@
     },
     "duplicate": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6.5 5h6a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1 -1.5 1.5h-6a1.5 1.5 0 0 1 -1.5 -1.5v-6a1.5 1.5 0 0 1 1.5 -1.5ZM2 10V3Q2 2 3 2H10M7.5 9.5H11.5M9.5 7.5V11.5\"/>"
+    },
+    "dust-storm": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 5.5H10.5A1.75 1.75 0 1 0 8.75 3.75M5 9H12A1.65 1.65 0 0 0 12 5.7M2 11.5H5Q6.5 11.5 7 13Q10 15 11 12\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M2.2 3a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM1.2 8.5a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM3.2 14a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM13 11.5a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0Z\"/>"
+    },
+    "dust": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 5.5H8M9 8.5H13M2 11.5H5\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M4.2 2.5a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM10.2 2.5a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM1.2 3.5a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM12.2 5.5a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM2.2 8a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM5.7 8.5a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM9.2 11.5a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM6.2 13.8a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM12.2 13.5a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0Z\"/>"
     },
     "edit": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 14L2.8 10.4L10.8 2.4Q11.6 1.6 12.4 2.4L13.6 3.6Q14.4 4.4 13.6 5.2L5.6 13.2ZM9 4.2L11.8 7\"/>"
@@ -448,6 +520,9 @@
     "focus": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 6V2H6M10 2H14V6M14 10V14H10M6 14H2V10M5.5 8a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z\"/>"
     },
+    "fog": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 7Q2 4.5 4.5 4.5C5.5 1 10.5 1 11.5 4.5Q14 4.5 14 7M2 9.5H10M12.5 9.5H14M4 11.75H13M2 14H4M6.5 14H11\"/>"
+    },
     "folder-check": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 4Q2 2.5 3.5 2.5H6L8 4.5H12.5Q14 4.5 14 6V12Q14 13.5 12.5 13.5H3.5Q2 13.5 2 12ZM5 9L7 11L11 7\"/>"
     },
@@ -514,6 +589,9 @@
     "hash": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6.2 2.6L5 13.4M11 2.6L9.8 13.4M2.6 5.8L13.4 5.8M2.2 10.2L13 10.2\"/>"
     },
+    "haze": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 2V2.5M3.5 3.5L4 4M12.5 3.5L12 4M2 7H2.5M13.5 7H14M5 7A3 3 0 0 1 11 7M3 9.5H13M2 11.75H6M9 11.75H14M4 14H12\"/>"
+    },
     "heading-1": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 2.75V13.25M7.25 2.75V13.25M2 8H7.25M10.25 8.75L12.5 7V13.25M10.75 13.25H14.25\"/>"
     },
@@ -558,6 +636,9 @@
     },
     "hours-24": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.35 6.35C2.35 5.2 3.25 4.5 4.45 4.5C5.65 4.5 6.6 5.2 6.6 6.3C6.6 7.35 5.75 8.1 4.25 9.35L2.35 11.5H6.75M9.6 4.5V8.5H13.65M12.85 4.5L12.85 11.5\"/>"
+    },
+    "hurricane": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 2C6 2 2 7 4.5 10Q7 13 10.5 10C14 6 9 2.5 5.5 6C2 10 7 13.5 12 8M12 6C13 10 9 14 4 14\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M7 8a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z\"/>"
     },
     "image": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3.5 2.5h9a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1 -1.5 1.5h-9a1.5 1.5 0 0 1 -1.5 -1.5v-8a1.5 1.5 0 0 1 1.5 -1.5ZM2 12L6 8.5L8 10.5L11 7.5L14 10.5\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M4.25 6a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0 -2.5 0Z\"/>"
@@ -793,6 +874,9 @@
     "power": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4.5 3.5A5.8 5.8 0 1 0 11.5 3.5M8 2V8\"/>"
     },
+    "precipitation-chance": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4.5 2Q2 5 2 6A2.5 2.5 0 0 0 7 6Q7 5 4.5 2ZM4 14L13 4M10.1 11.8a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0Z\"/>"
+    },
     "printer": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 5V2H12V5M4 11H2V6Q2 5 3 5H13Q14 5 14 6V11H12M4 9H12V14H4Z\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M10.8 7a0.7 0.7 0 1 0 1.4 0a0.7 0.7 0 1 0 -1.4 0Z\"/>"
     },
@@ -804,6 +888,9 @@
     },
     "radio-checked": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M1.75 8a6.25 6.25 0 1 0 12.5 0a6.25 6.25 0 1 0 -12.5 0Z\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M5 8a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z\"/>"
+    },
+    "rainfall": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 2Q2.4 5 5 5.2Q7.6 5 5 2ZM11 2Q8.4 5 11 5.2Q13.6 5 11 2ZM2.5 7V14H13.5V7M2.5 10.5H13.5M10 8H11M10 12.3H11\"/>"
     },
     "receipt": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 14V2H13V14L10.5 12L8 14L5.5 12ZM5.5 5H10.5M5.5 7.5H10.5M5.5 10H8\"/>"
@@ -907,6 +994,9 @@
     "smartphone": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5.25 2h5.5a1.75 1.75 0 0 1 1.75 1.75v8.5a1.75 1.75 0 0 1 -1.75 1.75h-5.5a1.75 1.75 0 0 1 -1.75 -1.75v-8.5a1.75 1.75 0 0 1 1.75 -1.75ZM6.5 2.5H9.5M7.25 11.8H8.75\"/>"
     },
+    "smoke": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 11C8 7 1 7 4.5 4Q5.5 3 4.5 2M8.5 11C12.5 7 5.5 7 9 4Q10 3 9 2M13 11C15.5 8 11 8 13.5 5.5M2 14H14\"/>"
+    },
     "snowflake": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 2V14M6.5 2.5L8 4L9.5 2.5M6.5 13.5L8 12L9.5 13.5M2.5 5L13.5 11M2.5 11L13.5 5M4.5 3.8V6L2.25 6.5M4.5 12.2V10L2.25 9.5M11.5 3.8V6L13.75 6.5M11.5 12.2V10L13.75 9.5\"/>"
     },
@@ -997,6 +1087,12 @@
     "text": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 5V3H14V5M8 3V13M5 13H11\"/>"
     },
+    "thermometer-cold": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3.5 8.5V3.5A1.5 1.5 0 0 1 6.5 3.5V8.5A3 3 0 1 1 3.5 8.5ZM5 10V11M11.5 2V7M9 4.5L11.5 7L14 4.5\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M3.9 11a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0Z\"/>"
+    },
+    "thermometer-hot": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3.5 8.5V3.5A1.5 1.5 0 0 1 6.5 3.5V8.5A3 3 0 1 1 3.5 8.5ZM5 5.5V11M11.5 7V2M9 4.5L11.5 2L14 4.5\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M3.9 11a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0Z\"/>"
+    },
     "thermometer": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 8.5V4A2 2 0 0 1 10 4V8.5A3.15 3.15 0 1 1 6 8.5ZM8 6V11\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M6.8 11a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0Z\"/>"
     },
@@ -1017,6 +1113,9 @@
     },
     "toggle-right": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 4h4a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-4a4 4 0 0 1 -4 -4v0a4 4 0 0 1 4 -4Z\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M8.2 8a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0Z\"/>"
+    },
+    "tornado": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 2H14M4 4.4H12M3 6.8H10M6 9.2H12M5.5 11.6H10M7 14H8\"/>"
     },
     "trash": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 4H14M6 4V2H10V4M3.5 4L4 12.5Q4 14 5.5 14H10.5Q12 14 12 12.5L12.5 4M6.5 7V11M9.5 7V11\"/>"
@@ -1069,6 +1168,9 @@
     "users": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.7 5.25a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0ZM2 13.5C2 8.7 9.5 8.7 9.5 13.5M10.5 2.75C14 3 14 7.5 10.5 7.75M11.5 10Q14 10.5 14 13.5\"/>"
     },
+    "uv-index": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 2V2.5M3 3L3.5 3.5M13 3L12.5 3.5M2 7H2.5M13.5 7H14M5 7A3 3 0 0 1 11 7M2 9.5V12A2 2 0 0 0 6 12V9.5M9 9.5L11.5 14L14 9.5\"/>"
+    },
     "vibrate-off": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5.25 5.25V12.35Q5.25 13.75 6.65 13.75H9.35Q10.75 13.75 10.75 12.35V11M6.65 2.25H9.35Q10.75 2.25 10.75 3.65V7.75M2.75 4.75Q1.75 8 2.75 11.25M13.25 4.75Q14.25 8 13.25 11.25M2 2L14 14\"/>"
     },
@@ -1104,6 +1206,9 @@
     },
     "wifi": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2 5Q8 1 14 5M4 7.75Q8 4.75 12 7.75M6 10.25Q8 8.5 10 10.25\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M7 12.75a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z\"/>"
+    },
+    "wind-gust": {
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 5H10.5A1.5 1.5 0 1 0 9 3.5M2 8H14M11.5 6L14 8L11.5 10M5 11H10A1.5 1.5 0 1 1 8.5 12.5\"/>"
     },
     "wind": {
       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.5 5.5H7.5A1.75 1.75 0 1 0 5.75 3.75M2 8.5H12A2 2 0 1 0 10 6.5M4 11.5H8.5A1.25 1.25 0 1 1 7.25 12.75\"/>"
@@ -1141,6 +1246,62 @@
       "report",
       "trending-down",
       "trending-up"
+    ],
+    "nature": [
+      "air-quality",
+      "altitude",
+      "barometer",
+      "blizzard",
+      "cactus",
+      "cloud-drizzle",
+      "cloud-freezing-rain",
+      "cloud-hail",
+      "cloud-lightning-hail",
+      "cloud-lightning-rain",
+      "cloud-lightning",
+      "cloud-moon-rain",
+      "cloud-moon-snow",
+      "cloud-moon",
+      "cloud-rain-heavy",
+      "cloud-rain-light",
+      "cloud-rain",
+      "cloud-sleet",
+      "cloud-snow-heavy",
+      "cloud-snow-light",
+      "cloud-snow",
+      "cloud-sun-rain",
+      "cloud-sun-snow",
+      "cloud-sun",
+      "cloud-unknown",
+      "cloud",
+      "clouds",
+      "droplet",
+      "dust-storm",
+      "dust",
+      "flower",
+      "fog",
+      "haze",
+      "hurricane",
+      "leaf",
+      "location",
+      "mountain",
+      "mushroom",
+      "precipitation-chance",
+      "rainfall",
+      "ruler",
+      "smoke",
+      "snowflake",
+      "sprout",
+      "sunrise",
+      "sunset",
+      "thermometer-cold",
+      "thermometer-hot",
+      "thermometer",
+      "tornado",
+      "tree",
+      "uv-index",
+      "wind-gust",
+      "wind"
     ],
     "system": [
       "airplane",
@@ -1273,27 +1434,6 @@
       "text",
       "type",
       "underline"
-    ],
-    "nature": [
-      "altitude",
-      "barometer",
-      "cactus",
-      "cloud-rain",
-      "cloud",
-      "droplet",
-      "flower",
-      "leaf",
-      "location",
-      "mountain",
-      "mushroom",
-      "ruler",
-      "snowflake",
-      "sprout",
-      "sunrise",
-      "sunset",
-      "thermometer",
-      "tree",
-      "wind"
     ],
     "navigation": [
       "app-grid",

@@ -112,7 +112,15 @@ const originalNames = [
   'align-left', 'align-center', 'align-right', 'indent', 'outdent', 'table',
 ];
 
-const orderedNames = [...additions, ...originalNames];
+const weather = [
+  'cloud-sun', 'cloud-moon', 'clouds', 'cloud-drizzle', 'cloud-rain-light', 'cloud-rain-heavy',
+  'cloud-sun-rain', 'cloud-moon-rain', 'cloud-freezing-rain', 'cloud-sleet', 'cloud-sun-snow', 'cloud-moon-snow',
+  'cloud-snow-light', 'cloud-snow', 'cloud-snow-heavy', 'blizzard', 'cloud-hail', 'cloud-lightning-hail',
+  'cloud-lightning', 'cloud-lightning-rain', 'fog', 'haze', 'smoke', 'dust',
+  'dust-storm', 'wind-gust', 'tornado', 'hurricane', 'thermometer-hot', 'thermometer-cold',
+  'uv-index', 'air-quality', 'precipitation-chance', 'rainfall', 'cloud-unknown',
+];
+const orderedNames = [...weather, ...additions, ...originalNames];
 const iconMap = new Map(loadAndValidateIcons().map(icon => [icon.name, icon]));
 if (new Set(orderedNames).size !== iconMap.size || orderedNames.length !== iconMap.size ||
     orderedNames.some(name => !iconMap.has(name))) {
@@ -365,7 +373,7 @@ function drawDualCard(parent, icon, x, y, w = 304, h = 162) {
   box(card, 'cdiv', 14, 112, w - 28, 1, '#eceee4');
   mono(card, icon.name, 14, 120, 12.5, C.ink, true);
   text(card, icon.group, 14, 139, 11.5, C.muted);
-  if (icon.source !== '新增' || additions.includes(icon.name)) {
+  if (icon.source !== '新增' || additions.includes(icon.name) || weather.includes(icon.name)) {
     sourceBadge(card, icon.source, w - 52, 126);
   }
 }
@@ -378,7 +386,7 @@ const M = 48;
 const CW = W - M * 2;
 
 const doc = { version: '2.8', children: [] };
-const sheetTitle = 'Pixel Me Icon 1.3.0 · Pixel and Smooth';
+const sheetTitle = 'Pixel Me Icon 1.3.1 · Pixel and Smooth';
 const sheet = frame(doc, sheetTitle, 0, 0, W, 3200, C.paper);
 
 // ----- HEADER -----
@@ -516,7 +524,7 @@ y += specH + 38;
 
 // ----- SECTION 02: ALL ICONS SIDE-BY-SIDE MATRIX -----
 mono(sheet, `02   /   COMPLETE ${iconMap.size}-ICON SIDE-BY-SIDE CATALOG  (PIXEL  ×  SMOOTH 1:1)`, M, y, 11.5, C.green, true);
-text(sheet, `New in 1.3.0 · ${additions.length} icons`, M, y + 18, 22, C.ink, true);
+text(sheet, `New in 1.3.1 · Weather · ${weather.length} icons`, M, y + 18, 22, C.ink, true);
 
 sourceBadge(sheet, '共用', W - M - 276, y + 22);
 text(sheet, 'iOS+Web', W - M - 222, y + 23, 11, C.muted);
@@ -531,14 +539,19 @@ const colW = (CW - colGap * (cols - 1)) / cols;
 const cardH = 162;
 const rowGap = 16;
 
-function drawCatalog(names) {
+function drawCatalog(names, parent = sheet, top = y) {
   names.forEach((name, idx) => {
     const col = idx % cols;
     const row = Math.floor(idx / cols);
-    drawDualCard(sheet, iconMap.get(name), M + col * (colW + colGap), y + row * (cardH + rowGap), colW, cardH);
+    drawDualCard(parent, iconMap.get(name), M + col * (colW + colGap), top + row * (cardH + rowGap), colW, cardH);
   });
   y += Math.ceil(names.length / cols) * (cardH + rowGap) - rowGap + 38;
 }
+const weatherH = Math.ceil(weather.length / cols) * (cardH + rowGap) - rowGap;
+const weatherBoard = frame(sheet, '1.3.1 · Weather', 0, y - 2, W, weatherH + 4, C.paper);
+drawCatalog(weather, weatherBoard, 2);
+text(sheet, `New in 1.3.0 · ${additions.length} icons`, M, y, 22, C.ink, true);
+y += 42;
 drawCatalog(additions);
 text(sheet, `Original collection · ${originalNames.length} icons`, M, y, 22, C.ink, true);
 y += 42;
