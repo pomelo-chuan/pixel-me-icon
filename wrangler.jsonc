@@ -4,8 +4,8 @@
   "previews": {},
   "build": {
     "cwd": "website",
-    "command": "npm ci && npm run build",
-    "watch_dir": ["website/src", "website/public", "docs", "src/icons", "dist/iconify"]
+    "command": "npm --prefix .. ci && npm ci && npm run build",
+    "watch_dir": ["website/src", "website/public", "docs", "src/icons", "tools", "package.json"]
   },
   "assets": {
     "directory": "./website/dist",

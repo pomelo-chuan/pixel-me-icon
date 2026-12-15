@@ -1,4 +1,6 @@
 .DS_Store
+/dist/
+/preview/
 .build/
 .swiftpm/
 node_modules/

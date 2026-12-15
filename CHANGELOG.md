@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.1
+
+Git checkouts now generate `dist/` and `preview/` locally. Run `npm ci` followed by `npm run build` before using these files from a checkout. Swift Package Manager continues to use the checked-in glyph source.
+
+Add 35 weather icons in Pixel and Smooth styles, bringing the catalog to 405 names. The Nature category now includes day and night showers, rain and snow intensity, storms, atmospheric conditions and weather measurements. See the [weather mapping guide](docs/weather.md).
+
+All 1.3.0 names and drawings remain available. Update exhaustive Swift switches over `PixelMeIconGlyph` to handle the new cases and refresh custom subsets or copied resources as needed.
+
 ## [1.3.0](https://github.com/pomelo-chuan/pixel-me-icon/releases/tag/v1.3.0) — 2026-12-15
 
 ### Added

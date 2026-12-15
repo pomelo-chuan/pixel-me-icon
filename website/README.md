@@ -11,11 +11,12 @@ This workspace is intentionally isolated from the root `package.json` so core pa
 ## Local development
 
 ```sh
-npm --prefix website install
+npm ci
+npm --prefix website ci
 npm --prefix website run dev
 ```
 
-Visit `http://localhost:4321/`.
+Visit `http://localhost:4321/`. Both `dev` and `build` run the root icon build first. Install both sets of dependencies before running either command.
 
 ## Static build
 
@@ -43,7 +44,7 @@ The root `wrangler.jsonc` installs the locked website dependencies, runs Astro a
 ## Alternative deployment on Cloudflare Pages
 
 Connect the repository to Pages using the `main` production branch and the Astro preset.
-Set the root directory to `website`, the build command to `npm run build`, and the output directory to `dist` relative to that root. Use `NODE_VERSION=24`. Keep the full repository checkout available for the icon collections and guides.
+Set the root directory to `website`, the build command to `npm --prefix .. ci && npm run build`, and the output directory to `dist` relative to that root. Use `NODE_VERSION=24`. Keep the full repository checkout available for the icon collections and guides.
 
 Add `icon.pixel-me.cc` under **Custom domains** in the Pages dashboard. The production origin defaults to `https://icon.pixel-me.cc/`. Remove any previous `SITE_URL` override when switching to this domain.
 

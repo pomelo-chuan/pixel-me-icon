@@ -1,6 +1,6 @@
 {
   "name": "@pixel-me/icon",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Monochrome 16×16 icons for Iconify, Tailwind CSS, iOS and Android in Pixel and Smooth styles.",
   "author": "pomelo-chuan",
   "homepage": "https://icon.pixel-me.cc/",
@@ -30,6 +30,8 @@
   "scripts": {
     "validate": "node tools/core/validate.mjs",
     "build": "node tools/build.mjs",
+    "prepack": "npm run build",
+    "prepreview": "npm run build",
     "build:preview": "node tools/preview/generate.mjs",
     "preview": "node tools/preview/serve.mjs",
     "subset": "node tools/subset.mjs",

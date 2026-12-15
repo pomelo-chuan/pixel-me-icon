@@ -4,10 +4,10 @@
 
 ## 加入套件
 
-在 Xcode 中選擇 **File → Add Package Dependencies**，輸入下方儲存庫網址，在 1.x 系列中選擇 1.3.0 或更新版本。使用 Swift Package Manager 時，請將以下相依套件加入 `Package.swift` 的相依套件清單。
+在 Xcode 中選擇 **File → Add Package Dependencies**，輸入下方儲存庫網址，在 1.x 系列中選擇 1.3.1 或更新版本。使用 Swift Package Manager 時，請將以下相依套件加入 `Package.swift` 的相依套件清單。
 
 ```swift
-.package(url: "https://github.com/pomelo-chuan/pixel-me-icon.git", from: "1.3.0")
+.package(url: "https://github.com/pomelo-chuan/pixel-me-icon.git", from: "1.3.1")
 ```
 
 在每個使用圖示的目標的 `dependencies` 中加入以下產品。
