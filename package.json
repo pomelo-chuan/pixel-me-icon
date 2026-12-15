@@ -30,6 +30,8 @@
   "scripts": {
     "validate": "node tools/core/validate.mjs",
     "build": "node tools/build.mjs",
+    "prepack": "npm run build",
+    "prepreview": "npm run build",
     "build:preview": "node tools/preview/generate.mjs",
     "preview": "node tools/preview/serve.mjs",
     "subset": "node tools/subset.mjs",

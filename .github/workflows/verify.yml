@@ -27,10 +27,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build && npm test
-      - name: Check tracked and newly generated files
+      - name: Check generated Swift sources and untracked build outputs
         run: |
-          git diff --exit-code -- dist preview src/swift/Generated
-          test -z "$(git ls-files --others --exclude-standard -- dist preview src/swift/Generated)"
+          git diff --exit-code -- src/swift/Generated
+          test -z "$(git ls-files --others --exclude-standard -- src/swift/Generated)"
+          test -z "$(git ls-files -- dist preview)"
       - run: npm run test:web
         env:
           PACK_OUTPUT_DIR: ${{ runner.temp }}
@@ -49,7 +50,10 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: website/package-lock.json
+          cache-dependency-path: |
+            package-lock.json
+            website/package-lock.json
+      - run: npm ci
       - run: npm ci --prefix website
       - run: npm run build --prefix website
   apple:
@@ -86,6 +90,17 @@ jobs:
           unzip -Z1 tools/android/build/outputs/aar/*-release.aar > "$RUNNER_TEMP/aar-files"
           diff <(ls dist/android/res/drawable | sort) \
             <(sed -nE 's|^res/drawable/(.+)$|\1|p' "$RUNNER_TEMP/aar-files" | sort)
+      - name: Archive verified Android resources
+        if: inputs.release
+        working-directory: dist/android
+        run: zip -qr "$RUNNER_TEMP/resources.zip" res
+      - uses: actions/upload-artifact@v4
+        if: inputs.release
+        with:
+          name: android-resources
+          path: ${{ runner.temp }}/resources.zip
+          if-no-files-found: error
+          overwrite: true
       - uses: actions/upload-artifact@v4
         if: inputs.release
         with:

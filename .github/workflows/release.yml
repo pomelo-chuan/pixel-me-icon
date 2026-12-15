@@ -81,11 +81,15 @@ jobs:
         with:
           name: android-library
           path: android
+      - uses: actions/download-artifact@v4
+        with:
+          name: android-resources
+          path: android
       - name: Assemble downloads and publish a complete release
         run: |
           cp android/*-release.aar "assets/pixel-me-icon-android-$VERSION.aar"
           cp Design/Pixel-Me-Icons.{fig,png} LICENSE assets/
-          (cd dist/android && zip -qr "../../assets/pixel-me-icon-android-res-$VERSION.zip" res)
+          cp android/resources.zip "assets/pixel-me-icon-android-res-$VERSION.zip"
           (cd assets && sha256sum * > SHA256SUMS)
           if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             gh release create "$GITHUB_REF_NAME" --verify-tag --draft --generate-notes

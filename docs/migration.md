@@ -2,6 +2,8 @@
 
 ## From 1.3.0 to 1.3.1
 
+Git checkouts no longer include `dist/` or `preview/`. Run `npm ci` and `npm run build` at the repository root before using local Android drawables, Iconify JSON or `dist/meta/icons.json`. Repeat the build after pulling icon changes. Published npm packages and GitHub release downloads still include their compiled assets.
+
 All existing icons are unchanged. Upgrade to 1.3.1 to use the 35 new weather icons. Rebuild custom Iconify subsets and refresh copied Android resources to include the names you need. In Swift, handle the new cases in exhaustive switches over `PixelMeIconGlyph`.
 
 ## From 1.2 to 1.3
