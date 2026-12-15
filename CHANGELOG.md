@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.3.0 (unreleased)
+## [1.3.0](https://github.com/pomelo-chuan/pixel-me-icon/releases/tag/v1.3.0) — 2026-12-15
 
 ### Added
 
