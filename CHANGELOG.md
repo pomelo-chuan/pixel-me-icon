@@ -15,7 +15,9 @@
 
 ### Upgrading from 1.2.0
 
-All existing names remain available. No API changes are required. Refresh any copied Android drawables or custom Iconify subsets and review snapshots of the five updated icons.
+All existing icon names remain available. If your Swift code uses a `switch` over `PixelMeIconGlyph` without a `default` branch, handle the new cases to keep the switch exhaustive.
+
+Refresh any copied Android drawables or custom Iconify subsets and review snapshots of the five updated icons.
 
 ## [1.2.0](https://github.com/pomelo-chuan/pixel-me-icon/releases/tag/v1.2.0) — 2026-12-14
 

@@ -31,7 +31,7 @@ Output is written to `website/dist/` and includes:
 - `/docs` & `/docs/<slug>` — Rendered guides from `../docs/*.md`
 - `/docs/<slug>.md` — Raw Markdown mirrors of every guide
 - `/llms.txt` — Concise llmstxt.org index
-- `/llms-full.txt` — Complete single-file documentation and 356-icon cross-platform lookup table
+- `/llms-full.txt` — Complete documentation and a cross-platform lookup table for all icons in one file
 - `/iconify/pixel.json` & `/iconify/smooth.json` — Compiled Iconify collections
 
 ## Cloudflare Workers Static Assets
