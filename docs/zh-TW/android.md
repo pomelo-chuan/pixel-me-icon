@@ -1,6 +1,6 @@
 # Android 使用 VectorDrawable
 
-本專案在 `dist/android/res/drawable/` 中提供 736 個可著色的 XML Drawable 資源。每個資源皆為 16dp 固有尺寸與 16×16 viewport。原生 `VectorDrawable` 最低支援 Android 5.0（API 21）；實際最低 SDK 版本仍取決於你所使用的 Compose 與 AndroidX 依賴。
+本專案在 `dist/android/res/drawable/` 中提供 可著色的 XML Drawable 資源。每個資源皆為 16dp 固有尺寸與 16×16 viewport。原生 `VectorDrawable` 最低支援 Android 5.0（API 21）；實際最低 SDK 版本仍取決於你所使用的 Compose 與 AndroidX 依賴。
 
 ## 將資源加入應用程式
 

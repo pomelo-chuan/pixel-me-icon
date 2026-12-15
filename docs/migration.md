@@ -2,7 +2,7 @@
 
 ## From 1.2 to 1.3
 
-All 238 existing names still work. Update `@pixel-me/icon` or the Swift package to 1.3.0. On Android, replace the AAR or refresh the XML files you use. Rebuild custom Iconify subsets to include new icons.
+All existing names still work. Update `@pixel-me/icon` or the Swift package to 1.3.0. On Android, replace the AAR or refresh the XML files you use. Rebuild custom Iconify subsets to include new icons.
 
 Review visual snapshots for `eye`, `eye-off`, `key`, `pin-off` and the Pixel version of `heart`. The closed eye now uses three lashes instead of a slash.
 

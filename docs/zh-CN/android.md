@@ -1,6 +1,6 @@
 # 在 Android 中使用 VectorDrawable
 
-`dist/android/res/drawable/` 包含 736 个可着色的 XML 资源。每个图标的固有尺寸为 16dp × 16dp，视口为 16×16。Android 5.0（API 21）起原生支持 `VectorDrawable`。Compose 和 AndroidX 依赖可能要求更高的最低 SDK 版本。
+`dist/android/res/drawable/` 包含 可着色的 XML 资源。每个图标的固有尺寸为 16dp × 16dp，视口为 16×16。Android 5.0（API 21）起原生支持 `VectorDrawable`。Compose 和 AndroidX 依赖可能要求更高的最低 SDK 版本。
 
 ## 将资源添加到应用
 

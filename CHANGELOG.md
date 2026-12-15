@@ -4,8 +4,8 @@
 
 ### Added
 
-- Add 130 icons in both Pixel and Smooth styles, bringing the catalog from 238 to 368 icons across 19 categories. The new Lifestyle category includes `coffee`, `bed` and `pizza`.
-- These additions include 12 editor icons for heading levels, paragraphs, text color, unordered lists, indentation, horizontal rules, keyboard dismissal and sticky note actions. Existing `list`, `indent` and `outdent` names remain available.
+- The new Lifestyle category includes `coffee`, `bed` and `pizza`.
+- Add editor icons for heading levels, paragraphs, text color, unordered lists, indentation, horizontal rules, keyboard dismissal and sticky note actions. Existing `list`, `indent` and `outdent` names remain available.
 - Add paired controls such as `toggle-left` and `toggle-right`, battery indicators, file actions and filled variants of `heart`, `star` and `bookmark`.
 
 ### Changed
@@ -15,7 +15,7 @@
 
 ### Upgrading from 1.2.0
 
-All 238 existing names remain available. No API changes are required. Refresh any copied Android drawables or custom Iconify subsets and review snapshots of the five updated icons.
+All existing names remain available. No API changes are required. Refresh any copied Android drawables or custom Iconify subsets and review snapshots of the five updated icons.
 
 ## [1.2.0](https://github.com/pomelo-chuan/pixel-me-icon/releases/tag/v1.2.0) — 2026-12-14
 

@@ -175,7 +175,7 @@ export interface UiText {
     langLabel: string;
   };
   footer: {
-    summary: (count: number) => string;
+    summary: string;
     docs: string;
     explorer: string;
   };
@@ -189,13 +189,13 @@ export interface UiText {
     copiedBtn: string;
   };
   home: {
-    badge: (icons: number, categories: number) => string;
+    badge: string;
     h1Line1: string;
     h1Line2Prefix: string;
     h1Line2Accent: string;
     h1Line2Suffix: string;
     leadHtml: string;
-    browseIcons: (count: number) => string;
+    browseIcons: string;
     readDocs: string;
     canvasLabel: string;
     quickTitle: string;
@@ -204,14 +204,14 @@ export interface UiText {
     readFullGuide: (label: string) => string;
     stylesTitle: string;
     stylesSubtitle: string;
-    openExplorer: (count: number) => string;
+    openExplorer: string;
     llmBadge: string;
     llmTitlePrefix: string;
     llmTitleSuffix: string;
     llmDescHtml: string;
     llmCards: {
       llmsDesc: string;
-      fullDesc: (guides: number, icons: number) => string;
+      fullDesc: (guides: number) => string;
       mdDesc: string;
       jsonDesc: string;
     };
@@ -219,7 +219,7 @@ export interface UiText {
   docs: {
     overviewTitle: string;
     overviewNav: string;
-    overviewDesc: (icons: number, categories: number) => string;
+    overviewDesc: string;
     sidebarGettingStarted: string;
     sidebarPlatforms: string;
     sidebarReference: string;
@@ -252,7 +252,7 @@ export interface UiText {
       hLlms: string;
       llmsLead: string;
       llmsBullet1: string;
-      llmsBullet2: (icons: number) => string;
+      llmsBullet2: string;
       llmsBullet3Prefix: string;
       llmsBullet3Mid: string;
       llmsBullet3Or: string;
@@ -293,7 +293,7 @@ export const UI_TEXT: Record<Locale, UiText> = {
       langLabel: 'Switch language',
     },
     footer: {
-      summary: (count) => `${count} icons in Pixel & Smooth · MIT License`,
+      summary: 'Pixel & Smooth · MIT License',
       docs: 'Docs',
       explorer: 'Icon Explorer',
     },
@@ -307,14 +307,14 @@ export const UI_TEXT: Record<Locale, UiText> = {
       copiedBtn: 'Copied',
     },
     home: {
-      badge: (icons, categories) => `${icons} icons · ${categories} categories · Pixel & Smooth`,
+      badge: 'Pixel & Smooth',
       h1Line1: 'Monochrome 16×16 icons,',
       h1Line2Prefix: 'built for ',
       h1Line2Accent: 'every screen',
       h1Line2Suffix: '.',
       leadHtml:
         'One consistent icon catalog compiled into <strong>Iconify</strong>, <strong>Tailwind CSS</strong>, <strong>SwiftUI / UIKit</strong> and <strong>Android VectorDrawable</strong> — with integer-grid <em>Pixel</em> drawings and rounded <em>Smooth</em> companions.',
-      browseIcons: (count) => `Browse ${count} Icons`,
+      browseIcons: 'Browse Icons',
       readDocs: 'Read Documentation',
       canvasLabel: '16×16 canvas · 14×14 safe area',
       quickTitle: 'One name across every platform',
@@ -325,17 +325,17 @@ export const UI_TEXT: Record<Locale, UiText> = {
       stylesTitle: 'Two styles, one shared geometry',
       stylesSubtitle:
         'Click any icon below to copy its name, or open the interactive explorer for multi-platform snippets.',
-      openExplorer: (count) => `Open Icon Explorer (${count})`,
+      openExplorer: 'Open Icon Explorer',
       llmBadge: 'AI & Agent Ready',
       llmTitlePrefix: 'Built-in ',
-      llmTitleSuffix: ' for coding assistants',
+      llmTitleSuffix: ' for Agent',
       llmDescHtml:
         'Generated automatically from <code>src/icons/*.json</code> and the repository Markdown docs at build time. Give your coding agent <code>/llms-full.txt</code> so it uses exact, verified icon names across every platform.',
       llmCards: {
         llmsDesc:
-          'Compact llmstxt.org index with naming conventions, style rules, and all 368 icons grouped by category.',
-        fullDesc: (guides, icons) =>
-          `Single-file context bundling all ${guides} guides plus a complete ${icons}-icon cross-platform lookup table.`,
+          'Compact llmstxt.org index with naming conventions, style rules, and all icons grouped by category.',
+        fullDesc: (guides) =>
+          `All ${guides} guides and a cross-platform icon lookup table in one file.`,
         mdDesc:
           'Clean raw Markdown mirrors of every guide with zero HTML boilerplate for low-token retrieval.',
         jsonDesc:
@@ -345,8 +345,7 @@ export const UI_TEXT: Record<Locale, UiText> = {
     docs: {
       overviewTitle: 'Documentation Overview',
       overviewNav: 'Overview',
-      overviewDesc: (icons, categories) =>
-        `${icons} monochrome 16×16 icons across ${categories} categories in Pixel and Smooth styles.`,
+      overviewDesc: 'Monochrome 16×16 icons in Pixel and Smooth styles.',
       sidebarGettingStarted: 'Getting Started',
       sidebarPlatforms: 'Platform Guides',
       sidebarReference: 'Reference',
@@ -387,8 +386,7 @@ export const UI_TEXT: Record<Locale, UiText> = {
         llmsLead:
           'This documentation site publishes plain-text endpoints built directly from the repository sources so AI coding tools never guess icon names:',
         llmsBullet1: 'Concise llmstxt.org index, naming rules, and full grouped icon list.',
-        llmsBullet2: (icons) =>
-          `Complete guides plus a full ${icons}-icon cross-platform table in a single file.`,
+        llmsBullet2: 'All guides and a cross-platform icon lookup table in one file.',
         llmsBullet3Prefix: 'Raw Markdown for any guide (for example ',
         llmsBullet3Mid: '',
         llmsBullet3Or: ' or ',
@@ -429,7 +427,7 @@ export const UI_TEXT: Record<Locale, UiText> = {
       langLabel: '切换语言',
     },
     footer: {
-      summary: (count) => `共 ${count} 个 Pixel 与 Smooth 双风格图标 · MIT 授权`,
+      summary: 'Pixel 与 Smooth 双风格 · MIT 授权',
       docs: '文档',
       explorer: '图标浏览器',
     },
@@ -443,14 +441,14 @@ export const UI_TEXT: Record<Locale, UiText> = {
       copiedBtn: '已复制',
     },
     home: {
-      badge: (icons, categories) => `${icons} 个图标 · ${categories} 种分类 · Pixel & Smooth`,
+      badge: 'Pixel & Smooth',
       h1Line1: '16×16 单色像素图标，',
       h1Line2Prefix: '为',
       h1Line2Accent: '每一块屏幕',
       h1Line2Suffix: '而生。',
       leadHtml:
         '同一套图标源码可编译为 <strong>Iconify</strong>、<strong>Tailwind CSS</strong>、<strong>SwiftUI / UIKit</strong> 与 <strong>Android VectorDrawable</strong> 资源。每个图标都有基于整数网格的 <em>Pixel</em> 和采用圆角线条的 <em>Smooth</em> 两种风格。',
-      browseIcons: (count) => `浏览全部 ${count} 个图标`,
+      browseIcons: '浏览图标',
       readDocs: '阅读文档',
       canvasLabel: '16×16 画布 · 14×14 安全区域',
       quickTitle: '跨平台共用同一个名称',
@@ -459,16 +457,16 @@ export const UI_TEXT: Record<Locale, UiText> = {
       readFullGuide: (label) => `阅读完整 ${label} 指南`,
       stylesTitle: '两种风格，同一套几何规范',
       stylesSubtitle: '点击下方任意图标即可复制名称，或前往图标浏览器复制各平台代码。',
-      openExplorer: (count) => `打开图标浏览器 (${count})`,
+      openExplorer: '打开图标浏览器',
       llmBadge: 'AI 开发工具',
       llmTitlePrefix: '内置 ',
-      llmTitleSuffix: ' 供编程助手读取',
+      llmTitleSuffix: ' 供智能体读取',
       llmDescHtml:
         '构建时根据 <code>src/icons/*.json</code> 与项目 Markdown 文档自动生成。将 <code>/zh-CN/llms-full.txt</code> 提供给编程助手，方便它查找各平台的图标名称和用法。',
       llmCards: {
         llmsDesc: '包含命名规则、风格说明和按分类整理的图标清单。',
-        fullDesc: (guides, icons) =>
-          `一个纯文本文件，包含全部 ${guides} 篇指南与 ${icons} 个图标的跨平台对照表。`,
+        fullDesc: (guides) =>
+          `一个纯文本文件，包含全部 ${guides} 篇指南与图标的跨平台对照表。`,
         mdDesc: '直接读取每篇指南的 Markdown 原文。',
         jsonDesc: '可直接导入 Web 项目的 Iconify JSON 图标集。',
       },
@@ -476,8 +474,7 @@ export const UI_TEXT: Record<Locale, UiText> = {
     docs: {
       overviewTitle: '文档总览',
       overviewNav: '总览',
-      overviewDesc: (icons, categories) =>
-        `${icons} 个 16×16 单色图标、${categories} 种分类，提供 Pixel 与 Smooth 双风格。`,
+      overviewDesc: '16×16 单色图标，提供 Pixel 和 Smooth 两种风格。',
       sidebarGettingStarted: '快速开始',
       sidebarPlatforms: '平台集成指南',
       sidebarReference: '参考资料',
@@ -518,7 +515,7 @@ export const UI_TEXT: Record<Locale, UiText> = {
         llmsLead:
           '编程助手可以通过以下链接获取图标名称、代码示例和平台接入指南。',
         llmsBullet1: '符合 llmstxt.org 规范的精简索引、命名规则与完整分类图标清单。',
-        llmsBullet2: (icons) => `包含全部简体中文指南和 ${icons} 个图标的跨平台对照表。`,
+        llmsBullet2: '包含全部简体中文指南和图标的跨平台对照表。',
         llmsBullet3Prefix: '各篇指南的 Markdown 原文（例如 ',
         llmsBullet3Mid: '',
         llmsBullet3Or: ' 或 ',
@@ -559,7 +556,7 @@ export const UI_TEXT: Record<Locale, UiText> = {
       langLabel: '切換語言',
     },
     footer: {
-      summary: (count) => `共 ${count} 個 Pixel 與 Smooth 雙風格圖示 · MIT 授權`,
+      summary: 'Pixel 與 Smooth 雙風格 · MIT 授權',
       docs: '文件',
       explorer: '圖示瀏覽器',
     },
@@ -573,14 +570,14 @@ export const UI_TEXT: Record<Locale, UiText> = {
       copiedBtn: '已複製',
     },
     home: {
-      badge: (icons, categories) => `${icons} 個圖示 · ${categories} 種分類 · Pixel & Smooth`,
+      badge: 'Pixel & Smooth',
       h1Line1: '16×16 單色像素圖示，',
       h1Line2Prefix: '為',
       h1Line2Accent: '每一塊螢幕',
       h1Line2Suffix: '而生。',
       leadHtml:
         '同一套一致的圖示原始碼，直接編譯為 <strong>Iconify</strong>、<strong>Tailwind CSS</strong>、<strong>SwiftUI / UIKit</strong> 與 <strong>Android VectorDrawable</strong>——同時提供整數格線的 <em>Pixel</em> 與圓角線條的 <em>Smooth</em> 兩種風格。',
-      browseIcons: (count) => `瀏覽全部 ${count} 個圖示`,
+      browseIcons: '瀏覽圖示',
       readDocs: '閱讀文件',
       canvasLabel: '16×16 畫布 · 14×14 安全區域',
       quickTitle: '跨平台共用同一個名稱',
@@ -589,16 +586,16 @@ export const UI_TEXT: Record<Locale, UiText> = {
       readFullGuide: (label) => `閱讀完整 ${label} 指南`,
       stylesTitle: '兩種風格，同一套幾何規範',
       stylesSubtitle: '點擊下方任意圖示即可複製名稱，或前往互動式圖示瀏覽器複製各平台程式碼。',
-      openExplorer: (count) => `開啟圖示瀏覽器 (${count})`,
+      openExplorer: '開啟圖示瀏覽器',
       llmBadge: '為 AI 與 Agent 最佳化',
       llmTitlePrefix: '內建 ',
-      llmTitleSuffix: ' 供程式開發助手讀取',
+      llmTitleSuffix: ' 供智能體讀取',
       llmDescHtml:
         '在建置期直接從 <code>src/icons/*.json</code> 與專案 Markdown 文件自動生成。將 <code>/zh-TW/llms-full.txt</code> 提供給 AI 代理，即可確保跨平台產出準確且真實存在的圖示名稱。',
       llmCards: {
-        llmsDesc: '精簡的 llmstxt.org 索引，包含命名規則、雙風格原則與依分類整理的 368 個圖示清單。',
-        fullDesc: (guides, icons) =>
-          `單一純文字檔整合全部 ${guides} 篇指南與 ${icons} 個圖示的跨平台對照表。`,
+        llmsDesc: '精簡的 llmstxt.org 索引，包含命名規則、雙風格原則與依分類整理的圖示清單。',
+        fullDesc: (guides) =>
+          `單一純文字檔整合全部 ${guides} 篇指南與圖示的跨平台對照表。`,
         mdDesc: '每篇指南的純淨原始 Markdown 端點，不含 HTML 雜訊，節省 Token 消耗。',
         jsonDesc: '已編譯的 IconifyJSON 圖示集，方便直接檢視或用於靜態瀏覽器展示。',
       },
@@ -606,8 +603,7 @@ export const UI_TEXT: Record<Locale, UiText> = {
     docs: {
       overviewTitle: '文件總覽',
       overviewNav: '總覽',
-      overviewDesc: (icons, categories) =>
-        `${icons} 個 16×16 單色圖示、${categories} 種分類，提供 Pixel 與 Smooth 雙風格。`,
+      overviewDesc: '16×16 單色圖示，提供 Pixel 和 Smooth 兩種風格。',
       sidebarGettingStarted: '快速開始',
       sidebarPlatforms: '平台整合指南',
       sidebarReference: '參考資料',
@@ -648,7 +644,7 @@ export const UI_TEXT: Record<Locale, UiText> = {
         llmsLead:
           '本文件站直接由專案原始碼建置純文字端點，讓 AI 寫程式時不會臆測不存在的圖示名稱：',
         llmsBullet1: '符合 llmstxt.org 規範的精簡索引、命名規則與完整分類圖示清單。',
-        llmsBullet2: (icons) => `單一檔案彙整全部繁體中文指南與完整 ${icons} 個圖示的跨平台對照表。`,
+        llmsBullet2: '單一檔案彙整全部繁體中文指南與圖示的跨平台對照表。',
         llmsBullet3Prefix: '各篇指南的純淨原始 Markdown（例如 ',
         llmsBullet3Mid: '',
         llmsBullet3Or: ' 或 ',
@@ -689,7 +685,7 @@ export const UI_TEXT: Record<Locale, UiText> = {
       langLabel: '言語を切り替え',
     },
     footer: {
-      summary: (count) => `Pixel / Smooth 両スタイル対応・全 ${count} アイコン · MIT ライセンス`,
+      summary: 'Pixel / Smooth · MIT ライセンス',
       docs: 'ドキュメント',
       explorer: 'アイコン一覧',
     },
@@ -703,14 +699,14 @@ export const UI_TEXT: Record<Locale, UiText> = {
       copiedBtn: '完了',
     },
     home: {
-      badge: (icons, categories) => `${icons} アイコン · ${categories} カテゴリ · Pixel & Smooth`,
+      badge: 'Pixel & Smooth',
       h1Line1: '16×16 モノクロアイコンを、',
       h1Line2Prefix: '',
       h1Line2Accent: 'あらゆる画面',
       h1Line2Suffix: 'へ。',
       leadHtml:
         '単一のソースから <strong>Iconify</strong>・<strong>Tailwind CSS</strong>・<strong>SwiftUI / UIKit</strong>・<strong>Android VectorDrawable</strong> 向けにビルド。整数グリッドの <em>Pixel</em> と丸みある <em>Smooth</em> の 2 スタイルを同梱しています。',
-      browseIcons: (count) => `全 ${count} アイコンを見る`,
+      browseIcons: 'アイコンを見る',
       readDocs: 'ドキュメントを読む',
       canvasLabel: '16×16 キャンバス · 14×14 セーフエリア',
       quickTitle: 'すべてのプラットフォームで共通の名前',
@@ -720,16 +716,16 @@ export const UI_TEXT: Record<Locale, UiText> = {
       stylesTitle: '2 つのスタイル、共通のジオメトリ',
       stylesSubtitle:
         'アイコンをクリックすると名前をコピーできます。全プラットフォーム向けスニペットはアイコン一覧から確認できます。',
-      openExplorer: (count) => `アイコン一覧を開く (${count})`,
+      openExplorer: 'アイコン一覧を開く',
       llmBadge: 'AI・エージェント対応',
       llmTitlePrefix: 'コーディング支援向け ',
       llmTitleSuffix: ' を標準生成',
       llmDescHtml:
         'ビルド時に <code>src/icons/*.json</code> と Markdown ドキュメントから自動生成されます。コーディングエージェントに <code>/ja/llms-full.txt</code> を渡せば、存在しないアイコン名を推測せず正確にコードを生成できます。',
       llmCards: {
-        llmsDesc: '命名規則・スタイル方針・カテゴリ別 368 アイコン一覧を備えた llmstxt.org インデックス。',
-        fullDesc: (guides, icons) =>
-          `全 ${guides} 本のガイドと ${icons} アイコンのクロスプラットフォーム対応表を 1 ファイルに統合。`,
+        llmsDesc: '命名規則・スタイル方針・カテゴリ別アイコン一覧を備えた llmstxt.org インデックス。',
+        fullDesc: (guides) =>
+          `全 ${guides} 本のガイドとアイコンのクロスプラットフォーム対応表を 1 ファイルに統合。`,
         mdDesc: 'HTML タグを含まない純粋な Markdown 原文エンドポイント。少ないトークンで取得できます。',
         jsonDesc: 'ビルド済みの IconifyJSON コレクション。検証や静的デモからそのまま参照できます。',
       },
@@ -737,8 +733,7 @@ export const UI_TEXT: Record<Locale, UiText> = {
     docs: {
       overviewTitle: 'ドキュメント概要',
       overviewNav: '概要',
-      overviewDesc: (icons, categories) =>
-        `Pixel / Smooth の 2 スタイルに対応した ${icons} 個の 16×16 モノクロアイコン（${categories} カテゴリ）。`,
+      overviewDesc: 'Pixel / Smooth の 2 スタイルに対応した 16×16 モノクロアイコン。',
       sidebarGettingStarted: 'はじめに',
       sidebarPlatforms: 'プラットフォームガイド',
       sidebarReference: 'リファレンス',
@@ -779,8 +774,7 @@ export const UI_TEXT: Record<Locale, UiText> = {
         llmsLead:
           'AI コーディングツールが正確なアイコン名と使い方だけを参照できるよう、リポジトリのソースから直接プレーンテキストを配信しています：',
         llmsBullet1: 'llmstxt.org 準拠のインデックス、命名規則、カテゴリ別全アイコン一覧。',
-        llmsBullet2: (icons) =>
-          `日本語版ガイド全文と全 ${icons} アイコンのクロスプラットフォーム対照表を 1 ファイルに収録。`,
+        llmsBullet2: '日本語版ガイド全文とアイコンのクロスプラットフォーム対応表を 1 ファイルに収録。',
         llmsBullet3Prefix: '各ガイドの純粋な Markdown 原文（例: ',
         llmsBullet3Mid: '',
         llmsBullet3Or: '、',

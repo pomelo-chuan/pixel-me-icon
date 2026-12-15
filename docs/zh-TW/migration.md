@@ -2,7 +2,7 @@
 
 ## 從 1.2 升級至 1.3
 
-原有 238 個圖示名稱全數保留。將 `@pixel-me/icon` 或 Swift 套件更新至 1.3.0。Android 專案請替換 AAR 或更新使用的 XML 檔案。若使用自訂 Iconify 子集，請重新產生子集以加入新圖示。
+原有圖示名稱全數保留。將 `@pixel-me/icon` 或 Swift 套件更新至 1.3.0。Android 專案請替換 AAR 或更新使用的 XML 檔案。若使用自訂 Iconify 子集，請重新產生子集以加入新圖示。
 
 請檢查 `eye`、`eye-off`、`key`、`pin-off` 和像素版 `heart` 的視覺快照。閉眼圖示已移除斜線，改用三根睫毛。
 

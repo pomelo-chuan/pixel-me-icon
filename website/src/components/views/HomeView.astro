@@ -123,7 +123,7 @@ const llmEndpoints = [
   {
     href: localePath(locale, 'llms-full.txt'),
     title: `${llmPrefix}/llms-full.txt`,
-    desc: ui.home.llmCards.fullDesc(docsList.length, PROJECT_META.iconCount),
+    desc: ui.home.llmCards.fullDesc(docsList.length),
   },
   {
     href: localePath(locale, 'docs/iconify.md'),
@@ -144,7 +144,7 @@ const llmEndpoints = [
       <div class="hero-copy">
         <div class="hero-badge">
           <Icon name="sparkle" size={14} />
-          <span>{ui.home.badge(PROJECT_META.iconCount, PROJECT_META.categoryCount)}</span>
+          <span>{ui.home.badge}</span>
         </div>
         <h1>
           {ui.home.h1Line1}<br />
@@ -154,7 +154,7 @@ const llmEndpoints = [
         <div class="hero-cta">
           <a class="btn btn-primary" href={localePath(locale, 'icons')}>
             <Icon name="app-grid" size={16} />
-            <span>{ui.home.browseIcons(PROJECT_META.iconCount)}</span>
+            <span>{ui.home.browseIcons}</span>
           </a>
           <a class="btn" href={localePath(locale, 'docs')}>
             <Icon name="file" size={16} />
@@ -261,7 +261,7 @@ const llmEndpoints = [
           <p>{ui.home.stylesSubtitle}</p>
         </div>
         <a class="section-link" href={localePath(locale, 'icons')}>
-          {ui.home.openExplorer(PROJECT_META.iconCount)} <Icon name="arrow-right" size={14} />
+          {ui.home.openExplorer} <Icon name="arrow-right" size={14} />
         </a>
       </div>
 

@@ -32,7 +32,7 @@ export function buildLlmsTxt(
     .map((d) => `- [${d.title}](${locUrl(`docs/${d.slug}.md`)}): ${d.description}`);
 
   const groupedIconLines = CATEGORIES.map(
-    (c) => `- **${c.id}** (${c.count}): ${c.names.map((n) => `\`${n}\``).join(', ')}`,
+    (c) => `- **${c.id}**: ${c.names.map((n) => `\`${n}\``).join(', ')}`,
   );
 
   const otherLocales = LOCALES.filter((l) => l !== locale).map(
@@ -42,7 +42,7 @@ export function buildLlmsTxt(
   if (locale === 'zh-CN') {
     return `# ${PROJECT_META.displayName}（简体中文）
 
-> ${PROJECT_META.iconCount} 个 16×16 单色图标、${PROJECT_META.categoryCount} 种分类，提供 Pixel 与 Smooth 双风格，支持 Web（Iconify 与 Tailwind CSS）、iOS（SwiftUI 与 UIKit）及 Android（VectorDrawable）。版本 ${PROJECT_META.version}。
+> 16×16 单色图标，提供 Pixel 与 Smooth 双风格，支持 Web（Iconify 与 Tailwind CSS）、iOS（SwiftUI 与 UIKit）及 Android（VectorDrawable）。版本 ${PROJECT_META.version}。
 
 ## 代码生成关键规则
 
@@ -64,7 +64,7 @@ export function buildLlmsTxt(
 
 ## 完整文档
 
-- [完整简体中文文档与 ${PROJECT_META.iconCount} 个图标跨平台对照表](${locUrl('llms-full.txt')})：一个纯文本文件，包含全部平台指南与所有合法图标标识符。
+- [完整简体中文文档与图标跨平台对照表](${locUrl('llms-full.txt')})：一个纯文本文件，包含全部平台指南与所有合法图标标识符。
 
 ## 平台集成指南
 
@@ -75,14 +75,14 @@ ${integrationLines.join('\n')}
 ${referenceLines.join('\n')}
 - [图标浏览器](${locUrl('icons')})：支持 Pixel / Smooth 对比、尺寸预览与各平台代码一键复制。
 
-## 按分类整理的图标清单（共 ${PROJECT_META.iconCount} 个图标、${PROJECT_META.categoryCount} 种分类）
+## 按分类整理的图标清单
 
 ${groupedIconLines.join('\n')}
 
 ## 机器可读图标集
 
-- [Iconify Pixel JSON](${rootUrl('iconify/pixel.json')})：完整 IconifyJSON 图标集（\`pixel-me-icon\`，${PROJECT_META.iconCount} 个 Pixel 图标）。
-- [Iconify Smooth JSON](${rootUrl('iconify/smooth.json')})：完整 IconifyJSON 图标集（\`pixel-me-icon-smooth\`，${PROJECT_META.iconCount} 个 Smooth 图标）。
+- [Iconify Pixel JSON](${rootUrl('iconify/pixel.json')})：完整 IconifyJSON 图标集（\`pixel-me-icon\`）。
+- [Iconify Smooth JSON](${rootUrl('iconify/smooth.json')})：完整 IconifyJSON 图标集（\`pixel-me-icon-smooth\`）。
 
 ## 其他语言版本
 
@@ -97,7 +97,7 @@ ${otherLocales.join('\n')}
   if (locale === 'zh-TW') {
     return `# ${PROJECT_META.displayName}（繁體中文）
 
-> ${PROJECT_META.iconCount} 個 16×16 單色圖示、${PROJECT_META.categoryCount} 種分類，提供 Pixel 與 Smooth 雙風格，支援 Web（Iconify 與 Tailwind CSS）、iOS（SwiftUI 與 UIKit）及 Android（VectorDrawable）。版本 ${PROJECT_META.version}。
+> 16×16 單色圖示，提供 Pixel 與 Smooth 雙風格，支援 Web（Iconify 與 Tailwind CSS）、iOS（SwiftUI 與 UIKit）及 Android（VectorDrawable）。版本 ${PROJECT_META.version}。
 
 ## 程式碼生成關鍵規則
 
@@ -119,7 +119,7 @@ ${otherLocales.join('\n')}
 
 ## 單檔完整上下文
 
-- [完整繁體中文文件與 ${PROJECT_META.iconCount} 個圖示跨平台對照表](${locUrl('llms-full.txt')})：單一純文字檔整合全部平台指南與所有合法圖示識別符。
+- [完整繁體中文文件與圖示跨平台對照表](${locUrl('llms-full.txt')})：單一純文字檔整合全部平台指南與所有合法圖示識別符。
 
 ## 平台整合指南
 
@@ -130,14 +130,14 @@ ${integrationLines.join('\n')}
 ${referenceLines.join('\n')}
 - [互動式圖示瀏覽器](${locUrl('icons')})：支援 Pixel / Smooth 對比、尺寸預覽與各平台程式碼一鍵複製。
 
-## 依分類整理的圖示清單（共 ${PROJECT_META.iconCount} 個圖示、${PROJECT_META.categoryCount} 種分類）
+## 依分類整理的圖示清單
 
 ${groupedIconLines.join('\n')}
 
 ## 機器可讀圖示集
 
-- [Iconify Pixel JSON](${rootUrl('iconify/pixel.json')})：完整 IconifyJSON 圖示集（\`pixel-me-icon\`，${PROJECT_META.iconCount} 個 Pixel 圖示）。
-- [Iconify Smooth JSON](${rootUrl('iconify/smooth.json')})：完整 IconifyJSON 圖示集（\`pixel-me-icon-smooth\`，${PROJECT_META.iconCount} 個 Smooth 圖示）。
+- [Iconify Pixel JSON](${rootUrl('iconify/pixel.json')})：完整 IconifyJSON 圖示集（\`pixel-me-icon\`）。
+- [Iconify Smooth JSON](${rootUrl('iconify/smooth.json')})：完整 IconifyJSON 圖示集（\`pixel-me-icon-smooth\`）。
 
 ## 其他語言版本
 
@@ -152,7 +152,7 @@ ${otherLocales.join('\n')}
   if (locale === 'ja') {
     return `# ${PROJECT_META.displayName}（日本語）
 
-> ${PROJECT_META.iconCount} 個の 16×16 モノクロアイコン（${PROJECT_META.categoryCount} カテゴリ）。Pixel / Smooth の 2 スタイルで Web（Iconify・Tailwind CSS）・iOS（SwiftUI・UIKit）・Android（VectorDrawable）に対応します。バージョン ${PROJECT_META.version}。
+> 16×16 モノクロアイコン。Pixel / Smooth の 2 スタイルで Web（Iconify・Tailwind CSS）・iOS（SwiftUI・UIKit）・Android（VectorDrawable）に対応します。バージョン ${PROJECT_META.version}。
 
 ## コード生成時の重要ルール
 
@@ -174,7 +174,7 @@ ${otherLocales.join('\n')}
 
 ## 1 ファイル完全コンテキスト
 
-- [日本語ドキュメント全文と全 ${PROJECT_META.iconCount} アイコン対応表](${locUrl('llms-full.txt')})：すべてのプラットフォームガイドとクロスプラットフォーム識別子一覧を 1 ファイルに統合。
+- [日本語ドキュメント全文とアイコン対応表](${locUrl('llms-full.txt')})：すべてのプラットフォームガイドとクロスプラットフォーム識別子一覧を 1 ファイルに統合。
 
 ## プラットフォームガイド
 
@@ -185,14 +185,14 @@ ${integrationLines.join('\n')}
 ${referenceLines.join('\n')}
 - [インタラクティブ・アイコン一覧](${locUrl('icons')})：Pixel / Smooth 比較、サイズ確認、各プラットフォーム向けコードコピーに対応。
 
-## カテゴリ別アイコン一覧（全 ${PROJECT_META.iconCount} アイコン・${PROJECT_META.categoryCount} カテゴリ）
+## カテゴリ別アイコン一覧
 
 ${groupedIconLines.join('\n')}
 
 ## 機械可読アイコンコレクション
 
-- [Iconify Pixel JSON](${rootUrl('iconify/pixel.json')})：\`pixel-me-icon\` フルコレクション（${PROJECT_META.iconCount} アイコン）。
-- [Iconify Smooth JSON](${rootUrl('iconify/smooth.json')})：\`pixel-me-icon-smooth\` フルコレクション（${PROJECT_META.iconCount} アイコン）。
+- [Iconify Pixel JSON](${rootUrl('iconify/pixel.json')})：\`pixel-me-icon\` フルコレクション。
+- [Iconify Smooth JSON](${rootUrl('iconify/smooth.json')})：\`pixel-me-icon-smooth\` フルコレクション。
 
 ## その他の言語
 
@@ -206,7 +206,7 @@ ${otherLocales.join('\n')}
 
   return `# ${PROJECT_META.displayName}
 
-> ${PROJECT_META.iconCount} monochrome 16×16 icons across ${PROJECT_META.categoryCount} categories in two styles (Pixel and Smooth) for Web (Iconify and Tailwind CSS), iOS (SwiftUI and UIKit), and Android (VectorDrawable). Version ${PROJECT_META.version}.
+> Monochrome 16×16 icons in two styles (Pixel and Smooth) for Web (Iconify and Tailwind CSS), iOS (SwiftUI and UIKit), and Android (VectorDrawable). Version ${PROJECT_META.version}.
 
 ## Key Facts for Code Generation
 
@@ -228,7 +228,7 @@ ${otherLocales.join('\n')}
 
 ## Full Single-File Context
 
-- [Complete documentation and full ${PROJECT_META.iconCount}-icon lookup table](${locUrl('llms-full.txt')}): Single plain-text file containing every platform guide plus all ${PROJECT_META.iconCount} icon identifiers across Web, iOS and Android.
+- [Complete documentation and full icon lookup table](${locUrl('llms-full.txt')}): Single plain-text file containing every platform guide plus all icon identifiers across Web, iOS and Android.
 
 ## Platform Integrations
 
@@ -239,14 +239,14 @@ ${integrationLines.join('\n')}
 ${referenceLines.join('\n')}
 - [Interactive Icon Explorer](${locUrl('icons')}): Visual browser with Pixel vs Smooth comparison, size preview, and multi-platform copy snippets.
 
-## Icon Catalog by Group (${PROJECT_META.iconCount} icons, ${PROJECT_META.categoryCount} groups)
+## Icon Catalog by Group
 
 ${groupedIconLines.join('\n')}
 
 ## Machine-Readable Icon Collections
 
-- [Iconify Pixel JSON](${rootUrl('iconify/pixel.json')}): Full IconifyJSON collection (\`pixel-me-icon\`) with ${PROJECT_META.iconCount} Pixel icons.
-- [Iconify Smooth JSON](${rootUrl('iconify/smooth.json')}): Full IconifyJSON collection (\`pixel-me-icon-smooth\`) with ${PROJECT_META.iconCount} Smooth icons.
+- [Iconify Pixel JSON](${rootUrl('iconify/pixel.json')}): Full IconifyJSON collection (\`pixel-me-icon\`).
+- [Iconify Smooth JSON](${rootUrl('iconify/smooth.json')}): Full IconifyJSON collection (\`pixel-me-icon-smooth\`).
 
 ## Other Languages
 
@@ -271,7 +271,6 @@ export function buildLlmsFullTxt(
     '',
     `> Source: ${PROJECT_META.repoUrl}`,
     `> Index: ${locUrl('llms.txt')}`,
-    `> Total icons: ${PROJECT_META.iconCount} across ${PROJECT_META.categoryCount} groups (derived directly from \`src/icons/*.json\`), available in Pixel and Smooth styles.`,
     '',
     '## Quick Naming Matrix',
     '',
@@ -293,7 +292,7 @@ export function buildLlmsFullTxt(
     '',
     '---',
     '',
-    `# Complete Machine-Readable Icon Index (${ICONS.length} icons)`,
+    `# Complete Machine-Readable Icon Index`,
     '',
     'Generated directly from `src/icons/*.json`. Every row below is guaranteed to exist in both Pixel and Smooth styles.',
     '',
