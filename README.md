@@ -7,10 +7,11 @@ Pixel Me Icon provides monochrome 16×16 icons in Pixel and Smooth styles. Use t
 Docs · [English](https://icon.pixel-me.cc/docs/) · [简体中文](https://icon.pixel-me.cc/zh-CN/docs/) · [繁體中文](https://icon.pixel-me.cc/zh-TW/docs/) · [日本語](https://icon.pixel-me.cc/ja/docs/)
 
 <p align="center">
-  <a href="https://icon.pixel-me.cc/icons/"><img src="docs/cards/02-styles.png" width="24%" alt="Pixel and Smooth versions of the same four icons"></a>
-  <a href="https://icon.pixel-me.cc/docs/"><img src="docs/cards/03-platforms.png" width="24%" alt="One icon library for Web, iOS and Android"></a>
-  <a href="https://icon.pixel-me.cc/icons/"><img src="docs/cards/04-grid.png" width="24%" alt="A rocket icon enlarged to show its 16×16 pixel grid"></a>
-  <a href="https://icon.pixel-me.cc/icons/"><img src="docs/cards/05-player.png" width="24%" alt="Pixel icons used as music player controls"></a>
+  <a href="https://icon.pixel-me.cc/icons/"><img src="docs/cards/01-icons.png" width="19%" alt="Pixel and Smooth icons side by side on a dark grid"></a>
+  <a href="https://icon.pixel-me.cc/icons/"><img src="docs/cards/02-styles.png" width="19%" alt="Pixel and Smooth versions of the same four icons"></a>
+  <a href="https://icon.pixel-me.cc/docs/"><img src="docs/cards/03-platforms.png" width="19%" alt="One icon library for Web, iOS and Android"></a>
+  <a href="https://icon.pixel-me.cc/icons/"><img src="docs/cards/04-grid.png" width="19%" alt="A rocket icon enlarged to show its 16×16 pixel grid"></a>
+  <a href="https://icon.pixel-me.cc/icons/"><img src="docs/cards/05-player.png" width="19%" alt="Pixel icons used as music player controls"></a>
 </p>
 
 ## What's new in 1.3.0

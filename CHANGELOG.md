@@ -6,7 +6,7 @@
 
 - The new Lifestyle category includes `coffee`, `bed` and `pizza`.
 - Add editor icons for heading levels, paragraphs, text color, unordered lists, indentation, horizontal rules, keyboard dismissal and sticky note actions. Existing `list`, `indent` and `outdent` names remain available.
-- Add paired controls such as `toggle-left` and `toggle-right`, battery indicators, file actions and filled variants of `heart`, `star` and `bookmark`.
+- Add paired controls such as `toggle-left` and `toggle-right`, battery indicators, file actions, social brand marks (`x`, `twitter`), and filled variants of `heart`, `star` and `bookmark`.
 
 ### Changed
 
