@@ -41,6 +41,12 @@ Run checks from the repository root after code or icon changes. Follow the desig
 - For changes under `src/swift/`, especially UIKit, also run `xcodebuild -scheme PixelMeIcon -destination 'generic/platform=iOS Simulator' build` to verify compilation for the iOS 15+ simulator target.
 - `npm run preview` runs `tools/preview/serve.mjs` at `http://127.0.0.1:4390/`. After changing preview scripts, check rendering and the browser console.
 
+## Releases
+
+Follow the [release guide](.github/RELEASING.md) when writing release notes, choosing a version, publishing a tag or verifying a release.
+
+Use the [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) format for [CHANGELOG.md](CHANGELOG.md). For release assets, see [GitHub Releases](https://github.com/pomelo-chuan/pixel-me-icon/releases).
+
 ## Downstream projects
 
 Do not modify downstream repositories without explicit confirmation.

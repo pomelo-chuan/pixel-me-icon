@@ -6,6 +6,16 @@ The public npm package `@pixel-me/icon`, Swift package tag and Android library s
 
 Review the history for secrets and private data. Confirm the copyright notice and distribution rights for the code, icon artwork, logos and design files. Make the repository public, enable Issues and private vulnerability reporting, and restrict creation and modification of `v*` tags to maintainers.
 
+## Write release notes
+
+Record user-visible changes under `## [Unreleased]` in [CHANGELOG.md](../CHANGELOG.md). Follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and use only the sections that apply, in order: `Added`, `Changed`, `Deprecated`, `Removed`, `Fixed` and `Security`.
+
+For icon changes, list new names by use case and count each name once across both styles. Call out redraws, renames and removals. When users need to act, add an `Upgrading from X.Y.Z` section with steps for affected platforms, including exhaustive Swift switches, copied Android resources and custom Iconify subsets.
+
+Choose the next version using [Semantic Versioning](https://semver.org/). Use a patch for compatible fixes, a minor release for compatible additions and a major release for breaking changes. Check source compatibility on all supported platforms.
+
+At release time, move the pending entries under `## [X.Y.Z] - YYYY-MM-DD` and leave an empty `Unreleased` heading above them. Link the new version to the comparison between the previous and new tags. Update the `Unreleased` link to compare the new tag with `HEAD`.
+
 ## Prepare the commit
 
 For subsequent releases, run `npm version patch --no-git-tag-version` or choose `minor` or `major` as appropriate. Update `CHANGELOG.md` with the release date and migration notes. Run `npm ci`, `npm run verify` and `npm run test:web`. Commit the manifests, changelog and regenerated outputs together. Wait for all checks on the release commit to pass.
