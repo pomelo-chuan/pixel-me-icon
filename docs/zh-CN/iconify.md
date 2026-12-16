@@ -13,6 +13,17 @@
 npm install @pixel-me/icon iconify-icon@^3
 ```
 
+## 独立 SVG 文件
+
+从 1.3.2 起，每个图标都提供 16×16 的 SVG 文件。可通过支持 SVG 的打包工具导入，也可从安装目录直接复制。
+
+| 风格 | 导入路径 | npm 包内路径 |
+| --- | --- | --- |
+| Pixel | `@pixel-me/icon/svg/pixel/home.svg` | `dist/svg/pixel/home.svg` |
+| Smooth | `@pixel-me/icon/svg/smooth/home.svg` | `dist/svg/smooth/home.svg` |
+
+将 `home` 换成任意图标名。内联 SVG 通过 `currentColor` 继承文字颜色。用 `<img>` 加载的 SVG 不会继承页面的文字颜色。
+
 ## 注册图标集
 
 如果打包工具支持导入 JSON，在浏览器入口文件中按需导入图标集，并在渲染界面前注册一次。每套图标集都包含对应风格的全部图标。只用一种风格时，保留对应的导入和注册语句即可。

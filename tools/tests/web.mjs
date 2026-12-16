@@ -17,6 +17,10 @@ try {
     'README.md',
     'dist/iconify/pixel.json',
     'dist/iconify/smooth.json',
+    ...['pixel', 'smooth'].flatMap(style => {
+      const set = JSON.parse(readFileSync(`dist/iconify/${style}.json`, 'utf8'));
+      return Object.keys(set.icons).map(name => `dist/svg/${style}/${name}.svg`).sort();
+    }),
     'package.json',
     'tools/tailwind.cjs',
   ]);
@@ -25,6 +29,7 @@ try {
   write('check.mjs', `
     import assert from 'node:assert/strict';
     import { createRequire } from 'node:module';
+    import { readFileSync } from 'node:fs';
     import { addCollection, getIcon } from 'iconify-icon';
     const require = createRequire(import.meta.url);
     for (const style of ['pixel', 'smooth']) {
@@ -32,6 +37,9 @@ try {
       addCollection(set);
       for (const [name, { body }] of Object.entries(set.icons)) {
         assert.equal(getIcon(set.prefix + ':' + name)?.body, body);
+        const file = require.resolve('@pixel-me/icon/svg/' + style + '/' + name + '.svg');
+        assert.equal(readFileSync(file, 'utf8').trim(),
+          '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">' + body + '</svg>');
       }
     }
   `);

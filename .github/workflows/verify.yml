@@ -26,13 +26,15 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: npm
       - run: npm ci
-      - run: npm run build && npm test
+      - name: Build and validate both Iconify collections and every standalone SVG
+        run: npm run build && npm test
       - name: Check generated Swift sources and untracked build outputs
         run: |
           git diff --exit-code -- src/swift/Generated
           test -z "$(git ls-files --others --exclude-standard -- src/swift/Generated)"
           test -z "$(git ls-files -- dist preview)"
-      - run: npm run test:web
+      - name: Verify SVGs, Iconify and Tailwind in the npm release archive
+        run: npm run test:web
         env:
           PACK_OUTPUT_DIR: ${{ runner.temp }}
       - uses: actions/upload-artifact@v4

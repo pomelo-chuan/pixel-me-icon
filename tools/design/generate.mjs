@@ -120,7 +120,17 @@ const weather = [
   'dust-storm', 'wind-gust', 'tornado', 'hurricane', 'thermometer-hot', 'thermometer-cold',
   'uv-index', 'air-quality', 'precipitation-chance', 'rainfall', 'cloud-unknown',
 ];
-const orderedNames = [...weather, ...additions, ...originalNames];
+const aiBrands = [
+  'codex', 'skydive', 'gemini', 'grok', 'claude', 'qwen',
+  'anthropic', 'openai', 'google', 'meta', 'minimax', 'kimi',
+  'alibaba', 'z-ai', 'deepseek', 'amazon', 'spacex-ai', 'tencent',
+  'inclusion-ai', 'reflection', 'thinking-machines', 'mistral', 'upstage', 'nvidia',
+  'doubao', 'perplexity', 'copilot', 'yuanbao', 'hunyuan', 'chatglm',
+  'notebook-lm', 'openclaw', 'claude-code', 'cursor', 'github-copilot', 'opencode',
+  'mcp', 'ollama', 'hugging-face', 'openrouter', 'microsoft', 'bytedance',
+  'midjourney',
+];
+const orderedNames = [...aiBrands, ...weather, ...additions, ...originalNames];
 const iconMap = new Map(loadAndValidateIcons().map(icon => [icon.name, icon]));
 if (new Set(orderedNames).size !== iconMap.size || orderedNames.length !== iconMap.size ||
     orderedNames.some(name => !iconMap.has(name))) {
@@ -373,7 +383,7 @@ function drawDualCard(parent, icon, x, y, w = 304, h = 162) {
   box(card, 'cdiv', 14, 112, w - 28, 1, '#eceee4');
   mono(card, icon.name, 14, 120, 12.5, C.ink, true);
   text(card, icon.group, 14, 139, 11.5, C.muted);
-  if (icon.source !== '新增' || additions.includes(icon.name) || weather.includes(icon.name)) {
+  if (icon.source !== '新增' || additions.includes(icon.name) || weather.includes(icon.name) || aiBrands.includes(icon.name)) {
     sourceBadge(card, icon.source, w - 52, 126);
   }
 }
@@ -386,7 +396,7 @@ const M = 48;
 const CW = W - M * 2;
 
 const doc = { version: '2.8', children: [] };
-const sheetTitle = 'Pixel Me Icon 1.3.1 · Pixel and Smooth';
+const sheetTitle = 'Pixel Me Icon 1.3.2 · Pixel and Smooth';
 const sheet = frame(doc, sheetTitle, 0, 0, W, 3200, C.paper);
 
 // ----- HEADER -----
@@ -524,7 +534,7 @@ y += specH + 38;
 
 // ----- SECTION 02: ALL ICONS SIDE-BY-SIDE MATRIX -----
 mono(sheet, `02   /   COMPLETE ${iconMap.size}-ICON SIDE-BY-SIDE CATALOG  (PIXEL  ×  SMOOTH 1:1)`, M, y, 11.5, C.green, true);
-text(sheet, `New in 1.3.1 · Weather · ${weather.length} icons`, M, y + 18, 22, C.ink, true);
+text(sheet, `New in 1.3.2 · AI brands · ${aiBrands.length} icons`, M, y + 18, 22, C.ink, true);
 
 sourceBadge(sheet, '共用', W - M - 276, y + 22);
 text(sheet, 'iOS+Web', W - M - 222, y + 23, 11, C.muted);
@@ -547,6 +557,9 @@ function drawCatalog(names, parent = sheet, top = y) {
   });
   y += Math.ceil(names.length / cols) * (cardH + rowGap) - rowGap + 38;
 }
+drawCatalog(aiBrands);
+text(sheet, `New in 1.3.1 · Weather · ${weather.length} icons`, M, y, 22, C.ink, true);
+y += 42;
 const weatherH = Math.ceil(weather.length / cols) * (cardH + rowGap) - rowGap;
 const weatherBoard = frame(sheet, '1.3.1 · Weather', 0, y - 2, W, weatherH + 4, C.paper);
 drawCatalog(weather, weatherBoard, 2);

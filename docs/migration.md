@@ -1,5 +1,11 @@
 # Migration guide
 
+## From 1.3.1 to 1.3.2
+
+Existing Iconify prefixes and imports stay the same. For individual files, use the new [standalone SVG paths](iconify.md#standalone-svg-files).
+
+The 43 new AI brand icons are available in both styles. Refresh copied Android drawables and custom Iconify subsets to include them. Add the new cases to exhaustive Swift switches over `PixelMeIconGlyph`.
+
 ## From 1.3.0 to 1.3.1
 
 Git checkouts no longer include `dist/` or `preview/`. Run `npm ci` and `npm run build` at the repository root before using local Android drawables, Iconify JSON or `dist/meta/icons.json`. Repeat the build after pulling icon changes. Published npm packages and GitHub release downloads still include their compiled assets.
@@ -22,7 +28,7 @@ Iconify is the single source of Web icons. Choose [runtime registration](iconify
 | `variant="smooth"` | Register `smooth.json` and use `pixel-me-icon-smooth:home`. |
 | `size` and `label` attributes | Use `width` on the Iconify element and an accessible name on the parent control. |
 | Root JavaScript imports, named glyphs, `registerPixelIcon`, `renderSvg` and bundled TypeScript declarations | Import the JSON subpaths listed in the [Iconify guide](iconify.md). Register collections with `addCollection` and use Iconify's own rendering API. Replace camel-case Web glyph names such as `chevronDown` with `chevron-down`. |
-| Standalone SVG files in `dist/svg/` and `dist/svg-smooth/`, or `<use>` references to `dist/sprite/` | Replace each image or sprite reference with an Iconify element or a Tailwind icon class. Existing asset URLs have no direct replacement. |
+| Legacy SVG files in `dist/svg/` and `dist/svg-smooth/`, or `<use>` references to `dist/sprite/` | Use `dist/svg/pixel/` or `dist/svg/smooth/` in 1.3.2 and later. Replace sprite references with an Iconify element or a Tailwind icon class. |
 
 The npm package exports `@pixel-me/icon/iconify/pixel.json`, `@pixel-me/icon/iconify/smooth.json` and `@pixel-me/icon/tailwind`. The Swift Package was renamed from `PixelIcon` (`PixelIcon`, `PixelIconGlyph`, `PixelIconShape`, `PixelIconStyle`) to `PixelMeIcon` (`PixelMeIcon`, `PixelMeIconGlyph`, `PixelMeIconShape`, `PixelMeIconStyle`). Android drawables use `pixel_me_icon_` and `pixel_me_icon_smooth_` under namespace `io.github.pomelochuan.pixelmeicon` (see the [Android guide](android.md)).
 

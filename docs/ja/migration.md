@@ -1,5 +1,9 @@
 # マイグレーションガイド
 
+## 1.3.1 から 1.3.2 への移行
+
+Pixel と Smooth の両方に AI ブランドのアイコンが 43 個加わりました。Iconify のプレフィックスとインポートパスに変更はありません。新しいアイコンを使う場合は、カスタムサブセットを再生成し、Android にコピーしたリソースを更新してください。Swift で `PixelMeIconGlyph` を網羅する `switch` には新しいケースを追加してください。
+
 ## 1.2 から 1.3 への移行
 
 既存のアイコン名はすべて引き続き使えます。`@pixel-me/icon` または Swift パッケージを 1.3.0 に更新してください。Android では AAR を差し替えるか、使用中の XML ファイルを更新します。新しいアイコンを使う場合は、カスタム Iconify サブセットを再生成してください。
@@ -16,7 +20,7 @@ Web 向けアイコンの提供元は Iconify に一本化されました。実�
 | `variant="smooth"` | `smooth.json` を登録し、`pixel-me-icon-smooth:home` を使用します。 |
 | `size` と `label` 属性 | Iconify 要素の `width` を使用し、親コントロールにアクセシブルな名前を付与します。 |
 | ルートの JS インポート、名前付きグリフ、`registerPixelIcon`、`renderSvg`、同梱 TypeScript 型定義 | [Iconify ガイド](iconify.md) に記載の JSON サブパスをインポートし、`addCollection` で登録して Iconify の API で描画します。`chevronDown` のようなキャメルケース名は `chevron-down` へ置き換えてください。 |
-| `dist/svg/`・`dist/svg-smooth/` の単体 SVG ファイル、または `dist/sprite/` への `<use>` 参照 | 各画像やスプライト参照を Iconify 要素または Tailwind アイコンクラスへ置き換えます。旧アセット URL の直接代替はありません。 |
+| `dist/svg/`・`dist/svg-smooth/` の単体 SVG ファイル、または `dist/sprite/` への `<use>` 参照 | 1.3.2 以降では `dist/svg/pixel/` または `dist/svg/smooth/` から個別にコピーできます。スプライト参照は Iconify 要素または Tailwind のアイコンクラスに置き換えてください。 |
 
 npm パッケージが公開するエクスポートは `@pixel-me/icon/iconify/pixel.json`、`@pixel-me/icon/iconify/smooth.json`、`@pixel-me/icon/tailwind` のみです。Swift パッケージは `PixelIcon`（`PixelIcon`、`PixelIconGlyph`、`PixelIconShape`、`PixelIconStyle`）から `PixelMeIcon`（`PixelMeIcon`、`PixelMeIconGlyph`、`PixelMeIconShape`、`PixelMeIconStyle`）へ改名されました。Android Drawable は `pixel_me_icon_` / `pixel_me_icon_smooth_` プレフィックスと名前空間 `io.github.pomelochuan.pixelmeicon` を使用します（詳細は [Android ガイド](android.md)）。
 

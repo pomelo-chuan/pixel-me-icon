@@ -11,7 +11,7 @@ function buildSmoothInnerMarkup(sc) {
   return inner;
 }
 
-export function iconifyCollections(compiled) {
+export function iconifyCollections(compiled, pkg) {
   // Iconify supplies the outer SVG, so every body carries its own paint attributes.
   const categories = Object.create(null);
   for (const { group, name } of compiled) {
@@ -23,8 +23,13 @@ export function iconifyCollections(compiled) {
       prefix,
       info: {
         name: variant === 'pixel' ? 'Pixel Me Icon' : 'Pixel Me Icon Smooth',
-        author: { name: 'Pixel Me Icon contributors' },
-        license: { title: 'MIT', spdx: 'MIT' },
+        version: pkg.version,
+        author: { name: pkg.author, url: pkg.homepage },
+        license: {
+          title: 'MIT License',
+          spdx: pkg.license,
+          url: 'https://github.com/pomelo-chuan/pixel-me-icon/blob/main/LICENSE',
+        },
         total: compiled.length,
         height: 16,
         palette: false,
