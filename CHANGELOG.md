@@ -4,6 +4,8 @@
 
 Add 58 icons in Pixel and Smooth, bringing the catalog to 506 names. Existing names, drawings and import paths stay the same.
 
+Each localized `llms.txt` now includes the Tailwind CSS 3.4 and 4 setup, HTML and JSX examples, and a React favorite button that switches between two statically discoverable icon classes. The same examples appear in the Tailwind guide.
+
 | Use case | New icons |
 | --- | --- |
 | Interface | `language`, `qr-code`, `scan-line`, `share-2`, `grip-horizontal`, `expand`, `collapse`, `chevrons-up`, `chevrons-right`, `chevrons-down`, `chevrons-left`, `panel-left`, `panel-right`, `panel-top`, `layout-grid`, `layout-list` |

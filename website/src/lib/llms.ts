@@ -22,6 +22,9 @@ export function buildLlmsTxt(
   const locUrl = (p: string) => absUrl(site, localePath(locale, p, base));
   const rootUrl = (p: string) => absUrl(site, withBase(p, base));
   const docs = getDocsList(locale);
+  const quickStart = getRawDocMarkdown('tailwind', locale)
+    .match(/<!-- quick-start -->([\s\S]*?)<!-- \/quick-start -->/)?.[1].trim();
+  if (!quickStart) throw new Error(`Missing Tailwind quick start for ${locale}`);
 
   const integrationLines = docs
     .filter((d) => d.section === 'Integrations')
@@ -44,6 +47,8 @@ export function buildLlmsTxt(
 
 > 16×16 单色图标，提供 Pixel 与 Smooth 双风格，支持 Web（Iconify 与 Tailwind CSS）、iOS（SwiftUI 与 UIKit）及 Android（VectorDrawable）。版本 ${PROJECT_META.version}。
 
+${quickStart}
+
 ## 代码生成关键规则
 
 - 画布规范：16×16 画布与 14×14 安全区域（四边各留 1 单位边距），单色着色（Web 使用 \`currentColor\`、SwiftUI 使用 \`.foregroundStyle(...)\`、Android 使用 \`tint\`）。
@@ -60,7 +65,7 @@ export function buildLlmsTxt(
   - Android Pixel：\`R.drawable.pixel_me_icon_chevron_down\`
   - Android Smooth：\`R.drawable.pixel_me_icon_smooth_chevron_down\`
 - 唯一来源：下方所有图标名称与 \`group\` 分类均直接来自 \`src/icons/*.json\`，请使用清单中的名称。
-- 已移除旧版 API：不再提供 \`<pixel-icon>\`、\`dist/web/pixel-icon.min.js\`、独立 SVG 与 SVG sprite；Web 端一律改用 Iconify 或 Tailwind CSS。
+- 独立 SVG 可从 \`@pixel-me/icon/svg/pixel/home.svg\` 导入。已移除 \`<pixel-icon>\`, \`dist/web/pixel-icon.min.js\` 和 SVG sprites。
 
 ## 完整文档
 
@@ -99,6 +104,8 @@ ${otherLocales.join('\n')}
 
 > 16×16 單色圖示，提供 Pixel 與 Smooth 雙風格，支援 Web（Iconify 與 Tailwind CSS）、iOS（SwiftUI 與 UIKit）及 Android（VectorDrawable）。版本 ${PROJECT_META.version}。
 
+${quickStart}
+
 ## 程式碼生成關鍵規則
 
 - 畫布規範：16×16 畫布與 14×14 安全區域（四邊各留 1 單位邊距），單色著色（Web 使用 \`currentColor\`、SwiftUI 使用 \`.foregroundStyle(...)\`、Android 使用 \`tint\`）。
@@ -115,7 +122,7 @@ ${otherLocales.join('\n')}
   - Android Pixel：\`R.drawable.pixel_me_icon_chevron_down\`
   - Android Smooth：\`R.drawable.pixel_me_icon_smooth_chevron_down\`
 - 唯一來源：下方所有圖示名稱與 \`group\` 分類均直接來自 \`src/icons/*.json\`，請勿捏造不存在的圖示名稱。
-- 已移除舊版 API：不再提供 \`<pixel-icon>\`、\`dist/web/pixel-icon.min.js\`、獨立 SVG 與 SVG sprite；Web 端一律改用 Iconify 或 Tailwind CSS。
+- 獨立 SVG 可從 \`@pixel-me/icon/svg/pixel/home.svg\` 匯入。已移除 \`<pixel-icon>\`, \`dist/web/pixel-icon.min.js\` 與 SVG sprites。
 
 ## 單檔完整上下文
 
@@ -154,6 +161,8 @@ ${otherLocales.join('\n')}
 
 > 16×16 モノクロアイコン。Pixel / Smooth の 2 スタイルで Web（Iconify・Tailwind CSS）・iOS（SwiftUI・UIKit）・Android（VectorDrawable）に対応します。バージョン ${PROJECT_META.version}。
 
+${quickStart}
+
 ## コード生成時の重要ルール
 
 - キャンバス：16×16 グリッドと 14×14 セーフエリア（四辺に 1 単位余白）。モノクロ専用（Web は \`currentColor\`、SwiftUI は \`.foregroundStyle(...)\`、Android は \`tint\`）。
@@ -170,7 +179,7 @@ ${otherLocales.join('\n')}
   - Android Pixel：\`R.drawable.pixel_me_icon_chevron_down\`
   - Android Smooth：\`R.drawable.pixel_me_icon_smooth_chevron_down\`
 - 単一ソース：以下の全アイコン名と \`group\` は \`src/icons/*.json\` から直接生成されています。存在しないアイコン名を創作しないでください。
-- 廃止済み API：\`<pixel-icon>\`、\`dist/web/pixel-icon.min.js\`、単体 SVG、SVG スプライトは廃止されました。Web では必ず Iconify または Tailwind CSS を使用してください。
+- 単体 SVG のパスは \`@pixel-me/icon/svg/pixel/home.svg\` です。廃止済みの \`<pixel-icon>\`, \`dist/web/pixel-icon.min.js\` および SVG sprites は使わないでください。
 
 ## 1 ファイル完全コンテキスト
 
@@ -208,6 +217,8 @@ ${otherLocales.join('\n')}
 
 > Monochrome 16×16 icons in two styles (Pixel and Smooth) for Web (Iconify and Tailwind CSS), iOS (SwiftUI and UIKit), and Android (VectorDrawable). Version ${PROJECT_META.version}.
 
+${quickStart}
+
 ## Key Facts for Code Generation
 
 - Canvas: 16×16 grid with a 14×14 safe area (1-unit margin on all sides). Monochrome only (\`currentColor\` on Web, \`.foregroundStyle(...)\` on SwiftUI, \`tint\` on Android).
@@ -224,7 +235,7 @@ ${otherLocales.join('\n')}
   - Android Pixel: \`R.drawable.pixel_me_icon_chevron_down\`
   - Android Smooth: \`R.drawable.pixel_me_icon_smooth_chevron_down\`
 - Single source of truth: every icon name and \`group\` below comes directly from \`src/icons/*.json\`. Do not invent icon names.
-- Legacy APIs removed: \`<pixel-icon>\`, \`dist/web/pixel-icon.min.js\`, standalone SVG files, and SVG sprites are no longer shipped. Always use Iconify or Tailwind CSS on Web.
+- Standalone SVG example \`@pixel-me/icon/svg/pixel/home.svg\` is available. Avoid the legacy \`<pixel-icon>\`, \`dist/web/pixel-icon.min.js\` and SVG sprites.
 
 ## Full Single-File Context
 

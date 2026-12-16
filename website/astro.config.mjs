@@ -7,7 +7,8 @@ export default defineConfig({
   site,
   base,
   output: 'static',
-  trailingSlash: 'always',
+  // Localized text endpoints such as /zh-CN/llms.txt have no trailing slash.
+  trailingSlash: 'ignore',
   build: {
     format: 'directory',
   },

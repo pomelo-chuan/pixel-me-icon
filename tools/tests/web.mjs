@@ -1,7 +1,7 @@
 // Exercise the actual npm tarball in an isolated consumer (no workspace resolution).
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -25,6 +25,13 @@ try {
     'tools/tailwind.cjs',
   ]);
   write('package.json', JSON.stringify({ private: true }));
+  const guide = readFileSync('docs/tailwind.md', 'utf8').split('<!-- /quick-start -->')[0];
+  const blocks = [...guide.matchAll(/^```(\w+)\r?\n([\s\S]*?)^```/gm)];
+  const snippets = lang => blocks.filter(block => block[1] === lang).map(block => block[2]);
+  const [link, button] = snippets('jsx');
+  mkdirSync(join(dir, 'app'));
+  write('app/HomeLink.jsx', link);
+  write('app/FavoriteButton.tsx', button);
   write('index.html', '<span class="text-red-500 icon-[pixel-me-icon--home] icon-[pixel-me-icon-smooth--chevron-down]"></span>');
   write('check.mjs', `
     import assert from 'node:assert/strict';
@@ -49,18 +56,21 @@ try {
       join(dir, pack.filename), 'iconify-icon@3.0.5', '@iconify/tailwind@1.2.0', ...packages);
     execFileSync(process.execPath, ['check.mjs'], { cwd: dir, stdio: 'inherit' });
     if (version === 3) {
-      write('tailwind.config.cjs', "module.exports = { content: ['./index.html'], plugins: [require('@pixel-me/icon/tailwind')] };");
+      write('tailwind.config.cjs', snippets('js')[0]);
       write('input.css', '@tailwind components; @tailwind utilities;');
     } else {
       rmSync(join(dir, 'tailwind.config.cjs'));
-      write('input.css', '@import "tailwindcss" source(none); @source "./index.html"; @plugin "@pixel-me/icon/tailwind";');
+      write('input.css', snippets('css')[0]);
     }
     execFileSync(join(dir, 'node_modules/.bin/tailwindcss'), ['-i', 'input.css', '-o', 'output.css'], { cwd: dir, stdio: 'inherit' });
     const css = readFileSync(join(dir, 'output.css'), 'utf8');
     assert.match(css, /pixel-me-icon--home/);
     assert.match(css, /pixel-me-icon-smooth--chevron-down/);
     assert.doesNotMatch(css, /pixel-me-icon--settings/);
-    assert.equal(css.match(/data:image\/svg\+xml/g)?.length, 2);
+    assert.match(css, /pixel-me-icon-smooth--home/);
+    assert.match(css, /pixel-me-icon--star\\\]/);
+    assert.match(css, /pixel-me-icon--star-filled/);
+    assert.equal(css.match(/data:image\/svg\+xml/g)?.length, 5);
     console.log(`✓ Packed Iconify collections and Tailwind ${version} masks`);
   }
   if (process.env.PACK_OUTPUT_DIR) {
