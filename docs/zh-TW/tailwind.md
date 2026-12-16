@@ -2,37 +2,91 @@
 
 `@pixel-me/icon/tailwind` 透過 `@iconify/tailwind` 載入兩套本地圖示集。建置過程只會針對模板中實際掃描到的圖示類別產生 CSS mask，瀏覽器端只需要載入編譯後的 CSS。
 
-## 透過 npm 安裝
+<!-- quick-start -->
+## 快速上手 · Tailwind CSS
+
+在現有 Tailwind 專案中，依版本選擇一種方式註冊外掛，並在應用程式入口引入全域 CSS。Next.js App Router 專案請在根版面配置中引入。
 
 ```sh
 npm install -D @pixel-me/icon @iconify/tailwind@^1.2.0
 ```
 
-請依專案使用的 Tailwind 版本選擇對應設定。以下範例皆假設專案根目錄包含 `index.html` 與 `input.css`；若已有現成的建置管線，直接套用至既有設定即可。
+### Tailwind CSS 4
 
-## Tailwind CSS 4
-
-若為新建的 CLI 專案，請先執行 `npm install -D tailwindcss@^4 @tailwindcss/cli@^4`，再於 `input.css` 中加入外掛：
+Tailwind 4 在全域 CSS 中註冊外掛。
 
 ```css
 @import "tailwindcss";
 @plugin "@pixel-me/icon/tailwind";
 ```
 
-加入下方的 HTML 範例後，執行 `npx @tailwindcss/cli -i ./input.css -o ./output.css`。
+### Tailwind CSS 3.4
 
-## Tailwind CSS 3.4
-
-若為新建的 CLI 專案，請先執行 `npm install -D tailwindcss@^3.4`，並在 `tailwind.config.cjs` 中註冊外掛，同時確認 `content` 包含所有使用圖示類別的模板目錄：
+將以下設定合併到 `tailwind.config.cjs`，保留原有外掛與掃描路徑。全域 CSS 需包含 `@tailwind components;` 和 `@tailwind utilities;`。
 
 ```js
 module.exports = {
-  content: ['./index.html', './src/**/*.{html,js,ts}'],
+  content: ['./index.html', './{src,app,pages,components}/**/*.{html,js,ts,jsx,tsx,mdx}'],
   plugins: [require('@pixel-me/icon/tailwind')],
 }
 ```
 
-在 `input.css` 中引入 `components` 與 `utilities` 圖層：
+### HTML
+
+```html
+<span class="icon-[pixel-me-icon--home] text-[16px]" aria-hidden="true"></span>
+```
+
+### React / Next.js
+
+JSX 使用 `className`。靜態圖示可直接放在伺服器元件中。字級控制圖示大小，顏色繼承自文字。
+
+```jsx
+export function HomeLink() {
+  return (
+    <a href="/">
+      <span className="icon-[pixel-me-icon-smooth--home] text-[24px]" aria-hidden="true" />
+      Home
+    </a>
+  )
+}
+```
+
+在 Tailwind 掃描得到的對照表中寫出完整類別名稱。執行時拼接圖示名稱可能導致樣式遺漏。使用 Next.js App Router 時，請將互動按鈕放在獨立的用戶端元件檔案中。
+
+```jsx
+'use client'
+
+import { useState } from 'react'
+
+const icons = {
+  idle: 'icon-[pixel-me-icon--star]',
+  saved: 'icon-[pixel-me-icon--star-filled]',
+}
+
+export default function FavoriteButton() {
+  const [saved, setSaved] = useState(false)
+  return (
+    <button type="button" aria-label="Favorite" aria-pressed={saved}
+      onClick={() => setSaved(value => !value)}>
+      <span aria-hidden="true" className={saved ? icons.saved : icons.idle} />
+    </button>
+  )
+}
+```
+<!-- /quick-start -->
+
+## Tailwind CLI
+
+### CLI 4
+
+若為新建的 CLI 專案，請先執行 `npm install -D tailwindcss@^4 @tailwindcss/cli@^4`，再於 `input.css` 中加入外掛：
+
+加入下方的 HTML 範例後，執行 `npx @tailwindcss/cli -i ./input.css -o ./output.css`。
+
+### CLI 3.4
+
+若為新建的 CLI 專案，請先執行 `npm install -D tailwindcss@^3.4`，並在 `tailwind.config.cjs` 中註冊外掛，同時確認 `content` 包含所有使用圖示類別的模板目錄：
 
 ```css
 @tailwind components;

@@ -130,7 +130,19 @@ const aiBrands = [
   'mcp', 'ollama', 'hugging-face', 'openrouter', 'microsoft', 'bytedance',
   'midjourney',
 ];
-const orderedNames = [...aiBrands, ...weather, ...additions, ...originalNames];
+const interfaceAndLifestyle = [
+  'language', 'qr-code', 'scan-line', 'share-2', 'grip-horizontal', 'expand',
+  'collapse', 'chevrons-up', 'chevrons-right', 'chevrons-down', 'chevrons-left', 'panel-left',
+  'panel-right', 'panel-top', 'layout-grid', 'layout-list', 'sun-dim', 'sun-bright',
+  'sun-moon', 'lightbulb-off', 'monitor-off', 'screen-rotation', 'battery-empty', 'battery-medium',
+  'signal', 'signal-off', 'shield-check', 'shield-alert', 'smile', 'frown',
+  'meh', 'laugh', 'angry', 'surprised', 'rabbit', 'duck',
+  'fox', 'panda', 'penguin', 'hamster', 'cherry', 'strawberry',
+  'watermelon', 'bread', 'burger', 'ice-cream', 'sword', 'shield-game',
+  'heart-half', 'coin', 'castle', 'crystal', 'tent', 'campfire',
+  'island', 'cabin', 'rainbow', 'planet',
+];
+const orderedNames = [...interfaceAndLifestyle, ...aiBrands, ...weather, ...additions, ...originalNames];
 const iconMap = new Map(loadAndValidateIcons().map(icon => [icon.name, icon]));
 if (new Set(orderedNames).size !== iconMap.size || orderedNames.length !== iconMap.size ||
     orderedNames.some(name => !iconMap.has(name))) {
@@ -383,7 +395,7 @@ function drawDualCard(parent, icon, x, y, w = 304, h = 162) {
   box(card, 'cdiv', 14, 112, w - 28, 1, '#eceee4');
   mono(card, icon.name, 14, 120, 12.5, C.ink, true);
   text(card, icon.group, 14, 139, 11.5, C.muted);
-  if (icon.source !== '新增' || additions.includes(icon.name) || weather.includes(icon.name) || aiBrands.includes(icon.name)) {
+  if (icon.source !== '新增' || !originalNames.includes(icon.name)) {
     sourceBadge(card, icon.source, w - 52, 126);
   }
 }
@@ -396,7 +408,7 @@ const M = 48;
 const CW = W - M * 2;
 
 const doc = { version: '2.8', children: [] };
-const sheetTitle = 'Pixel Me Icon 1.3.2 · Pixel and Smooth';
+const sheetTitle = 'Pixel Me Icon 1.3.3 · Pixel and Smooth';
 const sheet = frame(doc, sheetTitle, 0, 0, W, 3200, C.paper);
 
 // ----- HEADER -----
@@ -534,7 +546,7 @@ y += specH + 38;
 
 // ----- SECTION 02: ALL ICONS SIDE-BY-SIDE MATRIX -----
 mono(sheet, `02   /   COMPLETE ${iconMap.size}-ICON SIDE-BY-SIDE CATALOG  (PIXEL  ×  SMOOTH 1:1)`, M, y, 11.5, C.green, true);
-text(sheet, `New in 1.3.2 · AI brands · ${aiBrands.length} icons`, M, y + 18, 22, C.ink, true);
+text(sheet, `New in 1.3.3 · Interface and lifestyle · ${interfaceAndLifestyle.length} icons`, M, y + 18, 22, C.ink, true);
 
 sourceBadge(sheet, '共用', W - M - 276, y + 22);
 text(sheet, 'iOS+Web', W - M - 222, y + 23, 11, C.muted);
@@ -557,6 +569,9 @@ function drawCatalog(names, parent = sheet, top = y) {
   });
   y += Math.ceil(names.length / cols) * (cardH + rowGap) - rowGap + 38;
 }
+drawCatalog(interfaceAndLifestyle);
+text(sheet, `New in 1.3.2 · AI brands · ${aiBrands.length} icons`, M, y, 22, C.ink, true);
+y += 40;
 drawCatalog(aiBrands);
 text(sheet, `New in 1.3.1 · Weather · ${weather.length} icons`, M, y, 22, C.ink, true);
 y += 42;

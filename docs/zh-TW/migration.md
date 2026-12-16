@@ -1,5 +1,9 @@
 # 遷移指南
 
+## 從 1.3.2 升級至 1.3.3
+
+Pixel 和 Smooth 均新增 58 個圖示，既有名稱與匯入路徑維持不變。使用新圖示時，請重新產生自訂 Iconify 子集並更新複製到 Android 專案中的資源。Swift 中列舉所有 `PixelMeIconGlyph` 案例的 `switch` 需處理新增的列舉值。
+
 ## 從 1.3.1 升級至 1.3.2
 
 新增 43 個 AI 品牌圖示，均提供 Pixel 和 Smooth 兩種樣式。既有 Iconify 前綴與匯入路徑維持不變。若要使用新圖示，請重新產生自訂子集並更新複製到 Android 專案中的資源。Swift 中列舉所有 `PixelMeIconGlyph` 案例的 `switch` 需處理新增的列舉值。

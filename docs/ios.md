@@ -4,10 +4,10 @@ The `PixelMeIcon` package uses Swift tools 5.9 and supports iOS 15+, macOS 13+, 
 
 ## Add the package
 
-In Xcode, choose **File → Add Package Dependencies** and enter the repository URL below. Select version 1.3.2 or later within major version 1. For Swift Package Manager, add this dependency.
+In Xcode, choose **File → Add Package Dependencies** and enter the repository URL below. Select version 1.3.3 or later within major version 1. For Swift Package Manager, add this dependency.
 
 ```swift
-.package(url: "https://github.com/pomelo-chuan/pixel-me-icon.git", from: "1.3.2")
+.package(url: "https://github.com/pomelo-chuan/pixel-me-icon.git", from: "1.3.3")
 ```
 
 Add the library product to the `dependencies` array of each target that imports it.

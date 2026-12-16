@@ -2,37 +2,91 @@
 
 `@pixel-me/icon/tailwind` 通过 `@iconify/tailwind` 加载两套本地图标集。Tailwind 在构建时为扫描到的图标类生成 CSS 遮罩，浏览器只需加载编译后的 CSS。
 
-## 通过 npm 安装
+<!-- quick-start -->
+## 快速接入 · Tailwind CSS
+
+在已有 Tailwind 项目中，按版本选择一种方式注册插件，并在应用入口引入全局 CSS。Next.js App Router 项目在根布局中引入。
 
 ```sh
 npm install -D @pixel-me/icon @iconify/tailwind@^1.2.0
 ```
 
-根据 Tailwind 版本选择下面的配置。示例假设 `index.html` 和 `input.css` 都在项目根目录。已有构建流程的项目可以直接在原配置中注册插件。
+### Tailwind CSS 4
 
-## Tailwind CSS 4
-
-新建的命令行项目先运行 `npm install -D tailwindcss@^4 @tailwindcss/cli@^4`，然后在 `input.css` 中加载插件。
+Tailwind 4 在全局 CSS 中注册插件。
 
 ```css
 @import "tailwindcss";
 @plugin "@pixel-me/icon/tailwind";
 ```
 
-将下方的 HTML 示例写入 `index.html` 后，运行 `npx @tailwindcss/cli -i ./input.css -o ./output.css`。
+### Tailwind CSS 3.4
 
-## Tailwind CSS 3.4
-
-新建的命令行项目先运行 `npm install -D tailwindcss@^3.4`。在 `tailwind.config.cjs` 中注册插件，并将所有使用图标类的模板路径加入 `content`。
+将以下配置合并到 `tailwind.config.cjs`，保留已有插件和扫描路径。全局 CSS 需包含 `@tailwind components;` 和 `@tailwind utilities;`。
 
 ```js
 module.exports = {
-  content: ['./index.html', './src/**/*.{html,js,ts}'],
+  content: ['./index.html', './{src,app,pages,components}/**/*.{html,js,ts,jsx,tsx,mdx}'],
   plugins: [require('@pixel-me/icon/tailwind')],
 }
 ```
 
-在 `input.css` 中引入组件层和工具类层。
+### HTML
+
+```html
+<span class="icon-[pixel-me-icon--home] text-[16px]" aria-hidden="true"></span>
+```
+
+### React / Next.js
+
+JSX 使用 `className`。静态图标可直接放在服务端组件中。字号控制图标尺寸，颜色继承自文字。
+
+```jsx
+export function HomeLink() {
+  return (
+    <a href="/">
+      <span className="icon-[pixel-me-icon-smooth--home] text-[24px]" aria-hidden="true" />
+      Home
+    </a>
+  )
+}
+```
+
+把完整类名写在 Tailwind 能扫描到的映射表里。运行时拼接图标名可能导致样式缺失。使用 Next.js App Router 时，将交互按钮放在独立的客户端组件文件中。
+
+```jsx
+'use client'
+
+import { useState } from 'react'
+
+const icons = {
+  idle: 'icon-[pixel-me-icon--star]',
+  saved: 'icon-[pixel-me-icon--star-filled]',
+}
+
+export default function FavoriteButton() {
+  const [saved, setSaved] = useState(false)
+  return (
+    <button type="button" aria-label="Favorite" aria-pressed={saved}
+      onClick={() => setSaved(value => !value)}>
+      <span aria-hidden="true" className={saved ? icons.saved : icons.idle} />
+    </button>
+  )
+}
+```
+<!-- /quick-start -->
+
+## Tailwind CLI
+
+### CLI 4
+
+新建的命令行项目先运行 `npm install -D tailwindcss@^4 @tailwindcss/cli@^4`，然后在 `input.css` 中加载插件。
+
+将下方的 HTML 示例写入 `index.html` 后，运行 `npx @tailwindcss/cli -i ./input.css -o ./output.css`。
+
+### CLI 3.4
+
+新建的命令行项目先运行 `npm install -D tailwindcss@^3.4`。在 `tailwind.config.cjs` 中注册插件，并将所有使用图标类的模板路径加入 `content`。
 
 ```css
 @tailwind components;
