@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.3.3](https://github.com/pomelo-chuan/pixel-me-icon/releases/tag/v1.3.3) — 2026-12-16
+
+Add 58 icons in Pixel and Smooth, bringing the catalog to 506 names. Existing names, drawings and import paths stay the same.
+
+| Use case | New icons |
+| --- | --- |
+| Interface | `language`, `qr-code`, `scan-line`, `share-2`, `grip-horizontal`, `expand`, `collapse`, `chevrons-up`, `chevrons-right`, `chevrons-down`, `chevrons-left`, `panel-left`, `panel-right`, `panel-top`, `layout-grid`, `layout-list` |
+| System and appearance | `sun-dim`, `sun-bright`, `sun-moon`, `lightbulb-off`, `monitor-off`, `screen-rotation`, `battery-empty`, `battery-medium`, `signal`, `signal-off`, `shield-check`, `shield-alert` |
+| Expressions | `smile`, `frown`, `meh`, `laugh`, `angry`, `surprised` |
+| Pets | `rabbit`, `duck`, `fox`, `panda`, `penguin`, `hamster` |
+| Food | `cherry`, `strawberry`, `watermelon`, `bread`, `burger`, `ice-cream` |
+| Games | `sword`, `shield-game`, `heart-half`, `coin`, `castle`, `crystal` |
+| Scenes | `tent`, `campfire`, `island`, `cabin`, `rainbow`, `planet` |
+
+Refresh custom Iconify subsets and copied Android drawables to use the new icons. Update exhaustive Swift switches over `PixelMeIconGlyph` for the new cases.
+
 ## [1.3.2](https://github.com/pomelo-chuan/pixel-me-icon/releases/tag/v1.3.2) — 2026-12-16
 
 Add 43 AI brand icons in both styles, bringing the catalog to 448 names. The AI category now includes Codex, Skydive, Gemini, Grok, Claude and Qwen. Existing names and drawings remain unchanged.
