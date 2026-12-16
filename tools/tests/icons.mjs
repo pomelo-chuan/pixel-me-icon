@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { subset } from '../subset.mjs';
 import { validateIconSet } from '@iconify/utils/lib/icon-set/validate';
+import { validateIconSVG } from '../core/iconify-svg.mjs';
 
 const icons = loadAndValidateIcons();
 const require = createRequire(import.meta.url);
@@ -166,12 +167,48 @@ test('Android drawables preserve pixel contours, smooth strokes and filled accen
   }
 });
 
-test('the Web package exposes only Iconify collections and their Tailwind plugin', () => {
+test('standalone SVGs match each Iconify collection and its package metadata', () => {
   const pkg = require('../../package.json');
-  assert.deepEqual(Object.keys(pkg.exports).sort(), ['./iconify/pixel.json', './iconify/smooth.json', './tailwind']);
+  for (const style of ['pixel', 'smooth']) {
+    const set = require(`@pixel-me/icon/iconify/${style}.json`);
+    assert.deepEqual(set.info.author, { name: pkg.author, url: pkg.homepage });
+    assert.equal(set.info.version, pkg.version);
+    assert.equal(set.info.license.spdx, 'MIT');
+    assert.equal(set.info.license.url, 'https://github.com/pomelo-chuan/pixel-me-icon/blob/main/LICENSE');
+    const dir = `dist/svg/${style}`;
+    assert.deepEqual(readdirSync(dir).sort(), icons.map(({ name }) => name + '.svg').sort());
+    for (const [name, { body }] of Object.entries(set.icons)) {
+      const file = require.resolve(`@pixel-me/icon/svg/${style}/${name}.svg`);
+      const svg = readFileSync(file, 'utf8');
+      assert.equal(svg, `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">${body}</svg>\n`, file);
+      validateIconSVG(svg);
+    }
+  }
+});
+
+test('Iconify SVG validation rejects invalid dimensions, paint, paths and elements', () => {
+  const svg = readFileSync('dist/svg/pixel/home.svg', 'utf8');
+  for (const invalid of [
+    svg.replace('width="16"', 'width="20"'),
+    svg.replace('0 0 16 16', '1 0 16 16'),
+    svg.replace('currentColor', '#000'),
+    svg.replace('currentColor', 'none'),
+    svg.replace(/ d="[^"]+"/, ' d="M1 1L"'),
+    svg.replace('<path', '<path onclick="alert(1)"'),
+    svg.replace('<path', '<script/> <path'),
+    svg.replace('<path', '<image href="external.svg"/><path'),
+    svg.replace(/<path.*\/>/, ''),
+  ]) assert.throws(() => validateIconSVG(invalid), invalid);
+});
+
+test('the Web package exposes collections, SVGs and the Tailwind plugin', () => {
+  const pkg = require('../../package.json');
+  assert.deepEqual(Object.keys(pkg.exports).sort(), [
+    './iconify/pixel.json', './iconify/smooth.json', './svg/pixel/*.svg', './svg/smooth/*.svg', './tailwind',
+  ]);
   assert.ok(require.resolve('@pixel-me/icon/tailwind').endsWith('tailwind.cjs'));
   assert.throws(() => require.resolve('@pixel-me/icon'), { code: 'ERR_PACKAGE_PATH_NOT_EXPORTED' });
-  for (const path of ['dist/web', 'dist/svg', 'dist/svg-smooth', 'dist/sprite', 'preview/pixel-icon.min.js']) {
+  for (const path of ['dist/web', 'dist/svg-smooth', 'dist/sprite', 'preview/pixel-icon.min.js']) {
     assert.ok(!existsSync(path), `Obsolete output ${path}`);
   }
 });

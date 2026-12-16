@@ -1,6 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import OpenInAI from '../components/OpenInAI.astro';
 import { getDocsList, type RenderedHeading } from '../lib/docs';
 import { DEFAULT_LOCALE, getUi, localePath, type Locale } from '../lib/i18n';
 
@@ -112,8 +113,8 @@ const loadMdFailedMsg = ui.toast.loadMdFailed;
       <header class="doc-header">
         <div class="doc-header-top">
           <h1>{title}</h1>
-          {rawMdHref && (
-            <div class="doc-actions">
+          <div class="doc-actions">
+            {rawMdHref && <>
               <a class="btn btn-sm" href={rawMdHref}>
                 <Icon name="file" size={13} />
                 <span>{ui.docs.rawMd}</span>
@@ -127,8 +128,9 @@ const loadMdFailedMsg = ui.toast.loadMdFailed;
                 <Icon name="copy" size={13} />
                 <span>{ui.docs.copyMd}</span>
               </button>
-            </div>
-          )}
+            </>}
+            <OpenInAI locale={locale} path={rawMdHref ?? Astro.url.pathname} />
+          </div>
         </div>
         <p class="doc-desc">{description}</p>
       </header>
@@ -319,7 +321,9 @@ const loadMdFailedMsg = ui.toast.loadMdFailed;
   }
 
   .doc-actions {
+    position: relative;
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
   }
 

@@ -1,5 +1,9 @@
 # 遷移指南
 
+## 從 1.3.1 升級至 1.3.2
+
+新增 43 個 AI 品牌圖示，均提供 Pixel 和 Smooth 兩種樣式。既有 Iconify 前綴與匯入路徑維持不變。若要使用新圖示，請重新產生自訂子集並更新複製到 Android 專案中的資源。Swift 中列舉所有 `PixelMeIconGlyph` 案例的 `switch` 需處理新增的列舉值。
+
 ## 從 1.2 升級至 1.3
 
 原有圖示名稱全數保留。將 `@pixel-me/icon` 或 Swift 套件更新至 1.3.0。Android 專案請替換 AAR 或更新使用的 XML 檔案。若使用自訂 Iconify 子集，請重新產生子集以加入新圖示。
@@ -16,7 +20,7 @@ Iconify 現為 Web 端圖示的唯一來源。若需要在執行階段動態選�
 | `variant="smooth"` | 註冊 `smooth.json` 並使用 `pixel-me-icon-smooth:home`。 |
 | `size` 與 `label` 屬性 | 在 Iconify 元素上改用 `width`，並在父層控制項上提供無障礙名稱。 |
 | 根路徑 JavaScript 匯入、具名字形、`registerPixelIcon`、`renderSvg` 與內附 TypeScript 型別宣告 | 匯入 [Iconify 指南](iconify.md) 中列出的 JSON 子路徑，使用 `addCollection` 註冊並透過 Iconify 自身 API 渲染。將 `chevronDown` 等駝峰命名改為 `chevron-down`。 |
-| `dist/svg/`、`dist/svg-smooth/` 內的獨立 SVG 檔案，或對 `dist/sprite/` 的 `<use>` 引用 | 將每處圖片或 sprite 引用改為 Iconify 元素或 Tailwind 圖示類別。舊資源 URL 無直接對應替代路徑。 |
+| `dist/svg/`、`dist/svg-smooth/` 內的獨立 SVG 檔案，或對 `dist/sprite/` 的 `<use>` 引用 | 從 1.3.2 起可從 `dist/svg/pixel/` 或 `dist/svg/smooth/` 複製單一檔案。請將 sprite 引用改為 Iconify 元素或 Tailwind 圖示類別。 |
 
 npm 套件僅匯出 `@pixel-me/icon/iconify/pixel.json`、`@pixel-me/icon/iconify/smooth.json` 與 `@pixel-me/icon/tailwind`。Swift Package 已從 `PixelIcon`（`PixelIcon`、`PixelIconGlyph`、`PixelIconShape`、`PixelIconStyle`）更名為 `PixelMeIcon`（`PixelMeIcon`、`PixelMeIconGlyph`、`PixelMeIconShape`、`PixelMeIconStyle`）。Android Drawable 則改採 `pixel_me_icon_` 與 `pixel_me_icon_smooth_` 前綴，命名空間為 `io.github.pomelochuan.pixelmeicon`（詳見 [Android 指南](android.md)）。
 

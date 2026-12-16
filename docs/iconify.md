@@ -13,6 +13,17 @@ Use a local Iconify collection when your application chooses icons by name at ru
 npm install @pixel-me/icon iconify-icon@^3
 ```
 
+## Standalone SVG files
+
+Starting with 1.3.2, every icon is available as a 16×16 SVG. Use the package path with a bundler that supports SVG assets, or copy files directly from the installed package.
+
+| Style | Package path | File inside the npm archive |
+| --- | --- | --- |
+| Pixel | `@pixel-me/icon/svg/pixel/home.svg` | `dist/svg/pixel/home.svg` |
+| Smooth | `@pixel-me/icon/svg/smooth/home.svg` | `dist/svg/smooth/home.svg` |
+
+Replace `home` with any icon name. Inline the SVG markup to inherit the surrounding CSS `color` through `currentColor`. An SVG loaded through `<img>` does not inherit the page's text color.
+
 ## Register the collections
 
 In a browser entry point with bundler support for JSON imports, register each style once before rendering your UI. Omit the unused import and registration if you only need one style. Importing a collection includes all icons in that style.

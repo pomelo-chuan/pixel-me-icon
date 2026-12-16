@@ -1,5 +1,9 @@
 # 迁移指南
 
+## 从 1.3.1 升级到 1.3.2
+
+新增 43 个 AI 品牌图标，均提供 Pixel 和 Smooth 两种风格。原有 Iconify 前缀和导入路径保持不变。需要新图标时，请重新生成自定义子集并更新复制到 Android 项目中的资源。Swift 中穷举 `PixelMeIconGlyph` 的 `switch` 需要处理新增的枚举值。
+
 ## 从 1.2 升级到 1.3
 
 原有图标名称全部保留。将 `@pixel-me/icon` 或 Swift 包更新到 1.3.0。Android 项目请替换 AAR 或更新用到的 XML 文件。使用自定义 Iconify 子集时，重新生成子集即可加入新图标。
@@ -16,7 +20,7 @@ Web 图标统一由 Iconify 提供。需要在运行时按名称选择图标时�
 | `variant="smooth"` | 注册 `smooth.json`，使用 `pixel-me-icon-smooth:home`。 |
 | `size` 和 `label` 属性 | 用 Iconify 元素的 `width` 设置尺寸，在父控件上设置无障碍名称。 |
 | 从包根目录导入 JavaScript、具名导出的字形、`registerPixelIcon`、`renderSvg` 和随包提供的 TypeScript 声明 | 按 [Iconify 指南](iconify.md) 导入 JSON，用 `addCollection` 注册，再用 Iconify 的 API 渲染。将 `chevronDown` 这类驼峰名称改为 `chevron-down`。 |
-| `dist/svg/` 和 `dist/svg-smooth/` 中的独立 SVG 文件，或通过 `<use>` 引用的 `dist/sprite/` 资源 | 将每处图片或精灵图引用改为 Iconify 元素或 Tailwind 图标类。旧资源 URL 没有直接对应的新地址。 |
+| `dist/svg/` 和 `dist/svg-smooth/` 中的独立 SVG 文件，或通过 `<use>` 引用的 `dist/sprite/` 资源 | 1.3.2 起可从 `dist/svg/pixel/` 或 `dist/svg/smooth/` 复制单个文件。精灵图引用请改用 Iconify 元素或 Tailwind 图标类。 |
 
 npm 包提供三个导出路径，分别是 `@pixel-me/icon/iconify/pixel.json`、`@pixel-me/icon/iconify/smooth.json` 和 `@pixel-me/icon/tailwind`。
 

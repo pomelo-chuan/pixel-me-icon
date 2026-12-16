@@ -14,15 +14,17 @@ Docs · [English](https://icon.pixel-me.cc/docs/) · [简体中文](https://icon
   <a href="https://icon.pixel-me.cc/icons/"><img src="docs/cards/05-player.png" width="19%" alt="Pixel icons used as music player controls"></a>
 </p>
 
-## What's new in 1.3.1
+## What's new in 1.3.2
 
-Version 1.3.1 adds 35 weather icons to Nature, bringing the catalog to 405 icons in both styles. Use `cloud-sun-rain` and `cloud-moon-rain` for daytime and nighttime showers, or `precipitation-chance` and `rainfall` for probability and accumulation.
+Version 1.3.2 adds 43 AI brand icons, including `codex`, `skydive`, `gemini` and `grok`. All 448 names are available in both Pixel and Smooth.
 
-See the [weather mapping guide](https://github.com/pomelo-chuan/pixel-me-icon/blob/main/docs/weather.md) for Open-Meteo, WeatherKit and QWeather, and the [changelog](https://github.com/pomelo-chuan/pixel-me-icon/blob/main/CHANGELOG.md) for upgrade notes.
+See the [changelog](https://github.com/pomelo-chuan/pixel-me-icon/blob/main/CHANGELOG.md) for upgrade notes.
 
 ## Web
 
-The npm package `@pixel-me/icon` includes two local Iconify collections and a Tailwind CSS plugin. Use [Iconify](#iconify) to choose icons by name at runtime or [Tailwind CSS](#tailwind-css) to generate CSS for the icons in your templates.
+The npm package `@pixel-me/icon` includes two local Iconify collections, standalone SVGs and a Tailwind CSS plugin. Use [Iconify](#iconify) to choose icons by name at runtime or [Tailwind CSS](#tailwind-css) to generate CSS for the icons in your templates.
+
+For individual files, resolve `@pixel-me/icon/svg/pixel/home.svg` or `@pixel-me/icon/svg/smooth/home.svg` with your bundler. Inline the SVG to inherit the surrounding text color.
 
 | Style | Iconify name | Tailwind class |
 | --- | --- | --- |
@@ -77,7 +79,7 @@ Keep the full class names in your templates so Tailwind can detect them. See the
 
 ### SwiftUI and UIKit
 
-In Xcode, add `https://github.com/pomelo-chuan/pixel-me-icon.git` as a package dependency starting at `1.3.1` and select the `PixelMeIcon` product. In SwiftUI, use `PixelMeIcon(.home)` or `PixelMeIcon(.home, style: .smooth)`. See the [iOS guide](https://icon.pixel-me.cc/docs/ios/) for UIKit and Swift Package Manager examples.
+In Xcode, add `https://github.com/pomelo-chuan/pixel-me-icon.git` as a package dependency starting at `1.3.2` and select the `PixelMeIcon` product. In SwiftUI, use `PixelMeIcon(.home)` or `PixelMeIcon(.home, style: .smooth)`. See the [iOS guide](https://icon.pixel-me.cc/docs/ios/) for UIKit and Swift Package Manager examples.
 
 ### Android Views and Compose
 

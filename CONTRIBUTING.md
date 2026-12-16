@@ -28,6 +28,8 @@ npm run test:android   # Compile and link resources with Android SDK 35
 npm pack               # Create a local Web package from the current build
 ```
 
+The build derives `dist/svg/{pixel,smooth}/<name>.svg` from the corresponding Iconify body. It uses `@iconify/tools` to check structure and colors alongside the 16×16 grid and path checks. CI runs `npm run test:web` to verify that the packed SVGs resolve through package exports and match both collections.
+
 The build validates the catalog before writing files. Ajv checks source records, `svg-pathdata` normalizes paths and computes curve extrema, and Iconify Utils checks both collections. The compiler retains the integer Pixel contour tracer and the existing Swift arc subdivision. The platform generators in `tools/generators/` share one compilation per icon. Unchanged drawables and Swift data keep their timestamps.
 
 For website or guide changes, run `npm --prefix website ci` and `npm --prefix website run build`. Keep the four guide translations aligned. For Swift changes, also run `npm run test:ios`. See [website/README.md](website/README.md) for local previews.

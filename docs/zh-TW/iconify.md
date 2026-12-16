@@ -13,6 +13,17 @@
 npm install @pixel-me/icon iconify-icon@^3
 ```
 
+## 獨立 SVG 檔案
+
+從 1.3.2 起，每個圖示都提供 16×16 的 SVG 檔案。可透過支援 SVG 的打包工具匯入，也可直接從安裝目錄複製。
+
+| 樣式 | 匯入路徑 | npm 套件內路徑 |
+| --- | --- | --- |
+| Pixel | `@pixel-me/icon/svg/pixel/home.svg` | `dist/svg/pixel/home.svg` |
+| Smooth | `@pixel-me/icon/svg/smooth/home.svg` | `dist/svg/smooth/home.svg` |
+
+將 `home` 換成任意圖示名稱。內嵌 SVG 透過 `currentColor` 繼承文字顏色。使用 `<img>` 載入的 SVG 不會繼承頁面的文字顏色。
+
 ## 註冊圖示集
 
 在支援 JSON 匯入的打包工具環境中，於瀏覽器進入點渲染 UI 之前註冊所需的風格。若只需要其中一種風格，可省略另一種的匯入與註冊。匯入單一圖示集會包含該風格的全部圖示。

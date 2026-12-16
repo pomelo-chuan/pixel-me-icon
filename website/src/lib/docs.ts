@@ -102,6 +102,12 @@ const DOC_HINTS: Record<
     },
     icon: 'swap',
   },
+  changelog: {
+    order: 6,
+    section: 'Reference',
+    shortTitles: { en: 'Changelog', 'zh-CN': 'Changelog', 'zh-TW': 'Changelog', ja: 'Changelog' },
+    icon: 'history',
+  },
 };
 
 function extractTitle(markdown: string, fallback: string): string {
@@ -127,6 +133,7 @@ function extractDescription(markdown: string): string {
 }
 
 function resolveDocFile(slug: string, locale: Locale): string {
+  if (slug === 'changelog') return resolve(REPO_ROOT, 'CHANGELOG.md');
   const localized = resolve(REPO_ROOT, LOCALE_META[locale].docsDir, `${slug}.md`);
   if (existsSync(localized)) return localized;
   return resolve(REPO_ROOT, LOCALE_META[DEFAULT_LOCALE].docsDir, `${slug}.md`);
@@ -137,6 +144,7 @@ function discoverBaseSlugs(): string[] {
   return readdirSync(baseDir)
     .filter((file) => file.endsWith('.md'))
     .map((file) => file.slice(0, -3))
+    .concat('changelog')
     .sort();
 }
 
@@ -152,7 +160,7 @@ export function getDocsList(locale: Locale = DEFAULT_LOCALE): DocMeta[] {
     const fullPath = resolveDocFile(slug, locale);
     const raw = readFileSync(fullPath, 'utf8');
     const title = extractTitle(raw, slug);
-    const description = extractDescription(raw);
+    const description = slug === 'changelog' ? 'Release history and upgrade notes for Pixel Me Icon.' : extractDescription(raw);
     const hint = DOC_HINTS[slug];
     const relFile = fullPath.startsWith(REPO_ROOT)
       ? fullPath.slice(REPO_ROOT.length + 1)
@@ -188,7 +196,8 @@ export function getRawDocMarkdown(slug: string, locale: Locale = DEFAULT_LOCALE)
   if (!DOC_SLUGS.has(slug)) {
     throw new Error(`Unknown doc slug: "${slug}"`);
   }
-  return readFileSync(resolveDocFile(slug, locale), 'utf8');
+  const raw = readFileSync(resolveDocFile(slug, locale), 'utf8');
+  return slug === 'changelog' ? rewriteRelativeDocLinks(raw, locale, import.meta.env.BASE_URL) : raw;
 }
 
 let processorPromise: ReturnType<typeof createMarkdownProcessor> | null = null;
@@ -213,7 +222,7 @@ function getProcessor() {
 
 function rewriteRelativeDocLinks(markdown: string, locale: Locale, base: string): string {
   return markdown.replace(
-    /\]\((?:\.\/)?([a-z0-9-]+)\.md(#[^)]+)?\)/g,
+    /\]\((?:\.\/)?(?:docs\/)?([a-z0-9-]+)\.md(#[^)]+)?\)/g,
     (match, slug: string, hash: string | undefined) => {
       if (!DOC_SLUGS.has(slug)) return match;
       return `](${localePath(locale, `docs/${slug}`, base)}${hash ?? ''})`;
