@@ -26,7 +26,6 @@ const prompt = labels.prompt + '\n' + new URL(path, Astro.site).href;
 const query = encodeURIComponent(prompt);
 const apps = [
   { name: 'ChatGPT', icon: 'openai', href: 'https://chatgpt.com/?q=' + query },
-  { name: 'Gemini', icon: 'gemini', href: 'https://gemini.google.com/app?prompt=' + query },
   { name: 'Claude', icon: 'claude', href: 'https://claude.ai/new?q=' + query },
 ];
 ---
@@ -39,7 +38,7 @@ const apps = [
   </summary>
   <div class="ai-options">
     {apps.map(({ name, icon, href }) => (
-      <a href={href} target="_blank" rel="noopener noreferrer" data-copy-prompt={icon === 'gemini' ? 'true' : undefined}>
+      <a href={href} target="_blank" rel="noopener noreferrer">
         <Icon name={icon} size={18} />
         <span>{labels.action.replace('{app}', name)}</span>
         <Icon name="arrow-up-right" size={12} />
@@ -106,9 +105,9 @@ const apps = [
     cursor: pointer;
     text-decoration: none;
   }
-  .ai-options span { flex: 1; padding-right: 10px; }
+  .ai-options span { flex: 1; padding-right: 10px; text-align: left; }
   .ai-options :is(a, button):is(:hover, :focus-visible) { background: var(--accent-soft); }
-  .ai-options button { color: var(--muted); }
+  .ai-options [data-copy-prompt] { color: var(--muted); }
   @media (max-width: 480px) {
     .ai-options { right: auto; left: 0; }
   }
