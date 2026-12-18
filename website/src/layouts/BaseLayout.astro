@@ -188,6 +188,8 @@ const toastI18n = ui.toast;
         window.__pmiToast = (message) => {
           const el = document.getElementById('site-toast');
           if (!el) return;
+          const host = document.querySelector('dialog:modal') || document.body;
+          if (el.parentElement !== host) host.append(el);
           el.textContent = message;
           el.classList.add('show');
           clearTimeout(window.__pmiToastTimer);
@@ -208,7 +210,10 @@ const toastI18n = ui.toast;
         const langSelect = document.getElementById('lang-select');
         if (langSelect) {
           langSelect.addEventListener('change', (e) => {
-            window.location.href = e.target.value;
+            const target = new URL(e.target.value, location.href);
+            target.search = location.search;
+            target.hash = location.hash;
+            location.assign(target);
           });
         }
 

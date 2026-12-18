@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "test:explorer": "npm run build && node --test tests/explorer.mjs",
     "predev": "npm --prefix .. run build",
     "prebuild": "npm --prefix .. run build",
     "dev": "astro dev --port 4321",
@@ -12,7 +13,14 @@
     "check": "astro check"
   },
   "dependencies": {
-    "astro": "^5.16.0",
-    "sharp": "0.34.5"
+    "@astrojs/markdown-remark": "7.4.0",
+    "astro": "7.5.2",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/node": "24.19.5",
+    "playwright": "1.66.1",
+    "typescript": "6.0.3"
   }
 }

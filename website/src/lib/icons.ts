@@ -1,9 +1,9 @@
+import { identifiers, toCamelCase } from './snippets';
 import { readdirSync, readFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-export const REPO_ROOT = resolve(__dirname, '../../..');
+// npm runs the site scripts from website/ even when Astro relocates prerender chunks.
+export const REPO_ROOT = resolve(process.cwd(), '..');
 
 interface IconSourceRecord {
   name: string;
@@ -46,14 +46,6 @@ function readRepoFile(relativePath: string): string {
   return readFileSync(resolve(REPO_ROOT, relativePath), 'utf8');
 }
 
-function toSnakeCase(name: string): string {
-  return name.replaceAll('-', '_');
-}
-
-function toCamelCase(name: string): string {
-  return name.replace(/-([a-z0-9])/g, (_, ch: string) => ch.toUpperCase());
-}
-
 function formatGroupLabel(group: string): string {
   if (group === 'ai') return 'AI';
   return group
@@ -94,7 +86,8 @@ const icons: IconEntry[] = sourceRecords.map((src) => {
   groupBuckets.set(group, list);
 
   const camelName = toCamelCase(name);
-  const snake = toSnakeCase(name);
+  const pixelIds = identifiers(name, 'pixel');
+  const smoothIds = identifiers(name, 'smooth');
 
   return {
     name,
@@ -103,14 +96,14 @@ const icons: IconEntry[] = sourceRecords.map((src) => {
     label,
     pixelBody: pixel.body,
     smoothBody: smooth.body,
-    iconifyPixel: `pixel-me-icon:${name}`,
-    iconifySmooth: `pixel-me-icon-smooth:${name}`,
-    tailwindPixel: `icon-[pixel-me-icon--${name}]`,
-    tailwindSmooth: `icon-[pixel-me-icon-smooth--${name}]`,
-    swiftPixel: `PixelMeIcon(.${camelName})`,
-    swiftSmooth: `PixelMeIcon(.${camelName}, style: .smooth)`,
-    androidPixel: `pixel_me_icon_${snake}`,
-    androidSmooth: `pixel_me_icon_smooth_${snake}`,
+    iconifyPixel: pixelIds.iconify,
+    iconifySmooth: smoothIds.iconify,
+    tailwindPixel: pixelIds.tailwind,
+    tailwindSmooth: smoothIds.tailwind,
+    swiftPixel: pixelIds.swift,
+    swiftSmooth: smoothIds.swift,
+    androidPixel: pixelIds.android,
+    androidSmooth: smoothIds.android,
   };
 });
 

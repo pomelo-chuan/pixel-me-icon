@@ -270,8 +270,8 @@ export interface UiText {
     emptyText: string;
     resetFilters: string;
     closeInspector: string;
-    gridToggle: string;
     snippets: string;
+    copyTextLink: string;
     copySvg: string;
     downloadSvg: string;
     catalogNameLabel: string;
@@ -406,8 +406,8 @@ export const UI_TEXT: Record<Locale, UiText> = {
       emptyText: 'No icons match your filter.',
       resetFilters: 'Reset filters',
       closeInspector: 'Close inspector',
-      gridToggle: '16×16 grid & safe area',
       snippets: 'Snippets',
+      copyTextLink: 'Copy .md link for AI',
       copySvg: 'Copy SVG',
       downloadSvg: 'Download .svg',
       catalogNameLabel: 'Icon name',
@@ -535,8 +535,8 @@ export const UI_TEXT: Record<Locale, UiText> = {
       emptyText: '找不到符合条件的图标。',
       resetFilters: '重置筛选条件',
       closeInspector: '关闭详情面板',
-      gridToggle: '显示 16×16 网格与安全区',
       snippets: '代码片段',
+      copyTextLink: '复制供 AI 使用的 .md 链接',
       copySvg: '复制 SVG',
       downloadSvg: '下载 .svg',
       catalogNameLabel: '图标名称',
@@ -664,8 +664,8 @@ export const UI_TEXT: Record<Locale, UiText> = {
       emptyText: '找不到符合條件的圖示。',
       resetFilters: '重設篩選條件',
       closeInspector: '關閉檢視面板',
-      gridToggle: '顯示 16×16 格線與安全區',
       snippets: '程式碼片段',
+      copyTextLink: '複製供 AI 使用的 .md 連結',
       copySvg: '複製 SVG',
       downloadSvg: '下載 .svg',
       catalogNameLabel: '圖示名稱',
@@ -794,8 +794,8 @@ export const UI_TEXT: Record<Locale, UiText> = {
       emptyText: '条件に一致するアイコンがありません。',
       resetFilters: 'フィルタをリセット',
       closeInspector: 'インスペクターを閉じる',
-      gridToggle: '16×16 グリッドとセーフエリアを表示',
       snippets: 'スニペット',
+      copyTextLink: 'AI 用の .md リンクをコピー',
       copySvg: 'SVG をコピー',
       downloadSvg: '.svg をダウンロード',
       catalogNameLabel: 'アイコン名',

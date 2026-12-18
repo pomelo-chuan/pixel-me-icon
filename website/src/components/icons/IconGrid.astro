@@ -1,0 +1,124 @@
+---
+import Icon from '../Icon.astro';
+import { getUi, type Locale } from '../../lib/i18n';
+import { ICONS } from '../../lib/icons';
+interface Props { locale: Locale }
+const ui = getUi(Astro.props.locale);
+---
+
+  <div class="icon-grid" id="icon-grid">
+    {ICONS.map((item) => (
+      <button
+        type="button"
+        class="icon-card"
+        data-name={item.name}
+        data-label={item.label || undefined}
+        data-group={item.group}
+      >
+        <span class="pair">
+          <span class="stage pixel" title="Pixel">
+            <Icon name={item.name} style="pixel" size={32} />
+          </span>
+          <span class="stage smooth" title="Smooth">
+            <Icon name={item.name} style="smooth" size={32} />
+          </span>
+        </span>
+        <span class="card-name">{item.name}</span>
+      </button>
+    ))}
+  </div>
+
+  <div class="empty-state" id="empty-state" hidden>
+    <Icon name="search" size={32} />
+    <p>{ui.icons.emptyText}</p>
+    <button type="button" class="btn btn-sm" id="reset-filters">{ui.icons.resetFilters}</button>
+  </div>
+
+<style>
+  .icon-grid {
+    --icon-size: 32px;
+    --stage-size: calc(var(--icon-size) * 1.5 + 12px);
+    --card-min: calc(2 * var(--stage-size) + 30px);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--card-min)), 1fr));
+    gap: clamp(8px, calc(var(--icon-size) * 0.375), 12px);
+  }
+
+  .icon-grid[hidden], .icon-card[hidden],
+  .icon-grid[data-variant="pixel"] .smooth,
+  .icon-grid[data-variant="smooth"] .pixel {
+    display: none;
+  }
+
+  .stage :global(svg) {
+    width: var(--icon-size);
+    height: var(--icon-size);
+  }
+
+  .icon-card {
+    font: inherit;
+    color: inherit;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: calc(4px + var(--icon-size) * 0.1875) 8px;
+    scroll-margin-top: 110px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+    transition: border-color 0.12s, transform 0.12s, box-shadow 0.12s;
+  }
+
+  .icon-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .icon-card.selected {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 26%, transparent);
+  }
+
+  .icon-card .pair {
+    display: flex;
+    gap: 8px;
+  }
+
+  .icon-card .stage {
+    width: var(--stage-size);
+    height: var(--stage-size);
+    border-radius: 9px;
+    background: var(--well);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-strong);
+  }
+
+  .icon-grid:not([data-variant="smooth"]) .stage.smooth {
+    color: var(--accent);
+  }
+
+  .icon-card .card-name {
+    overflow-wrap: anywhere;
+    max-width: 100%;
+    font: 600 12px/1.2 var(--mono);
+    color: var(--ink-strong);
+    text-align: center;
+  }
+
+  .empty-state {
+    padding: 56px 20px;
+    text-align: center;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+  }
+
+  .empty-state p {
+    margin: 12px 0 16px;
+  }
+</style>

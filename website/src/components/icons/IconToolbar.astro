@@ -1,0 +1,180 @@
+---
+import Icon from '../Icon.astro';
+import { formatGroupLabel, getUi, LOCALES, type Locale } from '../../lib/i18n';
+import { CATEGORIES, PROJECT_META } from '../../lib/icons';
+interface Props { locale: Locale }
+const ui = getUi(Astro.props.locale);
+---
+
+  <div class="toolbar">
+    <div class="search-box">
+      <span class="search-icon"><Icon name="search" size={15} /></span>
+      <input
+        id="icon-search"
+        type="search"
+        placeholder={ui.icons.searchPlaceholder}
+        aria-label={ui.icons.searchPlaceholder}
+        autocomplete="off"
+      />
+    </div>
+
+    <div class="toolbar-controls">
+      <div class="seg" id="variant-seg" role="group" aria-label="Style">
+        <button type="button" data-variant="compare" class="active">{ui.icons.compare}</button>
+        <button type="button" data-variant="pixel">Pixel</button>
+        <button type="button" data-variant="smooth">Smooth</button>
+      </div>
+
+      <div class="seg" id="size-seg" role="group" aria-label="Preview size">
+        <button type="button" data-size="16">16</button>
+        <button type="button" data-size="20">20</button>
+        <button type="button" data-size="24">24</button>
+        <button type="button" data-size="32" class="active">32</button>
+        <button type="button" data-size="48">48</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-bar" id="cat-bar" role="group" aria-label="Filter by category">
+    <button type="button" class="cat-pill active" data-group="all">
+      <span>{ui.icons.all}</span> <span>{PROJECT_META.iconCount}</span>
+    </button>
+    {CATEGORIES.map((cat) => (
+      <button type="button" class="cat-pill" data-group={cat.id}
+        data-labels={LOCALES.map(locale => formatGroupLabel(cat.id, locale)).join('\n')}>
+        <span>{formatGroupLabel(cat.id, Astro.props.locale)}</span> <span>{cat.count}</span>
+      </button>
+    ))}
+  </div>
+
+<style>
+  .toolbar {
+    position: sticky;
+    top: calc(var(--nav-h) + 10px);
+    z-index: 20;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    background: color-mix(in srgb, var(--card) 94%, transparent);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .search-box {
+    position: relative;
+    flex: 1 1 240px;
+    max-width: 420px;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 8px 12px 8px 34px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--ink-strong);
+    font: 500 13.5px/1.3 var(--sans);
+    outline: none;
+  }
+
+  .search-box input:focus {
+    border-color: var(--accent);
+  }
+
+  .toolbar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .cat-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+
+  .cat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.12s, background 0.12s, color 0.12s;
+  }
+
+  .cat-pill span:last-child {
+    font: 600 11px/1 var(--mono);
+    opacity: 0.72;
+  }
+
+  .cat-pill:hover {
+    border-color: var(--accent);
+    color: var(--ink-strong);
+  }
+
+  .cat-pill.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+
+  @media (max-width: 680px) {
+    .toolbar {
+      padding: 8px;
+      gap: 8px;
+    }
+
+    .search-box {
+      flex-basis: 100%;
+      max-width: none;
+    }
+
+    .toolbar-controls {
+      width: 100%;
+      flex-wrap: nowrap;
+      gap: 6px;
+    }
+
+    .toolbar-controls .seg {
+      flex: 1 0 auto;
+    }
+
+    .toolbar-controls button {
+      flex: 1 0 auto;
+      padding: 8px 3px;
+    }
+  }
+
+  @media (max-width: 374px) {
+    .toolbar-controls button {
+      padding-inline: 1px;
+      font-size: 11px;
+    }
+    .toolbar-controls .seg {
+      gap: 0;
+    }
+  }
+</style>
