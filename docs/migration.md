@@ -1,5 +1,9 @@
 # Migration guide
 
+## From 1.3.3 to 1.3.4
+
+Both styles gain 77 weather and lifestyle icons. Existing names and imports stay the same. Refresh custom Iconify subsets and copied Android resources to include the new icons. Handle the new cases in exhaustive Swift switches over `PixelMeIconGlyph`.
+
 ## From 1.3.2 to 1.3.3
 
 Both styles gain 58 icons. Existing names and imports stay the same. Refresh custom Iconify subsets and copied Android resources to include the new icons. Handle the new cases in exhaustive Swift switches over `PixelMeIconGlyph`.
