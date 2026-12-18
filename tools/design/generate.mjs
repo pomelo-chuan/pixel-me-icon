@@ -142,7 +142,25 @@ const interfaceAndLifestyle = [
   'heart-half', 'coin', 'castle', 'crystal', 'tent', 'campfire',
   'island', 'cabin', 'rainbow', 'planet',
 ];
-const orderedNames = [...interfaceAndLifestyle, ...aiBrands, ...weather, ...additions, ...originalNames];
+const weatherDetails = [
+  'cloud-sun-light', 'cloud-moon-light', 'cloud-sun-rain-heavy', 'cloud-sun-sleet', 'cloud-moon-rain-heavy', 'cloud-moon-sleet',
+  'cloud-rain-storm', 'cloud-rain-extreme', 'cloud-lightning-heavy', 'fog-dense', 'haze-heavy', 'frost',
+  'shirt', 'sunglasses', 'car-wash', 'running', 'mask', 'pollen',
+  'laundry', 'fishing', 'medicine', 'sunscreen', 'window-open', 'mosquito',
+  'cold-wave', 'drought', 'wildfire', 'landslide', 'road-ice', 'tsunami',
+  'strong-wind', 'lightning-alert', 'map', 'locate', 'satellite', 'satellite-dish',
+  'route', 'isobars', 'wind-flow', 'cloud-cover', 'cloud-height', 'snow-depth',
+  'snowfall', 'solar-radiation', 'daylight', 'water-temperature', 'tide',
+];
+const weatherApp = [
+  'cloud-sun-lightning', 'cloud-sun-fog', 'cloud-sun-drizzle', 'cloud-moon-lightning', 'cloud-moon-fog', 'cloud-moon-drizzle',
+  'humidity', 'dew-point', 'feels-like', 'visibility', 'celsius', 'fahrenheit',
+  'radar', 'wind-direction', 'windsock', 'umbrella', 'cloud-alert', 'flood',
+  'waves', 'heatwave', 'moonrise', 'moonset', 'moon-new', 'moon-waxing-crescent',
+  'moon-first-quarter', 'moon-waxing-gibbous', 'moon-full', 'moon-waning-gibbous', 'moon-last-quarter', 'moon-waning-crescent',
+];
+const weatherAndLifestyle = [...weatherDetails, ...weatherApp];
+const orderedNames = [...weatherAndLifestyle, ...interfaceAndLifestyle, ...aiBrands, ...weather, ...additions, ...originalNames];
 const iconMap = new Map(loadAndValidateIcons().map(icon => [icon.name, icon]));
 if (new Set(orderedNames).size !== iconMap.size || orderedNames.length !== iconMap.size ||
     orderedNames.some(name => !iconMap.has(name))) {
@@ -408,7 +426,7 @@ const M = 48;
 const CW = W - M * 2;
 
 const doc = { version: '2.8', children: [] };
-const sheetTitle = 'Pixel Me Icon 1.3.3 · Pixel and Smooth';
+const sheetTitle = 'Pixel Me Icon 1.3.4 · Pixel and Smooth';
 const sheet = frame(doc, sheetTitle, 0, 0, W, 3200, C.paper);
 
 // ----- HEADER -----
@@ -546,7 +564,7 @@ y += specH + 38;
 
 // ----- SECTION 02: ALL ICONS SIDE-BY-SIDE MATRIX -----
 mono(sheet, `02   /   COMPLETE ${iconMap.size}-ICON SIDE-BY-SIDE CATALOG  (PIXEL  ×  SMOOTH 1:1)`, M, y, 11.5, C.green, true);
-text(sheet, `New in 1.3.3 · Interface and lifestyle · ${interfaceAndLifestyle.length} icons`, M, y + 18, 22, C.ink, true);
+text(sheet, `New in 1.3.4 · Weather and lifestyle · ${weatherAndLifestyle.length} icons`, M, y + 18, 22, C.ink, true);
 
 sourceBadge(sheet, '共用', W - M - 276, y + 22);
 text(sheet, 'iOS+Web', W - M - 222, y + 23, 11, C.muted);
@@ -569,6 +587,11 @@ function drawCatalog(names, parent = sheet, top = y) {
   });
   y += Math.ceil(names.length / cols) * (cardH + rowGap) - rowGap + 38;
 }
+const weatherAndLifestyleH = Math.ceil(weatherAndLifestyle.length / cols) * (cardH + rowGap) - rowGap;
+const weatherAndLifestyleBoard = frame(sheet, '1.3.4 · Weather and lifestyle', 0, y - 2, W, weatherAndLifestyleH + 4, C.paper);
+drawCatalog(weatherAndLifestyle, weatherAndLifestyleBoard, 2);
+text(sheet, `New in 1.3.3 · Interface and lifestyle · ${interfaceAndLifestyle.length} icons`, M, y, 22, C.ink, true);
+y += 40;
 drawCatalog(interfaceAndLifestyle);
 text(sheet, `New in 1.3.2 · AI brands · ${aiBrands.length} icons`, M, y, 22, C.ink, true);
 y += 40;

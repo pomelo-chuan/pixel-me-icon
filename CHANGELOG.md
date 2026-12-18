@@ -6,6 +6,27 @@ This log follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). For r
 
 ## [Unreleased]
 
+## [1.3.4] - 2026-12-18
+
+### Added
+
+- Added 77 weather and lifestyle icons in both Pixel and Smooth, bringing the catalog to 583 names.
+
+| Use case | New icons |
+| --- | --- |
+| Day and night forecasts | `cloud-moon-drizzle`, `cloud-moon-fog`, `cloud-moon-light`, `cloud-moon-lightning`, `cloud-moon-rain-heavy`, `cloud-moon-sleet`, `cloud-sun-drizzle`, `cloud-sun-fog`, `cloud-sun-light`, `cloud-sun-lightning`, `cloud-sun-rain-heavy`, `cloud-sun-sleet` |
+| Moon phases and daylight | `daylight`, `moon-first-quarter`, `moon-full`, `moon-last-quarter`, `moon-new`, `moon-waning-crescent`, `moon-waning-gibbous`, `moon-waxing-crescent`, `moon-waxing-gibbous`, `moonrise`, `moonset` |
+| Maps and radar | `isobars`, `locate`, `map`, `radar`, `route`, `satellite-dish`, `satellite`, `wind-flow` |
+| Temperature and moisture | `celsius`, `dew-point`, `fahrenheit`, `feels-like`, `frost`, `humidity`, `snow-depth`, `snowfall` |
+| Water and tides | `tide`, `water-temperature`, `waves` |
+| Severe weather and hazards | `cloud-alert`, `cold-wave`, `drought`, `flood`, `heatwave`, `landslide`, `lightning-alert`, `road-ice`, `strong-wind`, `tsunami`, `wildfire` |
+| Forecast conditions | `cloud-cover`, `cloud-height`, `cloud-lightning-heavy`, `cloud-rain-extreme`, `cloud-rain-storm`, `fog-dense`, `haze-heavy`, `solar-radiation`, `visibility`, `wind-direction`, `windsock` |
+| Daily activities and health | `car-wash`, `fishing`, `laundry`, `mask`, `medicine`, `mosquito`, `pollen`, `running`, `shirt`, `sunglasses`, `sunscreen`, `umbrella`, `window-open` |
+
+### Upgrading from 1.3.3
+
+Refresh custom Iconify subsets and copied Android resources to include the new icons. Update exhaustive Swift switches over `PixelMeIconGlyph` to handle the new cases.
+
 ## [1.3.3] - 2026-12-16
 
 ### Added
@@ -108,7 +129,8 @@ Refresh any copied Android drawables or custom Iconify subsets and review snapsh
 
 Users of the earlier Web bundle and sprites can follow the [migration guide](docs/migration.md).
 
-[Unreleased]: https://github.com/pomelo-chuan/pixel-me-icon/compare/v1.3.3...HEAD
+[Unreleased]: https://github.com/pomelo-chuan/pixel-me-icon/compare/v1.3.4...HEAD
+[1.3.4]: https://github.com/pomelo-chuan/pixel-me-icon/compare/v1.3.3...v1.3.4
 [1.3.3]: https://github.com/pomelo-chuan/pixel-me-icon/compare/v1.3.2...v1.3.3
 [1.3.2]: https://github.com/pomelo-chuan/pixel-me-icon/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/pomelo-chuan/pixel-me-icon/compare/v1.3.0...v1.3.1

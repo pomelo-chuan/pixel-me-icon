@@ -4,10 +4,10 @@
 
 ## パッケージを追加する
 
-Xcode の **File → Add Package Dependencies** で下記の URL を入力し、1.3.3 以降の 1.x を選択します。Swift Package Manager では次の依存関係を追加します。
+Xcode の **File → Add Package Dependencies** で下記の URL を入力し、1.3.4 以降の 1.x を選択します。Swift Package Manager では次の依存関係を追加します。
 
 ```swift
-.package(url: "https://github.com/pomelo-chuan/pixel-me-icon.git", from: "1.3.3")
+.package(url: "https://github.com/pomelo-chuan/pixel-me-icon.git", from: "1.3.4")
 ```
 
 利用する各ターゲットの `dependencies` に次の製品を追加します。
