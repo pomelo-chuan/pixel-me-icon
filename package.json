@@ -1,7 +1,7 @@
 {
   "name": "@pixel-me/icon",
   "version": "1.3.4",
-  "description": "Monochrome 16×16 icons for Iconify, Tailwind CSS, iOS and Android in Pixel and Smooth styles.",
+  "description": "Free, open-source 16×16 pixel art icons in SVG for Iconify, Tailwind CSS, SwiftUI, iOS and Android. Includes Pixel and Smooth styles.",
   "author": "pomelo-chuan",
   "homepage": "https://icon.pixel-me.cc/",
   "repository": {
@@ -63,7 +63,22 @@
     "pixel-art",
     "pixel-icons",
     "icon-set",
-    "icon-library"
+    "icon-library",
+    "pixelart",
+    "pixel-art-icons",
+    "svg",
+    "svg-icons",
+    "icon-pack",
+    "retro",
+    "8bit",
+    "像素",
+    "像素图标",
+    "像素风图标",
+    "ドット絵",
+    "ドット絵アイコン",
+    "ピクセルアート",
+    "ピクセルアイコン",
+    "アイコンセット"
   ],
   "license": "MIT",
   "peerDependencies": {

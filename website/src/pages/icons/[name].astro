@@ -1,0 +1,9 @@
+---
+import IconDetail from '../../components/views/IconDetail.astro';
+import { ICONS } from '../../lib/icons';
+
+export function getStaticPaths() {
+  return ICONS.map(icon => ({ params: { name: icon.name }, props: { icon } }));
+}
+---
+<IconDetail icon={Astro.props.icon} locale="en" />

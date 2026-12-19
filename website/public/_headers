@@ -7,3 +7,7 @@
 
 /iconify/*
   Access-Control-Allow-Origin: *
+
+/svg/*
+  Cache-Control: public, max-age=86400
+  Access-Control-Allow-Origin: *

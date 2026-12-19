@@ -36,7 +36,8 @@ const copyMdMsg = ui.toast.copiedMd;
 const loadMdFailedMsg = ui.toast.loadMdFailed;
 ---
 
-<BaseLayout title={title} description={description} activeNav="docs" locale={locale}>
+<BaseLayout title={currentSlug === 'overview' ? ui.docs.guideTitle : title} description={description}
+  activeNav="docs" locale={locale} info={{ article: currentSlug !== 'overview' }}>
   <div class="docs-shell">
     <aside class="docs-sidebar" aria-label="Documentation">
       <div class="sidebar-group">

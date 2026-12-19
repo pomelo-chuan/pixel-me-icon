@@ -1,6 +1,11 @@
 # Pixel Me Icon
 
-Pixel Me Icon provides monochrome 16×16 icons in Pixel and Smooth styles. Use the same names across Web, iOS and Android.
+Pixel Me Icon is a free, open-source library of **16×16 pixel art icons** for Web, iOS and Android. Each monochrome icon comes in Pixel and Smooth styles and keeps the same name across platforms.
+
+[![npm version](https://img.shields.io/npm/v/@pixel-me/icon)](https://www.npmjs.com/package/@pixel-me/icon)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/pomelo-chuan/pixel-me-icon/blob/main/LICENSE)
+
+Copy an SVG from the icon browser or use the library with Iconify, Tailwind CSS, SwiftUI, UIKit or Android VectorDrawable.
 
 [Browse icons](https://icon.pixel-me.cc/icons/) · [npm package](https://www.npmjs.com/package/@pixel-me/icon) · [GitHub Releases](https://github.com/pomelo-chuan/pixel-me-icon/releases)
 

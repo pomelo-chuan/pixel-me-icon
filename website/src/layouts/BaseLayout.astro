@@ -12,6 +12,7 @@ import {
   type Locale,
 } from '../lib/i18n';
 import { ICON_MAP, PROJECT_META } from '../lib/icons';
+import { structuredData, type PageInfo } from '../lib/structured-data';
 
 interface Props {
   title: string;
@@ -19,6 +20,7 @@ interface Props {
   activeNav?: 'home' | 'docs' | 'icons';
   locale?: Locale;
   is404?: boolean;
+  info?: PageInfo;
 }
 
 const {
@@ -68,6 +70,9 @@ const toastI18n = ui.toast;
     {is404 ? <meta name="robots" content="noindex" /> : (
       <>
         <link rel="canonical" href={canonical} />
+        <script type="application/ld+json" is:inline set:html={JSON.stringify(
+          structuredData(canonical, locale, title, pageDesc, activeNav, Astro.props.info ?? {})
+        ).replaceAll('<', '\\u003c')} />
         {langOptions.map((opt) => (
           <link rel="alternate" hreflang={opt.htmlLang} href={new URL(opt.href, Astro.site)} />
         ))}

@@ -12,6 +12,10 @@
   --accent-soft: #e6efe9;
   --accent-ink: #ffffff;
   --code-bg: #f1efe6;
+  --syntax-type: #7643a6;
+  --syntax-key: #155c9e;
+  --syntax-value: #11684c;
+  --syntax-number: #a44312;
   --shadow-sm: 0 1px 2px rgba(23, 40, 34, 0.05);
   --shadow-md: 0 8px 24px rgba(23, 40, 34, 0.08);
   --shadow-lg: 0 20px 50px rgba(23, 40, 34, 0.16);
@@ -37,6 +41,10 @@
   --accent-soft: #243b31;
   --accent-ink: #13211c;
   --code-bg: #121d19;
+  --syntax-type: #d6afff;
+  --syntax-key: #8ccaff;
+  --syntax-value: #8fe1b6;
+  --syntax-number: #ffb783;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
   --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.3);
   --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.5);
@@ -461,6 +469,11 @@ svg {
 }
 
 /* Footer */
+code .syntax-type { color: var(--syntax-type); }
+code .syntax-key { color: var(--syntax-key); }
+code .syntax-value { color: var(--syntax-value); }
+code .syntax-number { color: var(--syntax-number); }
+
 .site-footer {
   margin-top: 64px;
   border-top: 1px solid var(--line);
@@ -470,13 +483,13 @@ svg {
 .site-footer-inner {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 24px;
+  padding: 40px 24px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
 }
 

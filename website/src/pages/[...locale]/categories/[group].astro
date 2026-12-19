@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import IconGrid from '../../../components/icons/IconGrid.astro';
+import Icon from '../../../components/Icon.astro';
+import { CATEGORIES } from '../../../lib/icons';
+import { groupContext } from '../../../lib/icon-context';
+import { DEFAULT_LOCALE, LOCALES, formatGroupLabel, getUi, localePath } from '../../../lib/i18n';
+
+export function getStaticPaths() {
+  return LOCALES.flatMap(locale => CATEGORIES.map(({ id, count }) => ({
+    params: { locale: locale === DEFAULT_LOCALE ? undefined : locale, group: id },
+    props: { locale, id, count },
+  })));
+}
+
+const { locale, id, count } = Astro.props;
+const ui = getUi(locale);
+const label = formatGroupLabel(id, locale);
+const title = ui.icons.categoryTitle(label);
+const context = groupContext(id, locale);
+---
+<BaseLayout locale={locale} activeNav="icons" title={title} info={{ category: { id, label } }}
+  description={ui.icons.categoryDescription(label, count, context)}>
+  <main>
+    <a href={localePath(locale, 'icons')}><Icon name="arrow-left" size={18} />{ui.nav.icons}</a>
+    <h1>{title} <small>{count}</small></h1>
+    <p>{ui.icons.context(context)}</p>
+    <IconGrid locale={locale} group={id} />
+  </main>
+</BaseLayout>
+
+<style>
+  main { max-width: 1240px; margin: auto; padding: 32px 24px 0; }
+  a { display: inline-flex; gap: 8px; align-items: center; color: var(--muted); }
+  h1 { font-size: 26px; margin: 16px 0 6px; }
+  small, p { color: var(--muted); font-size: 15px; }
+  p { margin: 0 0 24px; }
+</style>

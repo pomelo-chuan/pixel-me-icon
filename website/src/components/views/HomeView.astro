@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../Icon.astro';
 import { getDocsList, renderCodeSnippet } from '../../lib/docs';
 import { DEFAULT_LOCALE, getUi, localePath, withBase, type Locale } from '../../lib/i18n';
-import { ICON_MAP, PROJECT_META } from '../../lib/icons';
+import { ICON_MAP } from '../../lib/icons';
 
 interface Props {
   locale?: Locale;
@@ -138,7 +138,7 @@ const llmEndpoints = [
 ];
 ---
 
-<BaseLayout title={PROJECT_META.displayName} activeNav="home" locale={locale}>
+<BaseLayout title={ui.siteTitle} activeNav="home" locale={locale}>
   <section class="hero pixel-bg">
     <div class="container hero-grid">
       <div class="hero-copy">

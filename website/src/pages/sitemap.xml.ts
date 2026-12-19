@@ -1,11 +1,14 @@
 import type { APIRoute } from 'astro';
 import { getDocsList } from '../lib/docs';
+import { CATEGORIES, ICONS } from '../lib/icons';
 import { LOCALES, localePath } from '../lib/i18n';
 
 export const GET: APIRoute = ({ site }) => {
   const entries = LOCALES.flatMap((locale) => {
     const guides = getDocsList(locale).map(({ slug }) => `docs/${slug}`);
-    return ['', 'icons', 'docs', ...guides].map((path) => {
+    const details = ICONS.map(({ name }) => `icons/${name}`);
+    const categories = CATEGORIES.map(({ id }) => `categories/${id}`);
+    return ['', 'icons', 'docs', ...guides, ...categories, ...details].map((path) => {
       const url = new URL(localePath(locale, path), site);
       return `  <url><loc>${url.href.replaceAll('&', '&amp;')}</loc></url>`;
     });

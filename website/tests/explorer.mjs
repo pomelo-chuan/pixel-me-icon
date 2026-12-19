@@ -40,77 +40,103 @@ async function open(t, path, width = 1280) {
   return page;
 }
 
-test('filters, selection and history keep the same rendered cards', async t => {
+test('search aliases lead to localized categories and both published SVGs', async t => {
+  const p = await open(t, '/zh-CN/icons/', 375);
+  await p.fill('#icon-search', '放大镜');
+  await p.click('[data-name="search"]');
+  await p.waitForURL('**/icons/search/');
+  const graph = async () => JSON.parse(await p.textContent('script[type="application/ld+json"]'))['@graph'];
+  const [detail] = await graph();
+  assert.match(detail.description, /放大镜/);
+  assert.equal(detail.description, await p.getAttribute('meta[name="description"]', 'content'));
+  assert.equal(detail.url, await p.getAttribute('link[rel="canonical"]', 'href'));
+  assert.equal(detail.image.length, 2);
+  for (const [index, image] of detail.image.entries()) {
+    const path = new URL(image.contentUrl).pathname;
+    assert.equal(path, await p.locator('a[download]').nth(index).getAttribute('href'));
+    const response = await p.request.get(path);
+    assert.match(response.headers()['content-type'], /^image\/svg\+xml/);
+    assert.match(await response.text(), /viewBox="0 0 16 16"/);
+  }
+  await p.click('.crumbs a:last-child');
+  await p.waitForURL('**/zh-CN/categories/view/');
+  assert.equal((await graph())[0]['@type'], 'CollectionPage');
+  assert.equal(await p.locator('.icon-card:not([data-group="view"])').count(), 0);
+  assert.ok(await p.isVisible('[data-name="search"]'));
+});
+
+test('localized cards open static details directly', async t => {
+  const p = await open(t, '/zh-CN/icons/?q=heart', 375);
+  const heart = p.locator('.icon-card[data-name="heart"]');
+  const path = '/zh-CN/icons/heart/';
+  assert.equal(await heart.getAttribute('href'), path);
+  await heart.click();
+  await p.waitForURL('**' + path);
+  assert.match(await p.textContent('h1'), /爱心/);
+  await p.click('[data-md-link]');
+  assert.equal(await p.evaluate(() => window.copied), baseURL + '/icons/heart.md');
+  assert.equal(p.url(), baseURL + path);
+  assert.equal(new URL(await p.getAttribute('link[rel=canonical]', 'href')).pathname, path);
+  assert.equal(await p.locator('.preview').count(), 2);
+  assert.equal(await p.locator('.example pre code:has(.syntax-value)').count(), 10);
+  await p.locator('[data-snippet]').nth(1).click();
+  assert.equal(await p.evaluate(() => window.copied), '<iconify-icon icon="pixel-me-icon:heart" width="16"></iconify-icon>');
+  assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await p.locator('[data-svg]').first().click();
+  assert.match(await p.evaluate(() => window.copied), /^<svg .*width="16"/);
+  await p.locator('[data-snippet]').last().click();
+  assert.equal(await p.evaluate(() => window.copied), 'R.drawable.pixel_me_icon_smooth_heart');
+  const download = p.waitForEvent('download');
+  await p.locator('a[download]').last().click();
+  assert.equal((await download).suggestedFilename(), 'heart-smooth.svg');
+});
+
+test('back arrow restores catalog filters', async t => {
   const p = await open(t, '/icons/?q=clock&ref=test');
-  const home = p.locator('.icon-card[data-name="home"]');
-  const original = await home.elementHandle();
   await p.fill('#icon-search', 'home');
   await p.click('.cat-pill[data-group="navigation"]');
-  await home.click();
-  assert.equal(new URL(p.url()).search, '?q=home&ref=test&group=navigation&icon=home');
-  assert.ok(await original.evaluate(el => el.isConnected));
-  const grid = await p.locator('#icon-grid').boundingBox();
-  const inspector = await p.locator('dialog').boundingBox();
-  assert.ok(grid.x + grid.width < inspector.x);
-  await p.goBack();
-  assert.equal(await p.locator('dialog').isVisible(), false);
-  await p.goForward();
-  await p.reload();
-  assert.equal(await p.locator('.icon-card.selected:visible').getAttribute('data-name'), 'home');
+  const filtered = p.url();
+  await p.click('.icon-card[data-name="home"]');
+  await p.waitForURL('**/icons/home/');
+  await p.click('.crumbs .back');
+  await p.waitForURL(filtered);
+  assert.equal(await p.inputValue('#icon-search'), 'home');
+  assert.equal(await p.locator('.cat-pill.active').getAttribute('data-group'), 'navigation');
   await p.fill('#icon-search', 'no-results-xyz');
   assert.ok(await p.isVisible('#empty-state'));
   await p.click('#reset-filters');
   assert.equal(new URL(p.url()).search, '?ref=test');
 });
 
-test('history keeps the selected card visible across grid reflows', async t => {
+test('legacy selection links open details and return to the list', async t => {
   const p = await open(t, '/icons/?icon=clock', 1024);
-  const checkPosition = async () => {
-    await p.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-    const card = await p.locator('[data-name="clock"]').boundingBox();
-    const toolbar = await p.locator('.toolbar').boundingBox();
-    assert.ok(card.y >= toolbar.y + toolbar.height && card.y + card.height <= p.viewportSize().height + 1);
-  };
-  await p.waitForSelector('dialog[open]');
-  await checkPosition();
-  await p.click('#drawer-close');
-  await checkPosition();
-  await p.goBack();
-  await p.waitForSelector('dialog[open]');
-  await checkPosition();
-  await p.goForward();
-  await p.waitForSelector('dialog', { state: 'hidden' });
-  await checkPosition();
+  await p.waitForURL('**/icons/clock/');
+  await p.click('.crumbs .back');
+  await p.waitForURL('**/icons/');
 });
 
-test('switching locales preserves localized filters and selection', async t => {
-  const p = await open(t, '/zh-CN/icons/?q=时间&group=time&icon=clock&ref=test');
+test('switching locales preserves localized filters', async t => {
+  const p = await open(t, '/zh-CN/icons/?q=时间&group=time&ref=test');
   const search = new URL(p.url()).search;
   for (const path of ['/icons/', '/ja/icons/', '/zh-TW/icons/', '/zh-CN/icons/']) {
     await p.selectOption('#lang-select', path);
     await p.waitForURL(url => url.pathname === path);
-    await p.waitForSelector('dialog[open]');
     assert.equal(new URL(p.url()).search, search);
     assert.equal(await p.inputValue('#icon-search'), '时间');
     assert.equal(await p.locator('.cat-pill.active').getAttribute('data-group'), 'time');
-    assert.equal(await p.locator('#insp-name').textContent(), 'clock');
+    assert.ok(await p.isVisible('[data-name="clock"]'));
   }
 });
 
 test('style, size, highlighted source, clipboard and text endpoint agree', async t => {
-  const p = await open(t, '/zh-CN/icons/?icon=clock');
+  const p = await open(t, '/zh-CN/icons/?q=clock');
   await p.click('#variant-seg [data-variant="smooth"]');
   await p.click('#size-seg [data-size="20"]');
-  assert.equal(await p.locator('.selected .stage:visible svg').evaluate(el => el.getBoundingClientRect().width), 20);
-  assert.equal(await p.locator('#insp-style-seg .active').textContent(), 'Smooth');
-  const row = p.locator('.snippet-row').nth(1);
-  await row.locator('button').click();
-  assert.equal(await p.evaluate(() => window.copied), '<iconify-icon icon="pixel-me-icon-smooth:clock" width="20"></iconify-icon>');
-  assert.ok(await row.locator('.syntax-value').count());
-  await p.click('#insp-copy-svg');
+  assert.equal(await p.locator('[data-name="clock"] .stage:visible svg').evaluate(el => el.getBoundingClientRect().width), 20);
+  await p.click('[data-name="clock"]');
+  await p.locator('[data-svg]').last().click();
   assert.match(await p.evaluate(() => window.copied), /^<svg .*width="16".*stroke=/s);
-  assert.equal(await p.locator('#insp-copy-link span').last().innerText(), '复制 .md');
-  await p.click('#insp-copy-link');
+  await p.click('[data-md-link]');
   assert.equal(await p.locator('body > #site-toast.show').innerText(), '已复制到剪贴板');
   const link = await p.evaluate(() => window.copied);
   assert.equal(link, baseURL + '/icons/clock.md');
@@ -132,24 +158,9 @@ test('localized mobile controls fit in one row', async t => {
   }
 });
 
-test('mobile modal preserves scroll, supports dismissal and switches to desktop', async t => {
-  const p = await open(t, '/zh-CN/icons/', 375);
-  const card = p.locator('.icon-card[data-name="clock"]');
-  await card.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
-  const y = await p.evaluate(() => scrollY);
-  await card.click();
-  await p.waitForSelector('dialog:modal');
-  await p.click('#insp-copy-link');
-  assert.equal(await p.locator('dialog:modal #site-toast.show').innerText(), '已复制到剪贴板');
-  await p.waitForSelector('#site-toast.show', { state: 'detached' });
-  await p.mouse.click(4, 120);
-  await p.waitForSelector('dialog', { state: 'hidden' });
-  assert.equal(await p.evaluate(() => scrollY), y);
-  await card.click();
-  await p.keyboard.press('Escape');
-  await p.waitForSelector('dialog', { state: 'hidden' });
-  await card.click();
-  await p.setViewportSize({ width: 1280, height: 800 });
-  await p.waitForSelector('dialog[open]:not(:modal)');
-  assert.equal(await p.locator('#insp-name').textContent(), 'clock');
+test('mobile back arrow works on a direct visit', async t => {
+  const p = await open(t, '/zh-CN/icons/alarm-clock/', 375);
+  await p.click('.crumbs .back svg');
+  await p.waitForURL('**/zh-CN/icons/');
+  assert.equal(await p.locator('#inspector-drawer').count(), 0);
 });

@@ -164,6 +164,7 @@ export function formatGroupLabel(group: string, locale: Locale = 'en'): string {
 }
 
 export interface UiText {
+  siteTitle: string;
   siteDescription: string;
   nav: {
     docs: string;
@@ -217,6 +218,7 @@ export interface UiText {
     };
   };
   docs: {
+    guideTitle: string;
     overviewTitle: string;
     overviewNav: string;
     overviewDesc: string;
@@ -261,7 +263,7 @@ export interface UiText {
     };
   };
   icons: {
-    title: string;
+    title: (icons: number) => string;
     description: (icons: number) => string;
     subtitle: (icons: number, categories: number) => string;
     searchPlaceholder: string;
@@ -271,6 +273,12 @@ export interface UiText {
     resetFilters: string;
     closeInspector: string;
     snippets: string;
+    details: string;
+    detailTitle: (name: string) => string;
+    detailDescription: (name: string, context: string) => string;
+    context: (context: string) => string;
+    categoryTitle: (group: string) => string;
+    categoryDescription: (group: string, count: number, context: string) => string;
     copyTextLink: string;
     copySvg: string;
     downloadSvg: string;
@@ -281,8 +289,9 @@ export interface UiText {
 
 export const UI_TEXT: Record<Locale, UiText> = {
   en: {
+    siteTitle: 'Free Open-Source 16×16 Pixel Icons',
     siteDescription:
-      'Monochrome 16×16 icons for Iconify, Tailwind CSS, iOS and Android in Pixel and Smooth styles.',
+      'Explore free 16×16 pixel art icons in Pixel and Smooth styles. Use SVG, Iconify, Tailwind CSS, SwiftUI or Android VectorDrawable under the MIT license.',
     nav: {
       docs: 'Docs',
       icons: 'Icons',
@@ -345,7 +354,8 @@ export const UI_TEXT: Record<Locale, UiText> = {
     docs: {
       overviewTitle: 'Documentation Overview',
       overviewNav: 'Overview',
-      overviewDesc: 'Monochrome 16×16 icons in Pixel and Smooth styles.',
+      guideTitle: 'Pixel Icon Setup Guide for Web, iOS and Android',
+      overviewDesc: 'Learn how to use pixel icons as SVGs or install them with Iconify, Tailwind CSS, SwiftUI, UIKit and Android VectorDrawable.',
       sidebarGettingStarted: 'Getting Started',
       sidebarPlatforms: 'Platform Guides',
       sidebarReference: 'Reference',
@@ -395,9 +405,9 @@ export const UI_TEXT: Record<Locale, UiText> = {
       },
     },
     icons: {
-      title: 'Icon Explorer',
+      title: (icons) => `Browse ${icons} Pixel Art SVG Icons`,
       description: (icons) =>
-        `Search and compare all ${icons} monochrome icons in Pixel and Smooth styles with copyable Web, iOS and Android snippets.`,
+        `Search ${icons} pixel icons, compare Pixel and Smooth at 16×16, and copy SVG markup or code for Web, iOS and Android.`,
       subtitle: (icons, categories) =>
         `Search all ${icons} icons across ${categories} categories. Click any tile to inspect geometry and copy Iconify, Tailwind, SwiftUI, Android, or SVG code.`,
       searchPlaceholder: 'Search by name or category (press /)',
@@ -407,6 +417,12 @@ export const UI_TEXT: Record<Locale, UiText> = {
       resetFilters: 'Reset filters',
       closeInspector: 'Close inspector',
       snippets: 'Snippets',
+      details: 'View details',
+      detailTitle: name => `${name} pixel icon · 16×16 SVG`,
+      detailDescription: (name, context) => `Free 16×16 ${name} pixel icon for ${context}. Download Pixel and Smooth SVGs under the MIT license or copy code for Web, iOS and Android.`,
+      context: context => `For ${context}.`,
+      categoryTitle: group => `${group} pixel icons`,
+      categoryDescription: (group, count, context) => `Explore ${count} free 16×16 ${group} icons for ${context}. Download Pixel and Smooth SVGs under the MIT license.`,
       copyTextLink: 'Copy .md link for AI',
       copySvg: 'Copy SVG',
       downloadSvg: 'Download .svg',
@@ -415,8 +431,9 @@ export const UI_TEXT: Record<Locale, UiText> = {
     },
   },
   'zh-CN': {
+    siteTitle: '免费开源的 16×16 像素图标库',
     siteDescription:
-      '适用于 Iconify、Tailwind CSS、iOS 与 Android 的 16×16 单色双风格（Pixel 与 Smooth）图标库。',
+      'Pixel Me Icon 提供 16×16 单色像素图标，每个图标都有像素风和圆润风两种样式。支持 SVG、Iconify、Tailwind CSS、SwiftUI 和 Android，采用 MIT 许可证。',
     nav: {
       docs: '文档',
       icons: '图标库',
@@ -474,7 +491,8 @@ export const UI_TEXT: Record<Locale, UiText> = {
     docs: {
       overviewTitle: '文档总览',
       overviewNav: '总览',
-      overviewDesc: '16×16 单色图标，提供 Pixel 和 Smooth 两种风格。',
+      guideTitle: '像素图标使用指南：Web、iOS 和 Android',
+      overviewDesc: '学习如何在项目中使用 SVG 像素图标，查看 Iconify、Tailwind CSS、SwiftUI、UIKit 和 Android VectorDrawable 的安装步骤与代码示例。',
       sidebarGettingStarted: '快速开始',
       sidebarPlatforms: '平台集成指南',
       sidebarReference: '参考资料',
@@ -524,9 +542,9 @@ export const UI_TEXT: Record<Locale, UiText> = {
       },
     },
     icons: {
-      title: '图标浏览器',
+      title: (icons) => `${icons} 个像素图标在线预览与 SVG 复制`,
       description: (icons) =>
-        `搜索并对比全部 ${icons} 个 Pixel 与 Smooth 单色图标，一键复制 Web、iOS 与 Android 代码。`,
+        `搜索 ${icons} 个像素图标，在 16×16 网格上对比 Pixel 和 Smooth 两种风格，复制 SVG 或 Web、iOS 和 Android 代码。`,
       subtitle: (icons, categories) =>
         `搜索全部 ${icons} 个图标（共 ${categories} 种分类）。点击任一图标查看 16×16 网格并复制 Iconify、Tailwind、SwiftUI、Android 或 SVG 代码。`,
       searchPlaceholder: '按名称或分类搜索（按 / 键定位）',
@@ -536,6 +554,12 @@ export const UI_TEXT: Record<Locale, UiText> = {
       resetFilters: '重置筛选条件',
       closeInspector: '关闭详情面板',
       snippets: '代码片段',
+      details: '查看详情',
+      detailTitle: name => `${name} 像素图标 · 16×16 SVG`,
+      detailDescription: (name, context) => `免费下载${name}像素图标，适用于${context}。提供 Pixel 和 Smooth 两种 16×16 SVG，采用 MIT 许可，可复制 Web、iOS 和 Android 代码。`,
+      context: context => `适用场景 · ${context}`,
+      categoryTitle: group => `${group}像素图标`,
+      categoryDescription: (group, count, context) => `浏览 ${count} 个${group}像素图标，适用于${context}。免费下载 Pixel 和 Smooth 两种风格的 16×16 SVG，采用 MIT 许可。`,
       copyTextLink: '复制供 AI 使用的 .md 链接',
       copySvg: '复制 SVG',
       downloadSvg: '下载 .svg',
@@ -544,8 +568,9 @@ export const UI_TEXT: Record<Locale, UiText> = {
     },
   },
   'zh-TW': {
+    siteTitle: '免費開源的 16×16 像素圖示庫',
     siteDescription:
-      '適用於 Iconify、Tailwind CSS、iOS 與 Android 的 16×16 單色雙風格（Pixel 與 Smooth）圖示庫。',
+      'Pixel Me Icon 提供 16×16 單色像素圖示，每個圖示都有像素與圓潤兩種風格。支援 SVG、Iconify、Tailwind CSS、SwiftUI 和 Android，採用 MIT 授權。',
     nav: {
       docs: '文件',
       icons: '圖示庫',
@@ -603,7 +628,8 @@ export const UI_TEXT: Record<Locale, UiText> = {
     docs: {
       overviewTitle: '文件總覽',
       overviewNav: '總覽',
-      overviewDesc: '16×16 單色圖示，提供 Pixel 和 Smooth 兩種風格。',
+      guideTitle: '像素圖示使用指南：Web、iOS 和 Android',
+      overviewDesc: '瞭解如何在專案中使用 SVG 像素圖示，查看 Iconify、Tailwind CSS、SwiftUI、UIKit 和 Android VectorDrawable 的安裝步驟與程式碼範例。',
       sidebarGettingStarted: '快速開始',
       sidebarPlatforms: '平台整合指南',
       sidebarReference: '參考資料',
@@ -653,9 +679,9 @@ export const UI_TEXT: Record<Locale, UiText> = {
       },
     },
     icons: {
-      title: '圖示瀏覽器',
+      title: (icons) => `${icons} 個像素圖示線上預覽與 SVG 複製`,
       description: (icons) =>
-        `搜尋並對比全部 ${icons} 個 Pixel 與 Smooth 單色圖示，一鍵複製 Web、iOS 與 Android 程式碼。`,
+        `搜尋 ${icons} 個像素圖示，在 16×16 格線上比較 Pixel 與 Smooth 兩種風格，複製 SVG 或 Web、iOS 和 Android 程式碼。`,
       subtitle: (icons, categories) =>
         `搜尋全部 ${icons} 個圖示（共 ${categories} 種分類）。點擊任一圖示檢視 16×16 格線並複製 Iconify、Tailwind、SwiftUI、Android 或 SVG 程式碼。`,
       searchPlaceholder: '依名稱或分類搜尋（按 / 聚焦）',
@@ -665,6 +691,12 @@ export const UI_TEXT: Record<Locale, UiText> = {
       resetFilters: '重設篩選條件',
       closeInspector: '關閉檢視面板',
       snippets: '程式碼片段',
+      details: '查看詳情',
+      detailTitle: name => `${name} 像素圖示 · 16×16 SVG`,
+      detailDescription: (name, context) => `免費下載 ${name} 像素圖示，適用於${context}。提供 Pixel 和 Smooth 兩種 16×16 SVG，採用 MIT 授權，可複製 Web、iOS 和 Android 程式碼。`,
+      context: context => `適用情境 · ${context}`,
+      categoryTitle: group => `${group}像素圖示`,
+      categoryDescription: (group, count, context) => `瀏覽 ${count} 個${group}像素圖示，適用於${context}。免費下載 Pixel 和 Smooth 兩種風格的 16×16 SVG，採用 MIT 授權。`,
       copyTextLink: '複製供 AI 使用的 .md 連結',
       copySvg: '複製 SVG',
       downloadSvg: '下載 .svg',
@@ -673,8 +705,9 @@ export const UI_TEXT: Record<Locale, UiText> = {
     },
   },
   ja: {
+    siteTitle: '無料で使える16×16のピクセルアイコン集',
     siteDescription:
-      'Iconify・Tailwind CSS・iOS・Android 向けの 16×16 モノクロアイコン集（Pixel / Smooth の 2 スタイル）。',
+      'MIT ライセンスで使える16×16のモノクロピクセルアイコン集。Pixel と Smooth の2種類から選べます。SVG、Iconify、Tailwind CSS、SwiftUI、Android に対応。',
     nav: {
       docs: 'ドキュメント',
       icons: 'アイコン一覧',
@@ -733,7 +766,8 @@ export const UI_TEXT: Record<Locale, UiText> = {
     docs: {
       overviewTitle: 'ドキュメント概要',
       overviewNav: '概要',
-      overviewDesc: 'Pixel / Smooth の 2 スタイルに対応した 16×16 モノクロアイコン。',
+      guideTitle: 'ピクセルアイコンの導入ガイド｜Web・iOS・Android',
+      overviewDesc: 'SVG ピクセルアイコンの使い方と、Iconify、Tailwind CSS、SwiftUI、UIKit、Android VectorDrawable の導入手順をコード例付きで紹介します。',
       sidebarGettingStarted: 'はじめに',
       sidebarPlatforms: 'プラットフォームガイド',
       sidebarReference: 'リファレンス',
@@ -783,9 +817,9 @@ export const UI_TEXT: Record<Locale, UiText> = {
       },
     },
     icons: {
-      title: 'アイコン一覧',
+      title: (icons) => `ピクセルアイコン全${icons}点のプレビューとSVGコピー`,
       description: (icons) =>
-        `全 ${icons} 個の Pixel / Smooth モノクロアイコンを検索・比較し、Web・iOS・Android 向けスニペットをコピーできます。`,
+        `全${icons}点のピクセルアイコンを検索し、16×16のグリッドで Pixel と Smooth を比較できます。SVG や Web・iOS・Android 用のコードをコピーできます。`,
       subtitle: (icons, categories) =>
         `全 ${icons} アイコン（${categories} カテゴリ）を検索できます。タイルをクリックすると 16×16 グリッドの確認と Iconify・Tailwind・SwiftUI・Android・SVG のコピーが可能です。`,
       searchPlaceholder: '名前やカテゴリで検索（/ でフォーカス）',
@@ -795,6 +829,12 @@ export const UI_TEXT: Record<Locale, UiText> = {
       resetFilters: 'フィルタをリセット',
       closeInspector: 'インスペクターを閉じる',
       snippets: 'スニペット',
+      details: '詳細を見る',
+      detailTitle: name => `${name} のピクセルアイコン · 16×16 SVG`,
+      detailDescription: (name, context) => `${context}に使える「${name}」のピクセルアイコン。MIT ライセンスの16×16 SVG を Pixel と Smooth の2種類で無料ダウンロード。Web・iOS・Android 用のコードも掲載。`,
+      context: context => `使用例 · ${context}`,
+      categoryTitle: group => `${group}のピクセルアイコン`,
+      categoryDescription: (group, count, context) => `${context}に使える${group}のアイコン全${count}点。MIT ライセンスの16×16 SVG を Pixel と Smooth の2種類で無料ダウンロード。`,
       copyTextLink: 'AI 用の .md リンクをコピー',
       copySvg: 'SVG をコピー',
       downloadSvg: '.svg をダウンロード',

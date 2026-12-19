@@ -1,0 +1,12 @@
+---
+import IconDetail from '../../../components/views/IconDetail.astro';
+import { ICONS } from '../../../lib/icons';
+import { NON_DEFAULT_LOCALES } from '../../../lib/i18n';
+
+export function getStaticPaths() {
+  return NON_DEFAULT_LOCALES.flatMap(locale =>
+    ICONS.map(icon => ({ params: { locale, name: icon.name }, props: { locale, icon } }))
+  );
+}
+---
+<IconDetail {...Astro.props} />

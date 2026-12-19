@@ -2,7 +2,6 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import IconToolbar from '../icons/IconToolbar.astro';
 import IconGrid from '../icons/IconGrid.astro';
-import IconInspector from '../icons/IconInspector.astro';
 import { DEFAULT_LOCALE, getUi, type Locale } from '../../lib/i18n';
 import { PROJECT_META } from '../../lib/icons';
 
@@ -15,7 +14,7 @@ const ui = getUi(locale);
 ---
 
 <BaseLayout
-  title={ui.icons.title}
+  title={ui.icons.title(PROJECT_META.iconCount)}
   description={ui.icons.description(PROJECT_META.iconCount)}
   activeNav="icons"
   locale={locale}
@@ -25,7 +24,6 @@ const ui = getUi(locale);
       <IconToolbar locale={locale} />
       <IconGrid locale={locale} />
     </div>
-    <IconInspector locale={locale} />
   </div>
 </BaseLayout>
 
@@ -70,11 +68,6 @@ const ui = getUi(locale);
   .explorer-layout :global(.seg button.active) {
     background: var(--ink);
     color: var(--bg);
-  }
-
-  :global(.explorer-layout:has(#inspector-drawer[open]:not(:modal))) {
-    max-width: 1660px;
-    grid-template-columns: minmax(0, 1fr) clamp(350px, 30vw, 420px);
   }
 
   @media (max-width: 680px) {

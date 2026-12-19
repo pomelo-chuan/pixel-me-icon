@@ -1,18 +1,21 @@
 ---
 import Icon from '../Icon.astro';
-import { getUi, type Locale } from '../../lib/i18n';
+import { getUi, localePath, type Locale } from '../../lib/i18n';
 import { ICONS } from '../../lib/icons';
-interface Props { locale: Locale }
+import { aliases } from '../../lib/icon-context';
+interface Props { locale: Locale; group?: string }
+const { group, locale } = Astro.props;
 const ui = getUi(Astro.props.locale);
 ---
 
   <div class="icon-grid" id="icon-grid">
-    {ICONS.map((item) => (
-      <button
-        type="button"
+    {ICONS.filter(item => !group || group === item.group).map((item) => (
+      <a
+        href={localePath(Astro.props.locale, 'icons/' + item.name)}
         class="icon-card"
         data-name={item.name}
         data-label={item.label || undefined}
+        data-aliases={aliases(item.name, locale)}
         data-group={item.group}
       >
         <span class="pair">
@@ -24,7 +27,7 @@ const ui = getUi(Astro.props.locale);
           </span>
         </span>
         <span class="card-name">{item.name}</span>
-      </button>
+      </a>
     ))}
   </div>
 
@@ -56,6 +59,7 @@ const ui = getUi(Astro.props.locale);
   }
 
   .icon-card {
+    text-decoration: none;
     font: inherit;
     color: inherit;
     background: var(--card);
@@ -74,11 +78,6 @@ const ui = getUi(Astro.props.locale);
   .icon-card:hover {
     border-color: var(--accent);
     transform: translateY(-1px);
-  }
-
-  .icon-card.selected {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 26%, transparent);
   }
 
   .icon-card .pair {
