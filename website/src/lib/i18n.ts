@@ -105,6 +105,7 @@ const GROUP_TRANSLATIONS: Record<Exclude<Locale, 'en'>, Record<string, string>> 
     status: '状态',
     system: '系统',
     time: '时间',
+    travel: '出行与交通',
     view: '视图',
   },
   'zh-TW': {
@@ -126,6 +127,7 @@ const GROUP_TRANSLATIONS: Record<Exclude<Locale, 'en'>, Record<string, string>> 
     status: '狀態',
     system: '系統',
     time: '時間',
+    travel: '旅遊與交通',
     view: '檢視',
   },
   ja: {
@@ -147,6 +149,7 @@ const GROUP_TRANSLATIONS: Record<Exclude<Locale, 'en'>, Record<string, string>> 
     status: 'ステータス',
     system: 'システム',
     time: '時間',
+    travel: '旅行・交通',
     view: '表示',
   },
 };

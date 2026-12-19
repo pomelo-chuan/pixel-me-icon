@@ -19,9 +19,9 @@ Docs · [English](https://icon.pixel-me.cc/docs/) · [简体中文](https://icon
   <a href="https://icon.pixel-me.cc/icons/"><img src="docs/cards/05-player.png" width="19%" alt="Pixel icons used as music player controls"></a>
 </p>
 
-## What's new in 1.3.4
+## What's new in 1.3.5
 
-Version 1.3.4 adds 77 icons for day and night forecasts, weather alerts, radar maps, all eight moon phases and daily activities. The catalog now includes 583 icons in both Pixel and Smooth.
+Version 1.3.5 adds 36 travel and transport icons for vehicles, public transit, navigation and trip planning. The catalog now includes 619 icons in both Pixel and Smooth.
 
 See the [changelog](https://github.com/pomelo-chuan/pixel-me-icon/blob/main/CHANGELOG.md) for upgrade notes.
 
@@ -84,7 +84,7 @@ Keep the full class names in your templates so Tailwind can detect them. See the
 
 ### SwiftUI and UIKit
 
-In Xcode, add `https://github.com/pomelo-chuan/pixel-me-icon.git` as a package dependency starting at `1.3.4` and select the `PixelMeIcon` product. In SwiftUI, use `PixelMeIcon(.home)` or `PixelMeIcon(.home, style: .smooth)`. See the [iOS guide](https://icon.pixel-me.cc/docs/ios/) for UIKit and Swift Package Manager examples.
+In Xcode, add `https://github.com/pomelo-chuan/pixel-me-icon.git` as a package dependency starting at `1.3.5` and select the `PixelMeIcon` product. In SwiftUI, use `PixelMeIcon(.home)` or `PixelMeIcon(.home, style: .smooth)`. See the [iOS guide](https://icon.pixel-me.cc/docs/ios/) for UIKit and Swift Package Manager examples.
 
 ### Android Views and Compose
 

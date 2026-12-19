@@ -8,7 +8,7 @@ export const GET: APIRoute = ({ site }) => {
     const guides = getDocsList(locale).map(({ slug }) => `docs/${slug}`);
     const details = ICONS.map(({ name }) => `icons/${name}`);
     const categories = CATEGORIES.map(({ id }) => `categories/${id}`);
-    return ['', 'icons', 'docs', ...guides, ...categories, ...details].map((path) => {
+    return ['', 'icons', 'docs', 'docs/demo/icon-string', ...guides, ...categories, ...details].map((path) => {
       const url = new URL(localePath(locale, path), site);
       return `  <url><loc>${url.href.replaceAll('&', '&amp;')}</loc></url>`;
     });

@@ -23,6 +23,7 @@ const categories: Record<string, Phrases> = {
   status: ['status messages', '状态提示', '狀態提示', 'ステータス表示'],
   system: ['device settings', '设备设置', '裝置設定', '端末設定'],
   time: ['schedules and reminders', '日程与提醒', '行程與提醒', '予定とリマインダー'],
+  travel: ['route planning and public transit', '路线规划与公共交通', '路線規劃與大眾運輸', '経路検索と公共交通機関'],
   view: ['view controls', '视图控制', '檢視控制', '表示設定'],
 };
 

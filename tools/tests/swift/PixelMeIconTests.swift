@@ -4,7 +4,7 @@ import SwiftUI
 
 final class PixelMeIconTests: XCTestCase {
     func testAllGlyphsCountAndRawValues() {
-        XCTAssertEqual(PixelMeIconGlyph.allCases.count, 583)
+        XCTAssertEqual(PixelMeIconGlyph.allCases.count, 619)
         XCTAssertEqual(PixelMeIconGlyph(rawValue: "cloud-moon-rain-heavy"), .cloudMoonRainHeavy)
         XCTAssertEqual(PixelMeIconGlyph(rawValue: "moon-waxing-gibbous"), .moonWaxingGibbous)
         XCTAssertEqual(PixelMeIconGlyph(rawValue: "codex"), .codex)

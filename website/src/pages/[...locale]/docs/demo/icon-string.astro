@@ -1,0 +1,37 @@
+---
+import DocsLayout from '../../../../layouts/DocsLayout.astro';
+import { DEFAULT_LOCALE, LOCALES, withBase, type Locale } from '../../../../lib/i18n';
+import Icon from '../../../../components/Icon.astro';
+
+export function getStaticPaths() {
+  return LOCALES.map(locale => ({ params: { locale: locale === DEFAULT_LOCALE ? undefined : locale } }));
+}
+
+const locale = (Astro.params.locale || DEFAULT_LOCALE) as Locale;
+const [description, open] = {
+  en: ['An interactive string of Pixel and Smooth icons.', 'Open in a new tab'],
+  'zh-CN': ['由 Pixel 和 Smooth 图标串成的互动绳索。', '在新标签页打开'],
+  'zh-TW': ['由 Pixel 和 Smooth 圖示串成的互動繩索。', '在新分頁開啟'],
+  ja: ['Pixel と Smooth のアイコンをつないだインタラクティブなデモです。', '新しいタブで開く'],
+}[locale];
+const src = withBase('demo/icon-string/');
+---
+
+<DocsLayout title="Icon String" currentSlug="demo/icon-string" description={description} locale={locale}>
+  <div class="stage" slot="demo">
+    <iframe title="Icon String" src={src}></iframe>
+    <a href={src} target="_blank" rel="noopener" title={open} aria-label={open}><Icon name="arrow-up-right" size={16} /></a>
+  </div>
+</DocsLayout>
+
+<style>
+  .stage { position: relative; flex: 1; min-height: 0 }
+  iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  a { position: absolute; bottom: 2px; right: 2px; display: grid; place-items: center; width: 30px; height: 30px; color: var(--muted) }
+  a:hover { color: var(--ink) }
+</style>

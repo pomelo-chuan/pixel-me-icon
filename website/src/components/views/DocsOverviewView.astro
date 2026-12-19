@@ -25,6 +25,7 @@ npm pack               # Create a local Web package tarball`,
 const headings = [
   { depth: 2, slug: 'platforms', text: ov.hPlatforms },
   { depth: 2, slug: 'styles', text: ov.hStyles },
+  { depth: 2, slug: 'demo', text: 'Demo' },
   { depth: 2, slug: 'build', text: ov.hBuild },
   { depth: 2, slug: 'llms', text: ov.hLlms },
 ];
@@ -89,6 +90,9 @@ const llmPrefix = locale === 'en' ? '' : `/${locale}`;
     <li set:html={ov.pixelDescHtml} />
     <li set:html={ov.smoothDescHtml} />
   </ul>
+
+  <h2 id="demo">Demo</h2>
+  <p><a href={localePath(locale, 'docs/demo/icon-string')}>Icon String</a></p>
 
   <h2 id="build">{ov.hBuild}</h2>
   <p set:html={ov.buildLeadHtml} />
