@@ -164,3 +164,37 @@ test('mobile back arrow works on a direct visit', async t => {
   await p.waitForURL('**/zh-CN/icons/');
   assert.equal(await p.locator('#inspector-drawer').count(), 0);
 });
+
+test('icon string settles while held and after release, then wakes on input', async t => {
+  const p = await open(t, 'about:blank');
+  await p.clock.install();
+  await p.goto('/demo/icon-string/');
+  const icons = p.locator('main .draggable');
+  await icons.last().waitFor();
+  const positions = () => icons.evaluateAll(els => els.map(el => el.style.transform));
+  async function expectRest() {
+    await p.clock.runFor(5500);
+    const resting = await positions();
+    await p.clock.runFor(1000);
+    assert.deepEqual(await positions(), resting);
+    return resting;
+  }
+
+  const initial = await expectRest();
+  const tail = await icons.last().boundingBox();
+  await p.mouse.move(tail.x + tail.width / 2, tail.y + tail.height / 2);
+  await p.mouse.down();
+  await p.mouse.move(540, 660);
+  const held = await expectRest();
+  assert.ok(held.length > initial.length);
+  await p.mouse.move(620, 610);
+  await p.clock.runFor(100);
+  const moved = await positions();
+  assert.notEqual(moved.at(-1), held.at(-1));
+  await p.mouse.up();
+  const released = await expectRest();
+  assert.notEqual(released.at(-1), moved.at(-1));
+  await p.press('main', 'ArrowLeft');
+  await p.clock.runFor(100);
+  assert.notEqual((await positions()).at(-1), released.at(-1));
+});

@@ -72,7 +72,7 @@ function reset() {
     stage.append(el);
     Composite.add(engine.world, body);
     if (i) Composite.add(engine.world, Constraint.create({
-      bodyA: nodes[i - 1].body, bodyB: body, length: pitch, stiffness: 1, damping: 0.5,
+      bodyA: nodes[i - 1].body, bodyB: body, length: pitch * slack,
     }));
     nodes.push({ el, body, index: i, pinned: i < locked });
     if (i >= locked - 1) enableDrag(nodes[i]);
@@ -82,6 +82,7 @@ function reset() {
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     Body.setVelocity(nodes.at(-1).body, { x: -4, y: 0 });
   }
+  wake();
 }
 
 function render({ el, body }) {
@@ -143,6 +144,7 @@ stage.onpointermove = event => {
     x: Math.max(16, Math.min(width - 16, drag.origin.x + dx)),
     y: Math.max(16, Math.min(height - 16, drag.origin.y + dy)),
   };
+  if (target.x === drag.target.x && target.y === drag.target.y) return;
   freeReach(drag.index, target);
   const dt = Math.max(1, event.timeStamp - drag.time);
   const blend = 1 - Math.exp(-dt / 32);
@@ -150,6 +152,7 @@ stage.onpointermove = event => {
   drag.vy += ((target.y - drag.target.y) / dt - drag.vy) * blend;
   drag.time = event.timeStamp;
   drag.target = target;
+  wake();
 };
 stage.onlostpointercapture = event => {
   const drag = drags.get(event.pointerId);
@@ -162,6 +165,7 @@ stage.onlostpointercapture = event => {
     const gain = Math.min(1000 / 60 * 0.65, pitch * 0.22 / (speed || 1));
     const fade = Math.exp(-Math.max(0, event.timeStamp - drag.time) / 42);
     Body.setVelocity(body, { x: drag.vx * gain * fade, y: drag.vy * gain * fade });
+    wake();
   }
   drags.delete(event.pointerId);
 };
@@ -171,11 +175,33 @@ stage.onkeydown = event => {
   event.preventDefault();
   release(nodes.findLast(node => node.pinned));
   Body.setVelocity(nodes.at(-1).body, { x: direction[0] * 12, y: direction[1] * 12 });
+  wake();
 };
 
-const timestep = 1000 / 120;
-let last = 0;
+const stepsPerSecond = 120;
+const timestep = 1000 / stepsPerSecond;
+let last, idleSteps = 0, running = false;
+function wake() {
+  idleSteps = 0;
+  if (running) return;
+  running = true;
+  last = undefined;
+  requestAnimationFrame(frame);
+}
+
+function settled() {
+  // Measure displacement over a quarter second, including while a pointer is held still.
+  if (++idleSteps % (stepsPerSecond / 4)) return false;
+  if (idleSteps >= stepsPerSecond && nodes.every(({ pinned, body, rest }) =>
+    pinned || Math.hypot(body.position.x - rest.x, body.position.y - rest.y) < 1)) return true;
+  // Contacts in dense piles can keep correcting each other indefinitely.
+  if (idleSteps >= 5 * stepsPerSecond) return true;
+  for (const node of nodes) node.rest = { ...node.body.position };
+  return false;
+}
+
 function frame(now) {
+  last ??= now - timestep;
   last = Math.max(last, now - 100);
   while (now - last >= timestep) {
     // Spread sudden changes in reach across physics steps to avoid jolting the chain.
@@ -192,16 +218,25 @@ function frame(now) {
       if (link.bodyA.isStatic && link.bodyB.isStatic) continue;
       const a = link.bodyA.position;
       const b = link.bodyB.position;
-      const distance = Math.hypot(a.x - b.x, a.y - b.y);
-      link.length = pitch * slack;
-      link.stiffness = distance >= link.length ? 1 : 0;
-      link.damping = link.stiffness * 0.5;
+      const taut = Math.hypot(a.x - b.x, a.y - b.y) >= link.length;
+      // A rigid correction can overshoot and toggle the link on every step.
+      link.stiffness = taut ? 0.75 : 0;
+      link.damping = taut ? 0.03 : 0;
     }
     Engine.update(engine, timestep);
     last += timestep;
+    if (settled()) {
+      for (const { body } of nodes) {
+        if (body.isStatic) continue;
+        Body.setVelocity(body, { x: 0, y: 0 });
+        Body.setAngularVelocity(body, 0);
+      }
+      running = false;
+      break;
+    }
   }
   for (const node of nodes) if (!node.pinned) render(node);
-  requestAnimationFrame(frame);
+  if (running) requestAnimationFrame(frame);
 }
 
 async function load(style) {
@@ -238,7 +273,6 @@ try {
   new ResizeObserver(() => {
     if (width !== stage.clientWidth || height !== stage.clientHeight) reset();
   }).observe(stage);
-  requestAnimationFrame(frame);
 } catch (error) {
   stage.textContent = 'Could not load the icon string. Reload to try again.';
   console.error(error);
