@@ -1,0 +1,7 @@
+---
+import html from '../../../../../demo/icon-string/index.html?raw';
+
+return new Response(html.replace('<body>', '<body data-icons="../../iconify/">'), {
+  headers: { 'Content-Type': 'text/html; charset=utf-8' },
+});
+---

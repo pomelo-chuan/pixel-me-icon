@@ -160,7 +160,15 @@ const weatherApp = [
   'moon-first-quarter', 'moon-waxing-gibbous', 'moon-full', 'moon-waning-gibbous', 'moon-last-quarter', 'moon-waning-crescent',
 ];
 const weatherAndLifestyle = [...weatherDetails, ...weatherApp];
-const orderedNames = [...weatherAndLifestyle, ...interfaceAndLifestyle, ...aiBrands, ...weather, ...additions, ...originalNames];
+const travel = [
+  'car', 'taxi', 'bus', 'truck', 'van', 'motorcycle',
+  'bicycle', 'scooter', 'walking', 'wheelchair', 'train', 'subway',
+  'tram', 'cable-car', 'ship', 'sailboat', 'helicopter', 'airplane-takeoff',
+  'airplane-landing', 'traffic-light', 'traffic-cone', 'parking', 'fuel', 'charging-station',
+  'road', 'map-pin', 'map-pin-off', 'navigation', 'signpost', 'milestone',
+  'luggage', 'backpack', 'passport', 'ticket', 'hotel', 'beach',
+];
+const orderedNames = [...travel, ...weatherAndLifestyle, ...interfaceAndLifestyle, ...aiBrands, ...weather, ...additions, ...originalNames];
 const iconMap = new Map(loadAndValidateIcons().map(icon => [icon.name, icon]));
 if (new Set(orderedNames).size !== iconMap.size || orderedNames.length !== iconMap.size ||
     orderedNames.some(name => !iconMap.has(name))) {
@@ -426,7 +434,7 @@ const M = 48;
 const CW = W - M * 2;
 
 const doc = { version: '2.8', children: [] };
-const sheetTitle = 'Pixel Me Icon 1.3.4 · Pixel and Smooth';
+const sheetTitle = 'Pixel Me Icon 1.3.5 · Pixel and Smooth';
 const sheet = frame(doc, sheetTitle, 0, 0, W, 3200, C.paper);
 
 // ----- HEADER -----
@@ -564,7 +572,7 @@ y += specH + 38;
 
 // ----- SECTION 02: ALL ICONS SIDE-BY-SIDE MATRIX -----
 mono(sheet, `02   /   COMPLETE ${iconMap.size}-ICON SIDE-BY-SIDE CATALOG  (PIXEL  ×  SMOOTH 1:1)`, M, y, 11.5, C.green, true);
-text(sheet, `New in 1.3.4 · Weather and lifestyle · ${weatherAndLifestyle.length} icons`, M, y + 18, 22, C.ink, true);
+text(sheet, `New in 1.3.5 · Travel and transport · ${travel.length} icons`, M, y + 18, 22, C.ink, true);
 
 sourceBadge(sheet, '共用', W - M - 276, y + 22);
 text(sheet, 'iOS+Web', W - M - 222, y + 23, 11, C.muted);
@@ -587,6 +595,11 @@ function drawCatalog(names, parent = sheet, top = y) {
   });
   y += Math.ceil(names.length / cols) * (cardH + rowGap) - rowGap + 38;
 }
+const travelH = Math.ceil(travel.length / cols) * (cardH + rowGap) - rowGap;
+const travelBoard = frame(sheet, '1.3.5 · Travel and transport', 0, y - 2, W, travelH + 4, C.paper);
+drawCatalog(travel, travelBoard, 2);
+text(sheet, `New in 1.3.4 · Weather and lifestyle · ${weatherAndLifestyle.length} icons`, M, y, 22, C.ink, true);
+y += 40;
 const weatherAndLifestyleH = Math.ceil(weatherAndLifestyle.length / cols) * (cardH + rowGap) - rowGap;
 const weatherAndLifestyleBoard = frame(sheet, '1.3.4 · Weather and lifestyle', 0, y - 2, W, weatherAndLifestyleH + 4, C.paper);
 drawCatalog(weatherAndLifestyle, weatherAndLifestyleBoard, 2);

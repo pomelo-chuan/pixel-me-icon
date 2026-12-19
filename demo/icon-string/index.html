@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Icon String · Pixel Me Icon</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="matter.min.js"></script>
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <header>
+    <h1><span id="logo"></span>Icon String</h1>
+    <nav aria-label="String controls">
+      <div class="styles">
+        <button aria-pressed="true" data-style="pixel">Pixel</button>
+        <button aria-pressed="false" data-style="smooth">Smooth</button>
+      </div>
+      <button id="shuffle" title="Shuffle icons" aria-label="Shuffle icons"></button>
+      <button id="reset" title="Reset string" aria-label="Reset string"></button>
+    </nav>
+  </header>
+  <main aria-label="Draggable icon string" tabindex="0" aria-description="Drag any hanging icon or the last icon in the grid. Arrow keys also pull the string."></main>
+  <footer>
+    <span>Icons by <a href="https://icon.pixel-me.cc/" target="_blank" rel="noopener noreferrer">Pixel Me Icon</a></span>
+    <span>Inspired by <a href="https://pushmatrix.github.io/textstring/" target="_blank" rel="noopener noreferrer">Text String</a> by PushMatrix</span>
+  </footer>
+</body>
+</html>

@@ -6,6 +6,27 @@ This log follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). For r
 
 ## [Unreleased]
 
+## [1.3.5] - 2026-12-19
+
+### Added
+
+- Added 36 icons in the `travel` group, bringing the catalog to 619 names in both Pixel and Smooth.
+- Added the interactive Icon String demo to the documentation.
+
+| Use case | New icons |
+| --- | --- |
+| Road transport | `car`, `taxi`, `bus`, `truck`, `van`, `motorcycle` |
+| Personal mobility | `bicycle`, `scooter`, `walking`, `wheelchair` |
+| Public transit | `train`, `subway`, `tram`, `cable-car` |
+| Water and air travel | `ship`, `sailboat`, `helicopter`, `airplane-takeoff`, `airplane-landing` |
+| Road infrastructure | `traffic-light`, `traffic-cone`, `parking`, `fuel`, `charging-station`, `road` |
+| Navigation | `map-pin`, `map-pin-off`, `navigation`, `signpost`, `milestone` |
+| Travel | `luggage`, `backpack`, `passport`, `ticket`, `hotel`, `beach` |
+
+### Upgrading from 1.3.4
+
+Refresh custom Iconify subsets and copied Android resources to include the new icons. Update exhaustive Swift switches over `PixelMeIconGlyph` to handle the new cases.
+
 ## [1.3.4] - 2026-12-18
 
 ### Added
@@ -129,7 +150,8 @@ Refresh any copied Android drawables or custom Iconify subsets and review snapsh
 
 Users of the earlier Web bundle and sprites can follow the [migration guide](docs/migration.md).
 
-[Unreleased]: https://github.com/pomelo-chuan/pixel-me-icon/compare/v1.3.4...HEAD
+[Unreleased]: https://github.com/pomelo-chuan/pixel-me-icon/compare/v1.3.5...HEAD
+[1.3.5]: https://github.com/pomelo-chuan/pixel-me-icon/compare/v1.3.4...v1.3.5
 [1.3.4]: https://github.com/pomelo-chuan/pixel-me-icon/compare/v1.3.3...v1.3.4
 [1.3.3]: https://github.com/pomelo-chuan/pixel-me-icon/compare/v1.3.2...v1.3.3
 [1.3.2]: https://github.com/pomelo-chuan/pixel-me-icon/compare/v1.3.1...v1.3.2
