@@ -7,7 +7,7 @@ The repository ships tintable XML drawables in `dist/android/res/drawable/`. Eac
 Download the resource ZIP from [GitHub Releases](https://github.com/pomelo-chuan/pixel-me-icon/releases) and copy the XML files you need from `res/drawable/` into `app/src/main/res/drawable/`. To use the full library, place the release AAR in `app/libs/` instead and add this line to the app module’s `dependencies` block in `build.gradle.kts`.
 
 ```kotlin
-implementation(files("libs/pixel-me-icon-android-1.3.4.aar"))
+implementation(files("libs/pixel-me-icon-android-1.3.6.aar"))
 ```
 
 ## Build from source
@@ -39,7 +39,7 @@ Add the dependency in the app module and match the checkout's `package.json` ver
 
 ```kotlin
 dependencies {
-    implementation("io.github.pomelochuan:pixel-me-icon:1.3.4")
+    implementation("io.github.pomelochuan:pixel-me-icon:1.3.6")
 }
 ```
 

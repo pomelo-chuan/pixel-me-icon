@@ -1,5 +1,13 @@
 # 遷移指南
 
+## 從 1.3.5 升級至 1.3.6
+
+Pixel 和 Smooth 均在 `holiday` 分類中新增 24 個聖誕節與冬日節日圖示，既有名稱與匯入路徑維持不變。使用新圖示時，請重新產生自訂 Iconify 子集並更新複製到 Android 專案中的資源。Swift 中列舉所有 `PixelMeIconGlyph` 案例的 `switch` 需處理新增的列舉值。
+
+## 從 1.3.4 升級至 1.3.5
+
+Pixel 和 Smooth 均在 `travel` 分類中新增 36 個旅遊與交通圖示，既有名稱與匯入路徑維持不變。使用新圖示時，請重新產生自訂 Iconify 子集並更新複製到 Android 專案中的資源。Swift 中列舉所有 `PixelMeIconGlyph` 案例的 `switch` 需處理新增的列舉值。
+
 ## 從 1.3.3 升級至 1.3.4
 
 Pixel 和 Smooth 均新增 77 個天氣與生活類圖示，既有名稱與匯入路徑維持不變。使用新圖示時，請重新產生自訂 Iconify 子集並更新複製到 Android 專案中的資源。Swift 中列舉所有 `PixelMeIconGlyph` 案例的 `switch` 需處理新增的列舉值。

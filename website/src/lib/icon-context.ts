@@ -14,6 +14,7 @@ const categories: Record<string, Phrases> = {
   files: ['file managers', '文件管理器', '檔案管理員', 'ファイル管理'],
   finance: ['payments and calculators', '支付与计算工具', '支付與計算工具', '決済と計算ツール'],
   game: ['game menus and inventories', '游戏菜单与道具栏', '遊戲選單與道具欄', 'ゲームメニューとアイテム欄'],
+  holiday: ['Christmas, winter and seasonal themes', '圣诞节、冬日与节日主题', '聖誕節、冬日與節日主題', 'クリスマス・冬・季節イベント'],
   lifestyle: ['daily activity logs', '日常活动记录', '日常活動紀錄', '日々の活動記録'],
   marks: ['labels and saved items', '标签与收藏', '標籤與收藏', 'ラベルとお気に入り'],
   media: ['audio and video players', '音视频播放器', '影音播放器', '音楽・動画プレーヤー'],

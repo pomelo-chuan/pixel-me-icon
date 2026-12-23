@@ -7,7 +7,7 @@
 從 [GitHub Releases](https://github.com/pomelo-chuan/pixel-me-icon/releases) 下載資源 ZIP，將 `res/drawable/` 中需要的 XML 檔案複製到 `app/src/main/res/drawable/`。若需要完整圖示庫，也可以將發行的 AAR 放入 `app/libs/`，並在應用程式模組的 `build.gradle.kts` 的 `dependencies` 中加入以下相依項目。
 
 ```kotlin
-implementation(files("libs/pixel-me-icon-android-1.3.4.aar"))
+implementation(files("libs/pixel-me-icon-android-1.3.6.aar"))
 ```
 
 ## 從原始碼建置
@@ -39,7 +39,7 @@ maven { url = uri("../pixel-me-icon/tools/android/build/repository") }
 
 ```kotlin
 dependencies {
-    implementation("io.github.pomelochuan:pixel-me-icon:1.3.4")
+    implementation("io.github.pomelochuan:pixel-me-icon:1.3.6")
 }
 ```
 

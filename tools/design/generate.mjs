@@ -168,7 +168,13 @@ const travel = [
   'road', 'map-pin', 'map-pin-off', 'navigation', 'signpost', 'milestone',
   'luggage', 'backpack', 'passport', 'ticket', 'hotel', 'beach',
 ];
-const orderedNames = [...travel, ...weatherAndLifestyle, ...interfaceAndLifestyle, ...aiBrands, ...weather, ...additions, ...originalNames];
+const christmas = [
+  'christmas-tree', 'santa-hat', 'santa-claus', 'snowman', 'reindeer', 'gingerbread',
+  'wreath', 'ornament', 'stocking', 'jingle-bells', 'holly', 'candy-cane',
+  'candle', 'fireplace', 'sleigh', 'snow-globe', 'ribbon-bow', 'christmas-lights',
+  'mittens', 'scarf', 'beanie', 'ice-skate', 'gift-sack', 'angel',
+];
+const orderedNames = [...christmas, ...travel, ...weatherAndLifestyle, ...interfaceAndLifestyle, ...aiBrands, ...weather, ...additions, ...originalNames];
 const iconMap = new Map(loadAndValidateIcons().map(icon => [icon.name, icon]));
 if (new Set(orderedNames).size !== iconMap.size || orderedNames.length !== iconMap.size ||
     orderedNames.some(name => !iconMap.has(name))) {
@@ -434,7 +440,7 @@ const M = 48;
 const CW = W - M * 2;
 
 const doc = { version: '2.8', children: [] };
-const sheetTitle = 'Pixel Me Icon 1.3.5 · Pixel and Smooth';
+const sheetTitle = 'Pixel Me Icon 1.3.6 · Pixel and Smooth';
 const sheet = frame(doc, sheetTitle, 0, 0, W, 3200, C.paper);
 
 // ----- HEADER -----
@@ -572,7 +578,7 @@ y += specH + 38;
 
 // ----- SECTION 02: ALL ICONS SIDE-BY-SIDE MATRIX -----
 mono(sheet, `02   /   COMPLETE ${iconMap.size}-ICON SIDE-BY-SIDE CATALOG  (PIXEL  ×  SMOOTH 1:1)`, M, y, 11.5, C.green, true);
-text(sheet, `New in 1.3.5 · Travel and transport · ${travel.length} icons`, M, y + 18, 22, C.ink, true);
+text(sheet, `New in 1.3.6 · Christmas and winter holiday · ${christmas.length} icons`, M, y + 18, 22, C.ink, true);
 
 sourceBadge(sheet, '共用', W - M - 276, y + 22);
 text(sheet, 'iOS+Web', W - M - 222, y + 23, 11, C.muted);
@@ -595,6 +601,11 @@ function drawCatalog(names, parent = sheet, top = y) {
   });
   y += Math.ceil(names.length / cols) * (cardH + rowGap) - rowGap + 38;
 }
+const christmasH = Math.ceil(christmas.length / cols) * (cardH + rowGap) - rowGap;
+const christmasBoard = frame(sheet, '1.3.6 · Christmas and winter holiday', 0, y - 2, W, christmasH + 4, C.paper);
+drawCatalog(christmas, christmasBoard, 2);
+text(sheet, `New in 1.3.5 · Travel and transport · ${travel.length} icons`, M, y, 22, C.ink, true);
+y += 40;
 const travelH = Math.ceil(travel.length / cols) * (cardH + rowGap) - rowGap;
 const travelBoard = frame(sheet, '1.3.5 · Travel and transport', 0, y - 2, W, travelH + 4, C.paper);
 drawCatalog(travel, travelBoard, 2);
