@@ -1,5 +1,13 @@
 # Migration guide
 
+## From 1.3.5 to 1.3.6
+
+Both styles gain 24 Christmas and winter holiday icons in the `holiday` group. Existing names and imports stay the same. Refresh custom Iconify subsets and copied Android resources to include the new icons. Handle the new cases in exhaustive Swift switches over `PixelMeIconGlyph`.
+
+## From 1.3.4 to 1.3.5
+
+Both styles gain 36 travel and transport icons in the `travel` group. Existing names and imports stay the same. Refresh custom Iconify subsets and copied Android resources to include the new icons. Handle the new cases in exhaustive Swift switches over `PixelMeIconGlyph`.
+
 ## From 1.3.3 to 1.3.4
 
 Both styles gain 77 weather and lifestyle icons. Existing names and imports stay the same. Refresh custom Iconify subsets and copied Android resources to include the new icons. Handle the new cases in exhaustive Swift switches over `PixelMeIconGlyph`.

@@ -6,6 +6,23 @@ This log follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). For r
 
 ## [Unreleased]
 
+## [1.3.6] - 2026-12-23
+
+### Added
+
+- Added 24 Christmas and winter holiday icons in the `holiday` group, bringing the catalog to 643 names in both Pixel and Smooth.
+
+| Use case | New icons |
+| --- | --- |
+| Classic symbols and characters | `christmas-tree`, `santa-hat`, `santa-claus`, `snowman`, `reindeer`, `gingerbread` |
+| Decorations and ornaments | `wreath`, `ornament`, `stocking`, `jingle-bells`, `holly`, `candy-cane` |
+| Holiday warmth and scenes | `candle`, `fireplace`, `sleigh`, `snow-globe`, `ribbon-bow`, `christmas-lights` |
+| Winter wear and classics | `mittens`, `scarf`, `beanie`, `ice-skate`, `gift-sack`, `angel` |
+
+### Upgrading from 1.3.5
+
+Refresh custom Iconify subsets and copied Android resources to include the new icons. Update exhaustive Swift switches over `PixelMeIconGlyph` to handle the new cases.
+
 ## [1.3.5] - 2026-12-19
 
 ### Added
@@ -150,7 +167,8 @@ Refresh any copied Android drawables or custom Iconify subsets and review snapsh
 
 Users of the earlier Web bundle and sprites can follow the [migration guide](docs/migration.md).
 
-[Unreleased]: https://github.com/pomelo-chuan/pixel-me-icon/compare/v1.3.5...HEAD
+[Unreleased]: https://github.com/pomelo-chuan/pixel-me-icon/compare/v1.3.6...HEAD
+[1.3.6]: https://github.com/pomelo-chuan/pixel-me-icon/compare/v1.3.5...v1.3.6
 [1.3.5]: https://github.com/pomelo-chuan/pixel-me-icon/compare/v1.3.4...v1.3.5
 [1.3.4]: https://github.com/pomelo-chuan/pixel-me-icon/compare/v1.3.3...v1.3.4
 [1.3.3]: https://github.com/pomelo-chuan/pixel-me-icon/compare/v1.3.2...v1.3.3
